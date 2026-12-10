@@ -540,6 +540,20 @@ html[data-theme=dark] .gd-pi em{background:#3A2E12;color:#F3D27A}
 .g3-who{font-size:11px;color:var(--muted);margin-bottom:6px}
 .g3-open{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 14px;font-size:12px;margin-top:6px}
 .g3-stagewrap.full .g3-tools{top:calc(10px + env(safe-area-inset-top))}
+
+/* زر الخروج في الشريط العلوي */
+.outbtn{display:flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:600}
+.outbtn svg{width:16px;height:16px;stroke:currentColor}
+.outbtn:active{background:rgba(255,255,255,.22)}
+@media (max-width:460px){.outbtn{padding:8px;border-radius:50%}.outbtn span{display:none}}
+.lo-pane{padding:22px 20px 18px;text-align:center}
+.lo-pane .ic{width:54px;height:54px;border-radius:50%;background:#FDECEC;display:grid;place-items:center;margin:0 auto 10px}
+.lo-pane .ic svg{width:26px;height:26px;stroke:var(--red)}
+.lo-pane b{display:block;font-size:16px;margin-bottom:4px}
+.lo-pane p{margin:0 0 16px;color:var(--muted);font-size:13px}
+.lo-pane .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lo-pane .row button{border-radius:14px;padding:12px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.lo-pane .row .yes{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -626,7 +640,8 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
         <div class="brandrow">
           <svg viewBox="20 64 337 114" class="logo"><path d="M122.9 69.4L53.1 104.1L24.0 119.8L77.4 154.9L40.2 120.4L117.9 76.1L98.5 156.9L90.2 150.8L65.5 128.5L107.9 92.6L109.8 87.1L56.8 121.4L99.0 169.4L104.4 174.2Z"/><path class="lt" d=""/></svg><span class="sep"></span><small>بوابة المهام</small><b id="office" class="hide"></b>
         </div>
-        <div style="position:relative">
+        <div style="position:relative;display:flex;align-items:center;gap:8px">
+          <button class="outbtn" id="logoutTop" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>خروج</span></button>
           <button class="me" id="meBtn"><span id="meName"></span><div class="av" id="meAv"></div></button>
           <div class="menu hide" id="menu" style="left:0">
             <button id="installBtn" class="hide">📲 ثبّت التطبيق</button>
@@ -1772,6 +1787,17 @@ $('logoutBtn').onclick = function(){
     if (sub){ call('removePushSub', [t, sub.endpoint], function(){}); sub.unsubscribe(); }
   }).catch(function(){});
   swMeta(''); call('logout', [t], function(){}); showLogin();
+};
+$('logoutTop').onclick = function(){
+  var ov = document.createElement('div'); ov.className = 'sheet';
+  ov.innerHTML = '<div class="pane lo-pane"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></div>' +
+    '<b>تسجيل الخروج؟</b><p>ستحتاج إلى اختيار اسمك وإدخال رمزك السري للدخول مرة أخرى.</p>' +
+    '<div class="row"><button type="button" class="no">إلغاء</button><button type="button" class="yes">خروج</button></div></div>';
+  document.body.appendChild(ov);
+  var close = function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.onclick = function(e){ if (e.target === ov) close(); };
+  ov.querySelector('.no').onclick = close;
+  ov.querySelector('.yes').onclick = function(){ close(); $('logoutBtn').onclick(); };
 };
 $('backWho').onclick = function(){ $('stepPin').classList.add('hide'); $('stepWho').classList.remove('hide'); };
 
