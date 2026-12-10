@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بوابة المهام — مكتب اليسر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#4A0012; --brand:#6E001B; --brand2:#8A1530; --mint:#F3E7E9; --gold:#C9707F; --gold2:#F3E7E9;
+  --ink:#24161A; --muted:#7A6A6E; --line:#EADFE1; --bg:#F8F5F3; --card:#FFFFFF;
+  --ok:#1E8E57; --amber:#C58A12; --blue:#2F6FB3; --orange:#C2622D; --gray:#8A9390; --red:#B42318;
+  --r:18px; --shadow:0 10px 30px rgba(74,0,18,.10), 0 2px 6px rgba(74,0,18,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:15px}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+.hide{display:none!important}
+.mark svg{display:block}
+.blueprint{background-color:var(--deep);
+  background-image:
+    radial-gradient(120% 90% at 90% 0%, rgba(110,0,27,1) 0%, rgba(110,0,27,.55) 45%, rgba(74,0,18,0) 75%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 41.57px),
+    repeating-linear-gradient(60deg, rgba(255,255,255,.045) 0 1px, transparent 1px 41.57px),
+    repeating-linear-gradient(120deg, rgba(255,255,255,.045) 0 1px, transparent 1px 41.57px)}
+.logo{display:block}
+.logo path{fill:#fff}
+.deco{position:absolute;pointer-events:none;stroke:#fff;fill:none;stroke-width:1.2}
+
+/* ---------- Splash ---------- */
+#splash{position:fixed;inset:0;display:grid;place-items:center;z-index:50;color:#fff}
+#splash .mark{animation:pulse 1.4s ease-in-out infinite}
+#splash .mark svg{width:78px;height:82px}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.7}}
+
+/* ---------- Login ---------- */
+#login{min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;padding:44px 18px 30px;position:relative;overflow:hidden}
+#login > *{position:relative;z-index:1}
+#login > .deco{position:absolute;z-index:0}
+.lg-head{text-align:center;margin-bottom:26px}
+.lg-head .logo{width:230px;height:78px;margin:0 auto 18px}
+.lg-head h1{margin:0;font-size:21px;font-weight:700;letter-spacing:-.2px}
+.lat{font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;letter-spacing:.3em;font-size:10px;font-weight:500;text-transform:uppercase}
+.lg-head p{margin:6px 0 0;color:rgba(255,255,255,.72);font-size:14px}
+.lg-card{width:100%;max-width:440px;background:#fff;color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.lg-card h2{margin:0 0 4px;font-size:18px}
+.lg-card .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.person{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.15s}
+.person:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
+.person span{font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+.person small{font-size:11px;color:var(--gold);font-weight:600}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;flex:none}
+.who-sel{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.who-sel .av{width:52px;height:52px;font-size:20px}
+.who-sel b{display:block;font-size:17px}
+.linkbtn{background:none;border:0;color:var(--brand);font-weight:600;padding:0;font-size:13px}
+.dots{display:flex;justify-content:center;gap:12px;margin:10px 0 8px;direction:ltr}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);transition:.15s}
+.dots i.on{background:var(--brand);border-color:var(--brand);transform:scale(1.08)}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin-msg{text-align:center;min-height:20px;font-size:13px;color:var(--red);margin-bottom:8px}
+.pin-step{text-align:center;color:var(--muted);font-size:13px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;margin-top:8px}
+.pad button{height:58px;border-radius:16px;border:0;background:var(--bg);font-size:22px;font-weight:600;color:var(--ink);transition:.1s}
+.pad button:active{transform:scale(.96);background:var(--mint)}
+.pad .ok{background:var(--brand);color:#fff;font-size:16px}
+.pad .ghost{background:transparent;font-size:15px;color:var(--muted)}
+.lg-foot{margin-top:24px;font-size:12px;color:rgba(255,255,255,.6);text-align:center;line-height:1.9}
+.lg-foot b{display:block;color:#fff;font-size:15px;font-weight:700}
+
+/* ---------- App ---------- */
+#app{min-height:100vh;padding-bottom:96px}
+.top{color:#fff;padding:18px 18px 86px;position:relative;overflow:hidden}
+.top > .wrap{position:relative;z-index:1}
+.wrap{max-width:620px;margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between}
+.brandrow{display:flex;align-items:center;gap:10px}
+.brandrow .logo{width:112px;height:38px}
+.brandrow .sep{width:1px;height:26px;background:rgba(255,255,255,.3)}
+.brandrow small{color:rgba(255,255,255,.85);font-size:12.5px;font-weight:600}
+.me{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:4px 4px 4px 12px;color:#fff}
+.me .av{width:32px;height:32px;font-size:13px;border:2px solid rgba(255,255,255,.6)}
+.menu{position:absolute;margin-top:8px;background:#fff;color:var(--ink);border-radius:14px;box-shadow:var(--shadow);padding:6px;min-width:160px;z-index:20}
+.menu button{display:block;width:100%;text-align:right;background:none;border:0;padding:10px 12px;border-radius:10px;font-size:14px}
+.menu button:hover{background:var(--bg)}
+.greet{margin-top:22px}
+.greet h1{margin:0;font-size:24px;font-weight:700}
+.greet p{margin:6px 0 0;color:rgba(255,255,255,.72);font-size:13px}
+.kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px;margin-top:-64px;padding:0 14px;position:relative;z-index:2}
+.kpi{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;min-height:96px}
+.kpi .lbl{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:700;line-height:1}
+.kpi.ring{flex-direction:row;align-items:center;gap:10px}
+.kpi.ring svg{width:62px;height:62px;flex:none;transform:rotate(-90deg)}
+.kpi.ring .t b{font-size:20px;display:block}
+.kpi .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--mint)}
+.kpi .ic svg{width:16px;height:16px;stroke:var(--brand)}
+.kpi.fire .ic{background:#FCEFE3}.kpi.fire .ic svg{stroke:#B5541F}
+.sect{padding:0 14px;margin-top:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.week{display:flex;align-items:flex-end;gap:8px;height:92px}
+.wk{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.wk .b{width:100%;max-width:30px;border-radius:8px;background:var(--mint);min-height:6px;position:relative;transition:height .5s}
+.wk .b.has{background:linear-gradient(180deg,var(--brand2),var(--brand))}
+.wk.today .b{box-shadow:0 0 0 2px var(--gold)}
+.wk .n{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:var(--brand)}
+.wk small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.wk.today small{color:var(--ink);font-weight:700}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cardhead h3{margin:0;font-size:15px;display:flex;align-items:baseline;gap:10px}
+.cardhead h3 .lat{color:var(--gold);font-size:9px}
+.cardhead span{font-size:12px;color:var(--muted)}
+
+/* Form */
+.f-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.f-title h2{margin:0;font-size:18px;display:flex;align-items:baseline;gap:10px}
+.f-title h2 .lat{color:var(--gold);font-size:9px;font-weight:500}
+.datepill{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:4px 10px}
+.datepill input{border:0;background:transparent;font-size:13px;padding:4px 0;width:128px}
+.lab{display:block;font-weight:600;font-size:13px;color:#33413E;margin:18px 0 8px}
+.lab small{font-weight:400;color:var(--muted)}
+.field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;transition:.15s}
+.field:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(110,0,27,.08)}
+textarea.field{min-height:96px;resize:vertical;line-height:1.6}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{border:1px dashed #C7D3D0;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;color:#33413E}
+.quick button:hover{border-color:var(--brand);color:var(--brand)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cat{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#33413E;transition:.15s}
+.cat svg{width:22px;height:22px;stroke:var(--brand);transition:.15s}
+.cat.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(110,0,27,.25)}
+.cat.on svg{stroke:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:7px;color:#33413E}
+.pill i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pill.on{border-color:currentColor;font-weight:600;background:#FAFCFB}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:11px;padding:10px 6px;font-size:13px;color:#33413E;display:flex;justify-content:center;align-items:center;gap:6px}
+.seg button i{width:8px;height:8px;border-radius:50%}
+.seg button.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07);font-weight:700}
+details.more{margin-top:16px;border-top:1px dashed var(--line);padding-top:8px}
+details.more summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:13px;padding:6px 0;list-style:none}
+details.more summary::before{content:'+ '}
+details.more[open] summary::before{content:'− '}
+.go{width:100%;margin-top:22px;border:0;border-radius:16px;padding:15px;background:linear-gradient(135deg,var(--brand2),var(--deep));color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 10px 24px rgba(74,0,18,.28)}
+.go svg{width:20px;height:20px;stroke:#fff}
+.go:disabled{opacity:.6}
+
+/* Lists */
+.task{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.task .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.task b{font-size:14px}
+.badge{font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.task p{margin:6px 0 10px;color:#4A5754;font-size:13px;line-height:1.6}
+.task .meta{font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.acts button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:12px;color:#33413E}
+.acts button.done{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty svg{width:44px;height:44px;stroke:#B9C6C2;margin-bottom:8px}
+.tl{position:relative;padding-right:22px}
+.tl::before{content:'';position:absolute;right:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it::before{content:'';position:absolute;right:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--brand));box-shadow:0 0 0 3px #fff}
+.tl .it b{font-size:14px}
+.tl .it p{margin:3px 0 0;font-size:13px;color:#4A5754;line-height:1.5}
+.teamnote{display:flex;align-items:center;gap:10px;background:var(--mint);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--deep);margin-bottom:14px}
+
+/* Nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(242,245,244,0),var(--bg) 35%)}
+.nav .in{max-width:620px;margin:0 auto;background:var(--deep);border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;box-shadow:0 14px 30px rgba(74,0,18,.35)}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.65);border-radius:16px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;position:relative}
+.nav button svg{width:21px;height:21px;stroke:currentColor}
+.nav button.on{background:rgba(255,255,255,.1);color:#fff}
+.nav .cnt{position:absolute;top:4px;left:calc(50% - 20px);background:var(--gold);color:#fff;font-size:10px;font-weight:700;border-radius:999px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+
+/* Overlay + toast */
+.ov{position:fixed;inset:0;background:rgba(74,0,18,.55);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:60;animation:fade .2s}
+.ov .box{background:#fff;border-radius:24px;padding:28px 30px;text-align:center;width:min(86vw,320px);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.ov .okb svg{width:76px;height:76px}
+.ov .okb circle{stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:166;stroke-dashoffset:166;animation:draw .5s forwards}
+.ov .okb path{stroke:var(--ok);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:draw .35s .45s forwards}
+.ov h3{margin:12px 0 4px;font-size:18px}
+.ov p{margin:0;color:var(--muted);font-size:13px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.toast{position:fixed;left:14px;right:14px;bottom:100px;max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:14px;z-index:70;transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{transform:none;opacity:1}
+.toast.err{background:var(--red)}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+.nav .in{grid-template-columns:repeat(var(--n,4),1fr)}
+.nav button{font-size:11.5px}
+/* assigned */
+.asg{border:1px solid var(--line);border-right:4px solid var(--brand);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.asg.late{border-right-color:var(--red)}
+.asg .from{font-size:11px;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.asg .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.asg b{font-size:14px}
+.asg .meta{font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.asg p{margin:6px 0 8px;color:#4A3A3E;font-size:13px;line-height:1.6}
+.due{font-size:11px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.due.late{color:#B42318;background:rgba(180,35,24,.09)}.due.today{color:#B5541F;background:rgba(181,84,31,.1)}
+.due.soon{color:#2F6FB3;background:rgba(47,111,179,.09)}.due.ok{color:var(--muted);background:var(--bg)}
+.newdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.subhead{font-size:13px;font-weight:700;color:var(--brand);margin:4px 0 10px}
+/* notification */
+.ov .box.notif{text-align:right;width:min(92vw,390px);padding:24px}
+.notif .bell{width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center;margin-bottom:12px}
+.notif .bell svg{width:28px;height:28px;stroke:var(--brand);transform-origin:50% 10%;animation:ring 1s ease-in-out 2}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.notif h3{margin:0 0 2px;font-size:18px}
+.notif .card2{background:var(--bg);border-radius:14px;padding:12px 14px;margin:14px 0}
+.notif .card2 p{margin:6px 0 10px;font-size:13px;line-height:1.6;color:#4A3A3E}
+.notif .btns{display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.btn.pri{background:var(--brand);color:#fff}.btn.sec{background:var(--bg);color:var(--ink)}
+/* wall */
+.post{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.post .av{width:40px;height:40px;font-size:14px}
+.post .bd{flex:1;min-width:0}
+.post .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.post .hd b{font-size:14px}
+.post .hd span{font-size:11px;color:var(--muted);white-space:nowrap}
+.post .pj{display:inline-block;font-size:11px;font-weight:600;color:var(--brand);background:var(--mint);border-radius:6px;padding:2px 8px;margin:6px 0 2px}
+.post p{margin:4px 0 8px;font-size:13px;line-height:1.6;color:#4A3A3E;overflow-wrap:anywhere}
+.post .ft{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.clap{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.clap svg{width:15px;height:15px;stroke:currentColor}
+.clap.on{border-color:var(--brand);color:var(--brand);background:var(--mint);font-weight:700}
+.clap:disabled{opacity:.55;cursor:default}
+.dayhead{font-size:12px;font-weight:700;color:var(--rose,#C9707F);margin:16px 0 0}
+.dayhead:first-child{margin-top:0}
+/* admin */
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ak{background:var(--bg);border-radius:14px;padding:12px}
+.ak b{display:block;font-size:24px;color:var(--brand);line-height:1.15}
+.ak span{font-size:11.5px;color:var(--muted)}
+.ak.warn b{color:var(--red)}
+.pres{display:flex;gap:6px;flex-wrap:wrap}
+.pre{display:flex;flex-direction:column;align-items:center;gap:5px;width:68px;text-align:center}
+.pre .av{width:46px;height:46px;font-size:15px;position:relative}
+.pre .av i{position:absolute;bottom:-3px;left:-3px;min-width:20px;height:20px;border-radius:999px;border:2px solid #fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center;color:#fff;background:var(--ok);padding:0 3px}
+.pre.off .av{filter:grayscale(.85);opacity:.5}
+.pre.off .av i{background:#B8ADB0}
+.pre small{font-size:11px;line-height:1.3}
+.emp{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.emp:last-child{border-bottom:0}
+.emp .av{width:34px;height:34px;font-size:12px}
+.emp .nm{font-size:13px;font-weight:600}
+.bar{height:7px;border-radius:9px;background:var(--mint);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:9px}
+.emp .num{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
+.emp .num b{color:var(--ink);font-size:13px}
+.picks{display:flex;gap:8px;flex-wrap:wrap}
+.pick{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px 4px 4px;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink)}
+.pick .av{width:26px;height:26px;font-size:10px}
+.pick.on{border-color:var(--brand);background:var(--mint);font-weight:700}
+.mini{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.mini:last-child{border-bottom:0}
+.mini span:last-child{color:var(--muted);white-space:nowrap}
+.report{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.report input{flex:1;min-width:150px}
+.report .go{margin-top:0;width:auto;padding:12px 18px;font-size:14px;flex:none}
+.rlink{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--brand);font-weight:700;text-decoration:none;background:var(--mint);border-radius:12px;padding:12px 14px}
+.two{display:flex;gap:10px}.two > div{flex:1;min-width:0}
+details.done-list summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand);padding:8px 0;list-style:none}
+
+/* روابط العملاء + الشاشة */
+.cli{border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.cli .r1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.cli b{font-size:14px}.cli small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.cli .off{font-size:11px;color:var(--red);background:rgba(180,35,24,.08);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.cli .pb{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:12px;font-weight:700;color:var(--brand)}
+.cli .pb .bar{flex:1;margin:0}
+.cli .acts{margin-top:10px}
+.linkbox{display:flex;gap:6px;margin-top:10px}
+.linkbox input{flex:1;font-size:12px;direction:ltr;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);min-width:0}
+.linkbox button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;padding:0 14px;font-size:13px}
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1;accent-color:#6E001B}
+.range b{min-width:46px;text-align:center;color:var(--brand)}
+.tog{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.tog label{display:flex;align-items:center;gap:6px}
+.tog input{accent-color:#6E001B;width:17px;height:17px}
+.calnote{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.6}
+.calnote svg{width:18px;height:18px;stroke:var(--brand);flex:none}
+.scr{background:linear-gradient(150deg,#2B000B,#6E001B);border-radius:16px;padding:16px;color:#fff;display:flex;gap:14px;align-items:center}
+.scr svg{width:44px;height:44px;stroke:#fff;flex:none;opacity:.9}
+.scr p{margin:0;font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.8)}
+.scr b{display:block;font-size:15px;color:#fff}
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btnrow button,.btnrow a{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-weight:700;font-size:13px;color:var(--ink);text-align:center;text-decoration:none;min-width:110px}
+.btnrow .pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (max-width:420px){.agrid{grid-template-columns:repeat(2,1fr)}.two{flex-direction:column;gap:0}}
+@media (max-width:420px){
+  .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi.ring{grid-column:1/-1;min-height:80px;justify-content:center}
+  .kpi{min-height:88px;padding:10px 9px}
+  .kpi .val{font-size:22px}
+  .people{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+<meta name="theme-color" content="#6E001B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مهام اليسر">
+<script>
+/* بديل google.script.run: يستدعي Apps Script كواجهة JSON بدون حسابات Google */
+window.__STATIC = true;
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbwuVMsqRc-cvDj2VICFI6u0gONvybbayPpE-lIeH9cPYDaxCcgpHT_jSjTlxu_6SUpSpg/exec';
+  function mk(ok, fail){
+    return new Proxy({}, { get: function(_, fn){
+      if (fn === 'withSuccessHandler') return function(h){ return mk(h, fail); };
+      if (fn === 'withFailureHandler') return function(h){ return mk(ok, h); };
+      return function(){
+        var args = Array.prototype.slice.call(arguments);
+        var tries = 0;
+        (function go(){
+          fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), credentials: 'omit', redirect: 'follow' })
+            .then(function(r){ return r.json(); })
+            .then(function(j){
+              if (j && j.ok){ if (ok) ok(j.result); }
+              else if (fail) fail(new Error((j && j.error) || 'حدث خطأ، حاول مجدداً'));
+            })
+            .catch(function(){
+              if (++tries < 2) return setTimeout(go, 1200);
+              if (fail) fail(new Error('تعذّر الاتصال بالخادم — تحقّق من الإنترنت وحاول مجدداً'));
+            });
+        })();
+      };
+    }});
+  }
+  window.google = { script: { run: mk(null, null) } };
+})();
+if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+</script>
+</head>
+<body>
+
+<div id="splash" class="blueprint"><div class="mark"><svg viewBox="20 64 108 114" class="logo"><path d="M122.9 69.4L53.1 104.1L24.0 119.8L77.4 154.9L40.2 120.4L117.9 76.1L98.5 156.9L90.2 150.8L65.5 128.5L107.9 92.6L109.8 87.1L56.8 121.4L99.0 169.4L104.4 174.2Z"/></svg></div></div>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="blueprint hide">
+  <svg class="deco" style="left:-40px;bottom:-6px;width:320px;height:277px;opacity:.15" viewBox="-122.0 -2 244.0 211.8"><path stroke-dasharray="4 4" opacity=".6" d="M0.0 0.0L-20.0 34.6L20.0 34.6Z"/><path stroke-dasharray="4 4" opacity=".6" d="M-20.0 34.6L-40.0 69.3L0.0 69.3Z"/><path stroke-dasharray="4 4" opacity=".6" d="M20.0 34.6L0.0 69.3L40.0 69.3Z"/><path d="M-40.0 69.3L-60.0 103.9L-20.0 103.9Z"/><path d="M0.0 69.3L-20.0 103.9L20.0 103.9Z"/><path d="M40.0 69.3L20.0 103.9L60.0 103.9Z"/><path d="M-60.0 103.9L-80.0 138.6L-40.0 138.6Z"/><path d="M-20.0 103.9L-40.0 138.6L0.0 138.6Z"/><path d="M20.0 103.9L0.0 138.6L40.0 138.6Z"/><path d="M60.0 103.9L40.0 138.6L80.0 138.6Z"/><path d="M-80.0 138.6L-100.0 173.2L-60.0 173.2Z"/><path d="M-40.0 138.6L-60.0 173.2L-20.0 173.2Z"/><path d="M0.0 138.6L-20.0 173.2L20.0 173.2Z"/><path d="M40.0 138.6L20.0 173.2L60.0 173.2Z"/><path d="M80.0 138.6L60.0 173.2L100.0 173.2Z"/><path d="M-100.0 173.2L-120.0 207.8L-80.0 207.8Z"/><path d="M-60.0 173.2L-80.0 207.8L-40.0 207.8Z"/><path d="M-20.0 173.2L-40.0 207.8L0.0 207.8Z"/><path d="M20.0 173.2L0.0 207.8L40.0 207.8Z"/><path d="M60.0 173.2L40.0 207.8L80.0 207.8Z"/><path d="M100.0 173.2L80.0 207.8L120.0 207.8Z"/></svg>
+  <div class="lg-head">
+    <svg viewBox="20 64 337 114" class="logo"><path d="M122.9 69.4L53.1 104.1L24.0 119.8L77.4 154.9L40.2 120.4L117.9 76.1L98.5 156.9L90.2 150.8L65.5 128.5L107.9 92.6L109.8 87.1L56.8 121.4L99.0 169.4L104.4 174.2Z"/><path class="lt" d=""/></svg>
+    <h1>بوابة المهام اليومية</h1>
+    <p>مكتب <span id="lgOffice">اليسر</span> للاستشارات الهندسية</p>
+  </div>
+
+  <div class="lg-card">
+    <div id="stepWho">
+      <h2>من أنت؟</h2>
+      <p class="hint">اختر اسمك لتسجيل الدخول إلى مساحتك الخاصة</p>
+      <div class="people" id="people"></div>
+    </div>
+
+    <div id="stepPin" class="hide">
+      <div class="who-sel">
+        <div class="av" id="pinAv"></div>
+        <div style="flex:1"><b id="pinName"></b><button class="linkbtn" id="backWho">لست أنت؟ غيّر الاسم</button></div>
+      </div>
+      <div class="pin-step" id="pinTitle">أدخل رمزك السري</div>
+      <div class="dots" id="dots"></div>
+      <div class="pin-msg" id="pinMsg"></div>
+      <div class="pad" id="pad"></div>
+    </div>
+  </div>
+  <div class="lg-foot"><b>نبني بيُسر</b><span class="lat">Building with ease</span><br>كل موظف يدخل برمزه الخاص · المهام تُحفظ مباشرة في سجل المكتب</div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app" class="hide">
+  <header class="top blueprint">
+    <svg class="deco" style="left:-20px;top:24px;width:340px;height:160px;opacity:.16" viewBox="20 0 360 120"><path opacity="1" d="M140 10L40 60L140 110"/><path opacity="0.8" d="M168 10L70 60L168 110"/><path opacity="0.6" d="M208 10L114 60L208 110"/><path opacity="0.4" d="M264 10L176 60L264 110"/><path opacity="0.25" d="M336 10L255 60L336 110"/></svg>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brandrow">
+          <svg viewBox="20 64 337 114" class="logo"><path d="M122.9 69.4L53.1 104.1L24.0 119.8L77.4 154.9L40.2 120.4L117.9 76.1L98.5 156.9L90.2 150.8L65.5 128.5L107.9 92.6L109.8 87.1L56.8 121.4L99.0 169.4L104.4 174.2Z"/><path class="lt" d=""/></svg><span class="sep"></span><small>بوابة المهام</small><b id="office" class="hide"></b>
+        </div>
+        <div style="position:relative">
+          <button class="me" id="meBtn"><span id="meName"></span><div class="av" id="meAv"></div></button>
+          <div class="menu hide" id="menu" style="left:0">
+            <button id="refreshBtn">تحديث البيانات</button>
+            <button id="logoutBtn" style="color:var(--red)">تسجيل الخروج</button>
+          </div>
+        </div>
+      </div>
+      <div class="greet">
+        <h1 id="hello"></h1>
+        <p id="dateLine"></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi ring">
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#F3E7E9" stroke-width="4"/><circle id="ringArc" cx="18" cy="18" r="15.5" fill="none" stroke="#6E001B" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg>
+        <div class="t"><b id="kPct">0%</b><span class="lbl">إنجاز أسبوعك</span></div>
+      </div>
+      <div class="kpi"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div><div class="val" id="kToday">0</div><div class="lbl">مهامك اليوم</div></div></div>
+      <div class="kpi"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><div><div class="val" id="kOpen">0</div><div class="lbl">مفتوحة</div></div></div>
+      <div class="kpi fire"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 2 1.5 3 2.5 3.5C11 8 12.5 5 15 3c0 3 4 5.5 4 11.5C19 18.3 16 21 12 21z"/></svg></div><div><div class="val" id="kStreak">0</div><div class="lbl">أيام متتالية</div></div></div>
+    </div>
+
+    <!-- تسجيل -->
+    <div id="tab-new">
+      <div class="sect">
+        <div class="card">
+          <div class="cardhead"><h3>نشاطك آخر 7 أيام <span class="lat">Activity</span></h3><span id="weekTotal"></span></div>
+          <div class="week" id="week"></div>
+        </div>
+      </div>
+      <div class="sect">
+        <div class="card">
+          <div class="f-title">
+            <h2>مهمة جديدة</h2>
+            <label class="datepill"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#6E001B" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><input type="date" id="date"></label>
+          </div>
+
+          <label class="lab" for="project">المشروع / العميل</label>
+          <input class="field" id="project" list="projList" placeholder="اكتب اسم المشروع أو اختر من القائمة" autocomplete="off">
+          <datalist id="projList"></datalist>
+          <div class="quick" id="quick"></div>
+
+          <span class="lab">تصنيف النشاط</span>
+          <div class="cats" id="cats"></div>
+
+          <label class="lab" for="details">ماذا أنجزت؟</label>
+          <textarea class="field" id="details" placeholder="صف المهمة باختصار… مثال: اجتماع تنسيقي مع المقاول لبدء أعمال التأسيس"></textarea>
+
+          <span class="lab">حالة الإنجاز</span>
+          <div class="pills" id="statuses"></div>
+
+          <span class="lab">الأولوية</span>
+          <div class="seg" id="priorities"></div>
+
+          <details class="more">
+            <summary>إضافة مبلغ أو ملاحظات</summary>
+            <label class="lab" for="amount">المبلغ (ر.س) <small>اختياري</small></label>
+            <input class="field" id="amount" inputmode="decimal" placeholder="0.00">
+            <label class="lab" for="notes">ملاحظات وتوصيات <small>اختياري</small></label>
+            <textarea class="field" id="notes" style="min-height:70px"></textarea>
+          </details>
+
+          <button class="go" id="submit"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>تسجيل المهمة</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- مهامي -->
+    <div id="tab-open" class="hide">
+      <div class="sect hide" id="asgSect"><div class="card"><div class="cardhead"><h3>مهام مسندة إليك <span class="lat">Assigned</span></h3><span id="asgCount"></span></div><div id="asgList"></div></div></div>
+      <div class="sect"><div class="card"><div class="cardhead"><h3>مهامك المفتوحة <span class="lat">Open</span></h3><span>حدّث حالتها بلمسة</span></div><div id="openList"></div></div></div>
+    </div>
+
+    <!-- يومي -->
+    <div id="tab-today" class="hide">
+      <div class="sect"><div class="card">
+        <div class="teamnote"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#4A0012" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3 3.1-5.5 7-5.5s7 2.5 7 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.6c2.3.7 4 2.6 4 5.4"/></svg><span id="teamLine"></span></div>
+        <div class="cardhead"><h3>ما أنجزته اليوم <span class="lat">Today</span></h3><span id="todayLbl"></span></div>
+        <div id="todayList"></div>
+      </div></div>
+    </div>
+
+    <!-- الحائط -->
+    <div id="tab-wall" class="hide">
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>حائط الفريق <span class="lat">Team wall</span></h3><span>آخر 7 أيام</span></div>
+        <div id="wallList"><div class="empty">جاري التحميل…</div></div>
+      </div></div>
+    </div>
+
+    <!-- الإدارة (للمدير فقط) -->
+    <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>لوحة المدير <span class="lat">Dashboard</span></h3><span id="admMonth"></span></div>
+        <div class="agrid" id="admKpis"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>حضور اليوم <span class="lat">Today</span></h3><span id="admTodaySum"></span></div>
+        <div class="pres" id="admToday"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>إسناد مهمة <span class="lat">Assign</span></h3><span>يصل الموظف إشعار فوري</span></div>
+        <span class="lab" style="margin-top:4px">المكلّف</span>
+        <div class="picks" id="asgWho"></div>
+        <label class="lab" for="asgProject">المشروع / العميل</label>
+        <input class="field" id="asgProject" list="projList" autocomplete="off" placeholder="اسم المشروع أو العميل">
+        <label class="lab" for="asgDetails">المهمة المطلوبة</label>
+        <textarea class="field" id="asgDetails" placeholder="صف المهمة المطلوبة بوضوح…" style="min-height:80px"></textarea>
+        <div class="two">
+          <div><label class="lab" for="asgCat">التصنيف</label><select class="field" id="asgCat"></select></div>
+          <div><label class="lab" for="asgDue">موعد التسليم</label><input class="field" type="date" id="asgDue"></div>
+        </div>
+        <span class="lab">الأولوية</span>
+        <div class="seg" id="asgPri"></div>
+        <button class="go" id="asgSend"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>إسناد وإرسال إشعار</span></button>
+        <div class="calnote"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="calTxt">المهام التي لها موعد تُضاف تلقائياً لتقويم Google «مهام مكتب اليسر»، ويُدعى إليها المكلّف والمدير والمدقق.</span></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>متابعة المهام المسندة <span class="lat">Tracking</span></h3><span id="admOpenSum"></span></div>
+        <div id="admAsg"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>أداء الفريق هذا الشهر <span class="lat">Team</span></h3></div>
+        <div id="admEmp"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>أبرز المشاريع <span class="lat">Projects</span></h3></div>
+        <div id="admProj"></div>
+        <div class="subhead" style="margin-top:16px">توزيع الأنشطة</div>
+        <div id="admCat"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>روابط متابعة العملاء <span class="lat">Client links</span></h3><span id="cliSum"></span></div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.7">رابط خاص لكل عميل يتابع منه سير مشروعه بهوية اليسر — للقراءة فقط، بدون مبالغ أو ملاحظات داخلية.</p>
+        <div id="cliList"><div class="empty" style="padding:14px">جاري التحميل…</div></div>
+        <button class="go" id="cliNew" style="background:#fff;color:var(--brand);border:1.5px dashed var(--brand);box-shadow:none"><span>+ رابط عميل جديد</span></button>
+        <div id="cliForm" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:6px">
+          <label class="lab" for="cliProject">المشروع</label>
+          <input class="field" id="cliProject" list="cliProjList" autocomplete="off" placeholder="اختر المشروع كما هو في السجل"><datalist id="cliProjList"></datalist>
+          <label class="lab" for="cliClient">اسم العميل</label>
+          <input class="field" id="cliClient" placeholder="مثال: أ. عبدالله الحربي">
+          <span class="lab">نسبة الإنجاز</span>
+          <div class="range"><input type="range" id="cliProg" min="0" max="100" step="5" value="0"><b id="cliProgV">0%</b></div>
+          <label class="lab" for="cliStage">المرحلة الحالية</label>
+          <select class="field" id="cliStage"></select>
+          <label class="lab" for="cliMsg">رسالة للعميل (اختياري)</label>
+          <textarea class="field" id="cliMsg" style="min-height:70px" placeholder="مثال: اعتمدنا المخطط المعماري ونعمل الآن على المخططات الإنشائية…"></textarea>
+          <div class="tog"><label><input type="checkbox" id="cliDet" checked>إظهار تفاصيل الأعمال وأسماء المهندسين</label><label><input type="checkbox" id="cliAct" checked>الرابط مفعّل</label></div>
+          <div class="btnrow"><button type="button" class="pri" id="cliSave">حفظ الرابط</button><button type="button" id="cliCancel">إلغاء</button></div>
+        </div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>شاشة المكتب <span class="lat">Live board</span></h3></div>
+        <div class="scr"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 13l3-3 3 2 5-5"/></svg>
+          <div><b>لوحة حيّة لتلفاز المكتب</b><p>تعرض نشاط الفريق لحظة بلحظة، والحضور، ونجم الشهر، والمهام المسندة — وتتحدّث كل دقيقة.</p></div></div>
+        <div class="linkbox hide" id="scrBox"><input id="scrUrl" readonly><button type="button" id="scrCopy">نسخ</button></div>
+        <div class="btnrow"><a class="pri" id="scrOpen" target="_blank" href="#">فتح الشاشة</a><button type="button" id="scrNew">رابط جديد</button></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>التقرير الشهري <span class="lat">PDF report</span></h3><span>بهوية اليسر</span></div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.7">يُنشأ تلقائياً يوم 1 من كل شهر ويصلك بالبريد، ويُحفظ في مجلد «تقارير اليسر الشهرية» في الدرايف. ويمكنك إنشاؤه لأي شهر الآن.</p>
+        <div class="report"><input class="field" type="month" id="repMonth"><button class="go" id="repBtn"><span>إنشاء التقرير PDF</span></button></div>
+        <div id="repOut"></div>
+      </div></div>
+    </div>
+  </div>
+
+  <nav class="nav"><div class="in">
+    <button data-tab="new" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/></svg>تسجيل</button>
+    <button data-tab="open"><span class="cnt hide" id="navCnt"></span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>مهامي</button>
+    <button data-tab="wall"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>الحائط</button>
+    <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>يومي</button>
+    <button data-tab="admin" class="hide" id="navAdmin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>الإدارة</button>
+  </div></nav>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var TOK_KEY = 'alyusr_portal_token';
+var S = { token:'', dash:null, team:[], who:null, pin:'', pinFirst:'', mode:'login', category:'', status:'', priority:'' };
+var $ = function(id){ return document.getElementById(id); };
+
+var ICONS = {
+  'تواصل مع عميل':'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/>',
+  'اجتماع مكتب':'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3 3.1-5.5 7-5.5s7 2.5 7 5.5M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.6c2.3.7 4 2.6 4 5.4"/>',
+  'زيارة موقع':'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  'تطوير أعمال':'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  'تصميم':'<path d="M3 21l3.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L3 21z"/><path d="M13.5 6.5l3 3"/>',
+  'تواصل مهني':'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  'مشتريات':'<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1"/><circle cx="17" cy="19.5" r="1"/>',
+  'متابعة مراجعين':'<rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 3.5h6V7H9zM9 14l2 2 4-4"/>',
+  'أخرى':'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'
+};
+var DEF_ICON = '<rect x="4" y="4" width="16" height="16" rx="4"/>';
+var ST_COL = { 'مكتمل':'#1E8E57', 'قيد التنفيذ':'#C58A12', 'مخطط له':'#2F6FB3', 'معلق':'#C2622D', 'ملغى':'#8A9390' };
+var PR_COL = { 'عالية':'#B42318', 'متوسطة':'#C58A12', 'منخفضة':'#1E8E57' };
+var DAY_SHORT = {'الأحد':'أحد','الاثنين':'اثنين','الثلاثاء':'ثلاثاء','الأربعاء':'أربعاء','الخميس':'خميس','الجمعة':'جمعة','السبت':'سبت'};
+var AV_COL = ['#6E001B','#8C2A3F','#4A0012','#A8505F','#B8606F','#5C2230','#7A3346','#963A50'];
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function stCol(s){ return ST_COL[s] || '#6E001B'; }
+function nameParts(n){ var t = String(n).trim().split(/\s+/), title = []; while (t.length > 1 && /\.$/.test(t[0])) title.push(t.shift()); return { title: title.join(' '), first: t[0] || '', second: t[1] || '' }; }
+function initials(n){ var p = nameParts(n); return p.first.charAt(0) + (p.second ? p.second.charAt(0) : ''); }
+function shortName(n){ var p = nameParts(n); return (p.title ? p.title + ' ' : '') + p.first; }
+function avCol(n){ var h = 0; for (var i=0;i<n.length;i++) h = (h*31 + n.charCodeAt(i)) >>> 0; return AV_COL[h % AV_COL.length]; }
+function avatar(el, n){ el.textContent = initials(n); el.style.background = avCol(n); }
+function svg(path, w){ return '<svg viewBox="0 0 24 24" fill="none" stroke-width="' + (w||1.8) + '" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>'; }
+function lsGet(){ try { return localStorage.getItem(TOK_KEY) || ''; } catch(e){ return ''; } }
+function lsSet(v){ try { if (v) localStorage.setItem(TOK_KEY, v); else localStorage.removeItem(TOK_KEY); } catch(e){} }
+
+function toast(msg, err){
+  var t = $('toast'); t.textContent = msg; t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.className = 'toast'; }, 3400);
+}
+function call(fn, args, ok, fail){
+  var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){
+    var m = String((e && e.message) || 'حدث خطأ، حاول مجدداً').replace(/^\s*Error:\s*/i, '');
+    if (m.indexOf('AUTH:') !== -1){ lsSet(''); S.token=''; showLogin(); toast(m.replace(/^.*AUTH:\s*/,''), true); return; }
+    if (fail) fail(m); else toast(m, true);
+  });
+  r[fn].apply(r, args);
+}
+function show(id){ ['splash','login','app'].forEach(function(x){ $(x).classList.toggle('hide', x !== id); }); window.scrollTo(0,0); }
+
+/* ================= LOGIN ================= */
+function showLogin(){
+  show('splash');
+  call('getLoginInfo', [], function(info){
+    S.team = info.team; $('lgOffice').textContent = String(info.office).replace(/^مكتب\s*/, '');
+    var box = $('people'); box.innerHTML = '';
+    if (!info.team.length){ box.innerHTML = '<div class="empty" style="grid-column:1/-1">لم تُضف أسماء الفريق بعد.<br>أضيفوها في ورقة «الفريق» في ملف السجل.</div>'; }
+    info.team.forEach(function(m){
+      var b = document.createElement('button'); b.className = 'person';
+      b.innerHTML = '<div class="av"></div><span>' + esc(m.name) + '</span>' + (m.hasPin ? '' : '<small>دخول أول</small>');
+      avatar(b.querySelector('.av'), m.name);
+      b.onclick = function(){ pickWho(m); };
+      box.appendChild(b);
+    });
+    $('stepWho').classList.remove('hide'); $('stepPin').classList.add('hide');
+    show('login');
+  });
+}
+function pickWho(m){
+  S.who = m; S.pin = ''; S.pinFirst = ''; S.mode = m.hasPin ? 'login' : 'create1';
+  $('pinName').textContent = m.name; avatar($('pinAv'), m.name);
+  $('stepWho').classList.add('hide'); $('stepPin').classList.remove('hide');
+  pinTitle(); drawDots(); $('pinMsg').textContent = '';
+}
+function pinTitle(){
+  $('pinTitle').textContent = S.mode === 'login' ? 'أدخل رمزك السري' :
+    S.mode === 'create1' ? 'أول دخول: أنشئ رمزاً سرياً خاصاً بك (4 إلى 6 أرقام)' : 'أعد إدخال الرمز للتأكيد';
+}
+function drawDots(){
+  var n = Math.max(4, S.pin.length);
+  var d = $('dots'); d.innerHTML = '';
+  for (var i=0;i<n;i++){
+    var x = document.createElement('i'); if (i < S.pin.length) x.className = 'on'; d.appendChild(x);
+  }
+}
+function buildPad(){
+  var keys = ['1','2','3','4','5','6','7','8','9','del','0','ok'];
+  var pad = $('pad'); pad.innerHTML = '';
+  keys.forEach(function(k){
+    var b = document.createElement('button');
+    if (k === 'del'){ b.className = 'ghost'; b.innerHTML = '⌫'; }
+    else if (k === 'ok'){ b.className = 'ok'; b.textContent = 'دخول'; }
+    else b.textContent = k;
+    b.onclick = function(){ key(k); };
+    pad.appendChild(b);
+  });
+}
+function key(k){
+  if ($('stepPin').classList.contains('hide')) return;
+  $('pinMsg').textContent = '';
+  if (k === 'del'){ S.pin = S.pin.slice(0,-1); drawDots(); return; }
+  if (k === 'ok'){ submitPin(); return; }
+  if (S.pin.length >= 6) return;
+  S.pin += k; drawDots();
+}
+function pinError(msg){
+  $('pinMsg').textContent = msg; var d = $('dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+  S.pin = ''; drawDots();
+}
+function submitPin(){
+  if (S.pin.length < 4) return pinError('الرمز من 4 إلى 6 أرقام');
+  if (S.mode === 'create1'){ S.pinFirst = S.pin; S.pin = ''; S.mode = 'create2'; pinTitle(); drawDots(); return; }
+  if (S.mode === 'create2' && S.pin !== S.pinFirst){ S.mode = 'create1'; S.pinFirst = ''; pinTitle(); return pinError('الرمزان غير متطابقين، ابدأ من جديد'); }
+  var fn = S.mode === 'login' ? 'login' : 'createPin';
+  $('pinMsg').innerHTML = '<span style="color:var(--muted)">جاري التحقق…</span>';
+  call(fn, [S.who.name, S.pin], function(res){
+    S.token = res.token; lsSet(res.token); loadApp();
+  }, function(m){ pinError(m); });
+}
+document.addEventListener('keydown', function(e){
+  if ($('login').classList.contains('hide')) return;
+  if (/^[0-9]$/.test(e.key)) key(e.key);
+  else if (e.key === 'Backspace') key('del');
+  else if (e.key === 'Enter') key('ok');
+});
+
+/* ================= APP ================= */
+function loadApp(){
+  show('splash');
+  call('getDashboard', [S.token], function(d){ renderAll(d, true); show('app'); switchTab('new'); notifyAssigned(unseenOf(d)); });
+}
+function renderAll(d, first){
+  S.dash = d;
+  $('office').textContent = d.office;
+  $('meName').textContent = nameParts(d.name).first; avatar($('meAv'), d.name);
+  var h = new Date().getHours();
+  $('hello').textContent = (h < 12 ? 'صباح الخير' : 'مساء الخير') + '، ' + shortName(d.name);
+  var p = d.today.split('-'); var dt = new Date(+p[0], +p[1]-1, +p[2], 12);
+  var greg = '', hij = '';
+  try { greg = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(dt); } catch(e){ greg = d.todayDay + ' ' + d.today; }
+  try { hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {day:'numeric', month:'long', year:'numeric'}).format(dt); } catch(e){}
+  $('dateLine').textContent = greg + (hij ? ' · ' + hij : '');
+
+  // KPIs
+  var pct = d.weekTotal ? Math.round(d.weekDone * 100 / d.weekTotal) : 0;
+  $('kPct').textContent = pct + '%';
+  setTimeout(function(){ $('ringArc').setAttribute('stroke-dasharray', pct + ' 100'); }, 60);
+  $('kToday').textContent = d.mineToday.length; $('kOpen').textContent = d.open.length; $('kStreak').textContent = d.streak;
+  var openAll = d.open.length + (d.assigned || []).length;
+  var nc = $('navCnt'); nc.textContent = openAll; nc.classList.toggle('hide', !openAll);
+  $('navAdmin').classList.toggle('hide', !d.isManager);
+  document.querySelector('.nav .in').style.setProperty('--n', document.querySelectorAll('.nav button:not(.hide)').length);
+  renderAssigned(d);
+
+  // Week
+  var max = 1; d.week.forEach(function(w){ if (w.count > max) max = w.count; });
+  $('week').innerHTML = d.week.map(function(w, i){
+    var hgt = w.count ? Math.max(14, Math.round(w.count / max * 62)) : 6;
+    return '<div class="wk' + (i === 6 ? ' today' : '') + '"><div class="b' + (w.count ? ' has' : '') + '" style="height:' + hgt + 'px">' +
+      (w.count ? '<span class="n">' + w.count + '</span>' : '') + '</div><small>' + esc(DAY_SHORT[w.day] || w.day) + '</small></div>';
+  }).join('');
+  $('weekTotal').textContent = tasksWord(d.weekTotal) + ' · ' + d.weekDone + ' مكتملة';
+
+  if (first){
+    $('date').value = d.today;
+    S.status = d.statuses[0]; S.priority = d.priorities[Math.min(1, d.priorities.length-1)]; S.category = '';
+  }
+  $('projList').innerHTML = d.projects.map(function(x){ return '<option value="' + esc(x) + '">'; }).join('');
+  $('quick').innerHTML = '';
+  d.recentProjects.forEach(function(x){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = x;
+    b.onclick = function(){ $('project').value = x; };
+    $('quick').appendChild(b);
+  });
+  renderCats(); renderStatuses(); renderPriorities(); renderOpen(); renderToday();
+}
+function renderCats(){
+  var box = $('cats'); box.innerHTML = '';
+  S.dash.categories.forEach(function(c){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (c === S.category ? ' on' : '');
+    b.innerHTML = svg(ICONS[c] || DEF_ICON) + '<span>' + esc(c) + '</span>';
+    b.onclick = function(){ S.category = c; renderCats(); };
+    box.appendChild(b);
+  });
+}
+function renderStatuses(){
+  var box = $('statuses'); box.innerHTML = '';
+  S.dash.statuses.forEach(function(s){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pill' + (s === S.status ? ' on' : '');
+    b.style.color = s === S.status ? stCol(s) : '';
+    b.innerHTML = '<i style="background:' + stCol(s) + '"></i><span style="color:var(--ink)">' + esc(s) + '</span>';
+    b.onclick = function(){ S.status = s; renderStatuses(); };
+    box.appendChild(b);
+  });
+}
+function renderPriorities(){
+  var box = $('priorities'); box.innerHTML = '';
+  box.style.gridTemplateColumns = 'repeat(' + S.dash.priorities.length + ',1fr)';
+  S.dash.priorities.forEach(function(p){
+    var b = document.createElement('button'); b.type = 'button'; b.className = p === S.priority ? 'on' : '';
+    b.innerHTML = '<i style="background:' + (PR_COL[p] || '#6E001B') + '"></i>' + esc(p);
+    b.onclick = function(){ S.priority = p; renderPriorities(); };
+    box.appendChild(b);
+  });
+}
+function badge(s){ var c = stCol(s); return '<span class="badge" style="color:' + c + ';background:' + c + '18">' + esc(s) + '</span>'; }
+function renderOpen(){
+  var box = $('openList'), d = S.dash;
+  if (!d.open.length){ box.innerHTML = '<div class="empty">' + svg('<path d="M5 12l5 5 9-10"/>', 1.6) + '<div>لا توجد مهام مفتوحة — عمل رائع!</div></div>'; return; }
+  box.innerHTML = '';
+  d.open.forEach(function(t){
+    var div = document.createElement('div'); div.className = 'task';
+    div.innerHTML = '<div class="row1"><b>' + esc(t.project) + '</b>' + badge(t.status) + '</div><p>' + esc(t.details) + '</p>' +
+      '<div class="meta"><span>' + esc(t.date) + '</span>' + (t.category ? '<span>' + esc(t.category) + '</span>' : '') + (t.priority ? '<span>أولوية ' + esc(t.priority) + '</span>' : '') + '</div><div class="acts"></div>';
+    var acts = div.querySelector('.acts');
+    d.statuses.filter(function(s){ return s !== t.status; }).forEach(function(s, i){
+      var b = document.createElement('button'); b.type = 'button';
+      if (s === d.statuses[0]){ b.className = 'done'; b.textContent = '✓ تم الإنجاز'; } else b.textContent = s;
+      b.onclick = function(){
+        Array.prototype.forEach.call(acts.children, function(x){ x.disabled = true; });
+        call('updateTaskStatus', [S.token, t.row, s, t.details], function(nd){ renderAll(nd); toast('تم تحديث الحالة إلى «' + s + '»'); },
+          function(m){ Array.prototype.forEach.call(acts.children, function(x){ x.disabled = false; }); toast(m, true); });
+      };
+      if (s === d.statuses[0]) acts.insertBefore(b, acts.firstChild); else acts.appendChild(b);
+    });
+    box.appendChild(div);
+  });
+}
+function renderToday(){
+  var d = S.dash;
+  $('teamLine').textContent = d.teamToday ? 'سجّل الفريق اليوم ' + tasksWord(d.teamToday) : 'لم يسجّل الفريق أي مهمة اليوم بعد';
+  $('todayLbl').textContent = tasksWord(d.mineToday.length);
+  var box = $('todayList');
+  if (!d.mineToday.length){ box.innerHTML = '<div class="empty">' + svg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', 1.6) + '<div>لم تسجّل مهام اليوم بعد</div></div>'; return; }
+  box.innerHTML = '<div class="tl">' + d.mineToday.map(function(t){
+    return '<div class="it" style="--c:' + stCol(t.status) + '"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(t.project) + '</b>' + badge(t.status) + '</div><p>' + esc(t.details) + '</p></div>';
+  }).join('') + '</div>';
+}
+function switchTab(tab){
+  ['new','open','today','wall','admin'].forEach(function(x){ $('tab-' + x).classList.toggle('hide', x !== tab); });
+  if (tab === 'wall') loadWall();
+  if (tab === 'admin'){ loadAdmin(); if (!S.cli) loadClients(); if (!$('scrUrl').value) loadScreen(false); }
+  Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.onclick = function(){ switchTab(b.dataset.tab); }; });
+
+function submitTask(){
+  var t = { date: $('date').value, project: $('project').value.trim(), category: S.category, details: $('details').value.trim(),
+            status: S.status, priority: S.priority, amount: $('amount').value, notes: $('notes').value.trim() };
+  if (!t.project){ $('project').focus(); return toast('اكتب اسم المشروع أو العميل', true); }
+  if (!t.category) return toast('اختر تصنيف النشاط', true);
+  if (!t.details){ $('details').focus(); return toast('اكتب ماذا أنجزت', true); }
+  var btn = $('submit'); btn.disabled = true; btn.innerHTML = '<div class="spin"></div><span>جاري التسجيل…</span>';
+  call('submitTask', [S.token, t], function(res){
+    resetBtn(); success(res.row);
+    $('details').value = ''; $('amount').value = ''; $('notes').value = ''; $('project').value = '';
+    S.category = ''; renderAll(res.dash);
+  }, function(m){ resetBtn(); toast(m, true); });
+}
+function resetBtn(){ var b = $('submit'); b.disabled = false; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>تسجيل المهمة</span>'; }
+function success(row, title, text){
+  var ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = '<div class="box okb"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="26"/><path d="M17 29l8 8 15-17"/></svg><h3>' + (title || 'سُجّلت المهمة') + '</h3><p>' + (text || ('أُضيفت في السطر ' + row + ' من سجل الرصد اليومي')) + '</p></div>';
+  document.body.appendChild(ov);
+  var close = function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.onclick = close; setTimeout(close, 1900);
+}
+
+/* ================= أدوات عامة ================= */
+function tasksWord(n){ n = Number(n) || 0; if (n === 0) return 'لا مهام'; if (n === 1) return 'مهمة واحدة'; if (n === 2) return 'مهمتان'; if (n <= 10) return n + ' مهام'; return n + ' مهمة'; }
+var ICO = {
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  clap:'<path d="M7 11.5V5.8a1.6 1.6 0 0 1 3.2 0V10"/><path d="M10.2 9.5V4.6a1.6 1.6 0 0 1 3.2 0V10"/><path d="M13.4 9.6V6a1.6 1.6 0 0 1 3.2 0v7.4a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.5-2.1L2.4 15a1.7 1.7 0 0 1 2.6-2.2L7 14.6"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'
+};
+function dueChip(a){
+  if (!a.due) return '<span class="due ok">بدون موعد</span>';
+  if (a.overdue) return '<span class="due late">متأخرة ' + (-a.daysLeft === 1 ? 'يوماً' : (-a.daysLeft) + ' أيام') + '</span>';
+  if (a.daysLeft === 0) return '<span class="due today">تُسلَّم اليوم</span>';
+  if (a.daysLeft === 1) return '<span class="due soon">تُسلَّم غداً</span>';
+  if (a.daysLeft <= 3) return '<span class="due soon">بعد ' + a.daysLeft + ' أيام</span>';
+  return '<span class="due ok">حتى ' + esc(a.due) + '</span>';
+}
+function unseenOf(d){ return (d.assigned || []).filter(function(a){ return !a.seen && a.status === 'جديدة'; }); }
+
+/* ================= المهام المسندة ================= */
+function renderAssigned(d){
+  var list = d.assigned || [], box = $('asgList');
+  $('asgSect').classList.toggle('hide', !list.length);
+  $('asgCount').textContent = list.length ? tasksWord(list.length) : '';
+  box.innerHTML = '';
+  list.forEach(function(a){
+    var div = document.createElement('div'); div.className = 'asg' + (a.overdue ? ' late' : '');
+    div.innerHTML = '<div class="from">' + (a.seen ? '' : '<span class="newdot"></span>') + 'أسندها ' + esc(a.by) + (a.created ? ' · ' + esc(a.created.slice(0,10)) : '') + '</div>' +
+      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div><p>' + esc(a.details) + '</p>' +
+      '<div class="meta"><span>' + esc(a.status) + '</span>' + (a.category ? '<span>' + esc(a.category) + '</span>' : '') + (a.priority ? '<span>أولوية ' + esc(a.priority) + '</span>' : '') + '</div><div class="acts"></div>';
+    var acts = div.querySelector('.acts');
+    var mk = function(label, act, cls){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+      b.onclick = function(){ asgAction(a, act, acts); }; acts.appendChild(b);
+    };
+    mk('✓ تم الإنجاز', 'done', 'done');
+    if (a.status === 'جديدة') mk('ابدأ العمل عليها', 'start');
+    box.appendChild(div);
+  });
+}
+function asgAction(a, act, acts){
+  if (acts) Array.prototype.forEach.call(acts.children, function(x){ x.disabled = true; });
+  call('updateAssignment', [S.token, a.id, act], function(res){
+    renderAll(res.dash);
+    if (res.mgr) renderAdmin(res.mgr);
+    if (act === 'done') success(res.row, 'أُنجزت المهمة المسندة', 'سُجّلت في السطر ' + res.row + ' ووصل إشعار للمدير');
+    else if (act === 'start') toast('بدأت العمل على المهمة — بالتوفيق!');
+  }, function(m){ if (acts) Array.prototype.forEach.call(acts.children, function(x){ x.disabled = false; }); toast(m, true); });
+}
+var SHOWN = {};
+function notifyAssigned(list){
+  list = (list || []).filter(function(a){ return !SHOWN[a.id]; });
+  if (!list.length || document.querySelector('.ov')) return;
+  var a = list[0]; SHOWN[a.id] = 1;
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch(e){}
+  var ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = '<div class="box notif"><div class="bell">' + svg(ICO.bell, 1.8) + '</div><h3>مهمة جديدة مسندة إليك</h3>' +
+    '<div style="font-size:13px;color:var(--muted)">من ' + esc(a.by) + (list.length > 1 ? ' · ولديك ' + tasksWord(list.length - 1) + ' أخرى' : '') + '</div>' +
+    '<div class="card2"><b>' + esc(a.project) + '</b><p>' + esc(a.details) + '</p><div style="display:flex;gap:6px;flex-wrap:wrap">' + dueChip(a) +
+    (a.priority ? '<span class="due ok">أولوية ' + esc(a.priority) + '</span>' : '') + '</div></div>' +
+    '<div class="btns"><button class="btn pri" data-act="start">ابدأ الآن</button><button class="btn sec" data-act="seen">اطّلعت عليها</button></div></div>';
+  document.body.appendChild(ov);
+  Array.prototype.forEach.call(ov.querySelectorAll('.btn'), function(b){
+    b.onclick = function(){
+      ov.parentNode.removeChild(ov);
+      call('updateAssignment', [S.token, a.id, b.dataset.act], function(res){ renderAll(res.dash); notifyAssigned(unseenOf(res.dash)); });
+      if (b.dataset.act === 'start') switchTab('open');
+    };
+  });
+}
+function pollNotices(){
+  if (!S.token || !S.dash || document.hidden) return;
+  google.script.run.withSuccessHandler(function(r){
+    if (!S.dash) return;
+    if (r.unseen.length) notifyAssigned(r.unseen);
+    if (r.open !== (S.dash.assigned || []).length) call('getDashboard', [S.token], function(d){ renderAll(d); });
+  }).withFailureHandler(function(){}).getAssignNotices(S.token);
+}
+setInterval(pollNotices, 90000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) pollNotices(); });
+
+/* ================= حائط الفريق ================= */
+function dayLabel(date){
+  var t = S.dash ? S.dash.today : '';
+  if (date === t) return 'اليوم';
+  var p = t.split('-'), y = new Date(+p[0], +p[1]-1, +p[2]-1, 12);
+  var ys = y.getFullYear() + '-' + ('0' + (y.getMonth()+1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2);
+  return date === ys ? 'أمس' : null;
+}
+function loadWall(){
+  if (!$('wallList').children.length || !S.wall) $('wallList').innerHTML = '<div class="empty">جاري التحميل…</div>';
+  call('getWall', [S.token], renderWall);
+}
+function renderWall(w){
+  S.wall = w;
+  var box = $('wallList');
+  if (!w.items.length){ box.innerHTML = '<div class="empty">' + svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 1.6) + '<div>لا توجد أنشطة في آخر 7 أيام</div></div>'; return; }
+  box.innerHTML = '';
+  var lastDay = '';
+  w.items.forEach(function(it){
+    if (it.date !== lastDay){
+      lastDay = it.date;
+      var hd = document.createElement('div'); hd.className = 'dayhead';
+      hd.textContent = (dayLabel(it.date) || it.day) + ' · ' + it.date.split('-').reverse().join('/');
+      box.appendChild(hd);
+    }
+    var nm = it.name || 'غير محدد', mine = nm === w.me;
+    var post = document.createElement('div'); post.className = 'post';
+    post.innerHTML = '<div class="av"></div><div class="bd"><div class="hd"><b>' + esc(nm) + '</b><span>' + esc(it.time || '') + '</span></div>' +
+      '<span class="pj">' + esc(it.project) + '</span><p>' + esc(it.details) + '</p><div class="ft">' + badge(it.status) + '</div></div>';
+    avatar(post.querySelector('.av'), nm);
+    var clap = document.createElement('button'); clap.type = 'button';
+    var paint = function(){ clap.className = 'clap' + (it.mine ? ' on' : ''); clap.innerHTML = svg(ICO.clap, 1.7) + '<span>' + (it.claps ? it.claps : (mine ? '' : 'أحسنت')) + '</span>'; };
+    paint();
+    if (mine){ clap.disabled = true; clap.title = 'لا يمكنك تشجيع نفسك'; }
+    else clap.onclick = function(){
+      it.mine = !it.mine; it.claps += it.mine ? 1 : -1; paint();
+      call('toggleKudos', [S.token, it.row, it.details], function(r){ it.claps = r.claps; it.mine = r.mine; paint(); });
+    };
+    post.querySelector('.ft').appendChild(clap);
+    box.appendChild(post);
+  });
+}
+
+/* ================= لوحة المدير ================= */
+S.asgTo = ''; S.asgPri = '';
+function loadAdmin(){
+  if (!S.mgr) $('admKpis').innerHTML = '<div class="empty" style="grid-column:1/-1">جاري التحميل…</div>';
+  call('getManagerData', [S.token], renderAdmin);
+}
+function renderAdmin(m){
+  S.mgr = m; var M = m.month;
+  $('admMonth').textContent = (m.role ? m.role + ' · ' : '') + M.label;
+  var k = [[M.total, 'مهام الشهر'], [M.pct + '%', 'نسبة الإنجاز'], [m.open.length, 'مسندة مفتوحة'], [m.overdue, 'متأخرة', m.overdue > 0]];
+  $('admKpis').innerHTML = k.map(function(x){ return '<div class="ak' + (x[2] ? ' warn' : '') + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+  // حضور اليوم
+  var logged = m.team.filter(function(t){ return t.today > 0; }).length;
+  $('admTodaySum').textContent = 'سجّل ' + logged + ' من ' + m.team.length;
+  var pres = $('admToday'); pres.innerHTML = '';
+  m.team.forEach(function(t){
+    var d = document.createElement('div'); d.className = 'pre' + (t.today ? '' : ' off');
+    d.innerHTML = '<div class="av"></div><small>' + esc(shortName(t.name)) + '</small>';
+    var av = d.querySelector('.av'); avatar(av, t.name);
+    var i = document.createElement('i'); i.textContent = t.today ? t.today : '–'; av.appendChild(i);
+    pres.appendChild(d);
+  });
+  // نموذج الإسناد
+  var who = $('asgWho'); who.innerHTML = '';
+  m.team.forEach(function(t){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pick' + (S.asgTo === t.name ? ' on' : '');
+    b.innerHTML = '<div class="av"></div><span>' + esc(shortName(t.name)) + '</span>'; avatar(b.querySelector('.av'), t.name);
+    b.onclick = function(){ S.asgTo = t.name; Array.prototype.forEach.call(who.children, function(x){ x.classList.remove('on'); }); b.classList.add('on'); };
+    who.appendChild(b);
+  });
+  var cs = $('asgCat'), cur = cs.value;
+  cs.innerHTML = m.lists.categories.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+  if (cur) cs.value = cur;
+  if (!S.asgPri) S.asgPri = m.lists.priorities[Math.min(1, m.lists.priorities.length - 1)];
+  var ps = $('asgPri'); ps.innerHTML = ''; ps.style.gridTemplateColumns = 'repeat(' + m.lists.priorities.length + ',1fr)';
+  m.lists.priorities.forEach(function(p){
+    var b = document.createElement('button'); b.type = 'button'; b.className = p === S.asgPri ? 'on' : '';
+    b.innerHTML = '<i style="background:' + (PR_COL[p] || '#6E001B') + '"></i>' + esc(p);
+    b.onclick = function(){ S.asgPri = p; Array.prototype.forEach.call(ps.children, function(x){ x.classList.remove('on'); }); b.classList.add('on'); };
+    ps.appendChild(b);
+  });
+  if (S.dash) $('asgDue').min = S.dash.today;
+  // متابعة المسندة
+  $('admOpenSum').textContent = m.open.length ? tasksWord(m.open.length) + ' مفتوحة' : '';
+  var box = $('admAsg'); box.innerHTML = '';
+  if (!m.open.length) box.innerHTML = '<div class="empty" style="padding:18px">لا توجد مهام مسندة مفتوحة</div>';
+  m.open.forEach(function(a){
+    var div = document.createElement('div'); div.className = 'asg' + (a.overdue ? ' late' : '');
+    div.innerHTML = '<div class="from"><span class="av" style="width:22px;height:22px;font-size:9px"></span><b style="font-size:12px;color:var(--ink)">' + esc(a.to) + '</b> · ' + esc(a.status) + (a.seen ? ' · اطّلع' : ' · لم يطّلع بعد') + '</div>' +
+      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div><p>' + esc(a.details) + '</p><div class="acts"></div>';
+    avatar(div.querySelector('.from .av'), a.to);
+    var acts = div.querySelector('.acts');
+    var tm = m.team.filter(function(t){ return t.name === a.to; })[0];
+    if (tm && tm.hasEmail){
+      var r = document.createElement('button'); r.type = 'button'; r.textContent = 'إرسال تذكير';
+      r.onclick = function(){ r.disabled = true; call('updateAssignment', [S.token, a.id, 'remind'], function(res){ renderAll(res.dash); if (res.mgr) renderAdmin(res.mgr); toast('أُرسل التذكير إلى ' + a.to); }, function(e){ r.disabled = false; toast(e, true); }); };
+      acts.appendChild(r);
+    }
+    var c = document.createElement('button'); c.type = 'button'; c.textContent = 'إلغاء المهمة';
+    c.onclick = function(){
+      if (!c.dataset.sure){ c.dataset.sure = 1; c.textContent = 'اضغط مرة أخرى للتأكيد'; c.style.color = 'var(--red)'; setTimeout(function(){ if (c.parentNode){ delete c.dataset.sure; c.textContent = 'إلغاء المهمة'; c.style.color = ''; } }, 4000); return; }
+      c.disabled = true; call('updateAssignment', [S.token, a.id, 'cancel'], function(res){ renderAll(res.dash); if (res.mgr) renderAdmin(res.mgr); toast('أُلغيت المهمة'); });
+    };
+    acts.appendChild(c);
+    box.appendChild(div);
+  });
+  if (m.closed.length){
+    var det = document.createElement('details'); det.className = 'done-list';
+    det.innerHTML = '<summary>المنجزة مؤخراً (' + m.closed.length + ')</summary>' + m.closed.map(function(a){
+      return '<div class="mini"><span>✓ ' + esc(a.to) + ' — ' + esc(a.project) + '</span><span>' + esc(a.doneAt) + '</span></div>'; }).join('');
+    box.appendChild(det);
+  }
+  // أداء الفريق
+  var emp = $('admEmp'); emp.innerHTML = '';
+  M.employees.forEach(function(e){
+    var r = document.createElement('div'); r.className = 'emp';
+    r.innerHTML = '<div class="av"></div><div><div class="nm">' + esc(e.name) + '</div><div class="bar"><i style="width:' + (e.total ? e.pct : 0) + '%"></i></div></div>' +
+      '<div class="num"><b>' + e.done + '</b> / ' + e.total + '<br>' + (e.total ? e.pct + '%' : '—') + '</div>';
+    avatar(r.querySelector('.av'), e.name); emp.appendChild(r);
+  });
+  $('admProj').innerHTML = M.projects.length ? M.projects.map(function(p){ return '<div class="mini"><span>' + esc(p.name) + '</span><span>' + tasksWord(p.total) + ' · ' + p.done + ' مكتملة</span></div>'; }).join('') : '<div class="empty" style="padding:12px">لا توجد مهام هذا الشهر بعد</div>';
+  $('admCat').innerHTML = M.categories.map(function(c){ return '<div class="mini"><span>' + esc(c.name) + '</span><span>' + c.count + '</span></div>'; }).join('');
+  // التقرير
+  if (!$('repMonth').value){ var p = (S.dash ? S.dash.today : '').split('-'); if (p.length === 3){ var y = +p[0], mo = +p[1] - 1; if (mo === 0){ y--; mo = 12; } $('repMonth').value = y + '-' + ('0' + mo).slice(-2); } }
+  if (m.lastReport && !$('repOut').children.length) $('repOut').innerHTML = '<a class="rlink" target="_blank" href="' + esc(m.lastReport.url) + '">' + svg(ICO.doc, 1.8).replace('<svg', '<svg width="18" height="18" style="stroke:var(--brand)"') + 'آخر تقرير: ' + esc(m.lastReport.label) + '</a>';
+}
+
+/* ================= روابط العملاء ================= */
+S.cli = null; S.cliEdit = '';
+function loadClients(){ call('getClientLinks', [S.token], renderClients); }
+function copyText(t, input){
+  var done = function(){ toast('نُسخ الرابط'); };
+  try { navigator.clipboard.writeText(t).then(done, function(){ if (input){ input.select(); document.execCommand('copy'); done(); } }); }
+  catch(e){ if (input){ input.select(); try { document.execCommand('copy'); done(); } catch(x){ toast('انسخ الرابط يدوياً من الخانة', true); } } }
+}
+function renderClients(r){
+  S.cli = r;
+  var nL = r.links.length; $('cliSum').textContent = !nL ? '' : nL === 1 ? 'رابط واحد' : nL === 2 ? 'رابطان' : nL + ' روابط';
+  $('cliProjList').innerHTML = r.projects.map(function(p){ return '<option value="' + esc(p) + '">'; }).join('');
+  $('cliStage').innerHTML = r.stages.map(function(s){ return '<option>' + esc(s) + '</option>'; }).join('');
+  var box = $('cliList'); box.innerHTML = '';
+  if (!r.links.length) box.innerHTML = '<div class="empty" style="padding:12px">لا توجد روابط بعد — أنشئ أول رابط لعميل</div>';
+  r.links.forEach(function(c){
+    var d = document.createElement('div'); d.className = 'cli';
+    d.innerHTML = '<div class="r1"><div><b>' + esc(c.project) + '</b><small>' + esc(c.client || 'بدون اسم عميل') + ' · ' + esc(c.stage || '—') + '</small></div>' +
+      (c.active ? '' : '<span class="off">موقوف</span>') + '</div>' +
+      '<div class="pb"><div class="bar"><i style="width:' + c.progress + '%"></i></div>' + c.progress + '%</div>' +
+      '<small style="font-size:11px;color:var(--muted)">' + tasksWord(c.tasks) + ' في السجل · ' + (c.visits ? 'زاره العميل ' + c.visits + ' مرة' + (c.lastVisit ? ' · آخرها ' + esc(c.lastVisit) : '') : 'لم يُفتح بعد') + '</small>' +
+      '<div class="linkbox"><input readonly value="' + esc(c.url) + '"><button type="button">نسخ</button></div>' +
+      '<div class="acts"><a href="' + esc(c.url) + '" target="_blank" style="text-decoration:none"><button type="button">معاينة</button></a></div>';
+    var inp = d.querySelector('.linkbox input');
+    d.querySelector('.linkbox button').onclick = function(){ copyText(c.url, inp); };
+    var ed = document.createElement('button'); ed.type = 'button'; ed.textContent = 'تحديث التقدّم';
+    ed.onclick = function(){ openCliForm(c); };
+    d.querySelector('.acts').appendChild(ed);
+    box.appendChild(d);
+  });
+}
+function openCliForm(c){
+  c = c || {};
+  S.cliEdit = c.token || '';
+  $('cliProject').value = c.project || ''; $('cliProject').disabled = !!c.token;
+  $('cliClient').value = c.client || '';
+  $('cliProg').value = c.progress || 0; $('cliProgV').textContent = (c.progress || 0) + '%';
+  if (c.stage) $('cliStage').value = c.stage; else $('cliStage').selectedIndex = 0;
+  $('cliMsg').value = c.message || '';
+  $('cliDet').checked = c.token ? !!c.details : true; $('cliAct').checked = c.token ? !!c.active : true;
+  $('cliForm').classList.remove('hide'); $('cliNew').classList.add('hide');
+  $('cliForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeCliForm(){ $('cliForm').classList.add('hide'); $('cliNew').classList.remove('hide'); S.cliEdit = ''; }
+$('cliNew').onclick = function(){ openCliForm(null); };
+$('cliCancel').onclick = closeCliForm;
+$('cliProg').oninput = function(){ $('cliProgV').textContent = this.value + '%'; };
+$('cliSave').onclick = function(){
+  var l = { token: S.cliEdit, project: $('cliProject').value.trim(), client: $('cliClient').value.trim(), progress: Number($('cliProg').value),
+    stage: $('cliStage').value, message: $('cliMsg').value.trim(), details: $('cliDet').checked, active: $('cliAct').checked };
+  if (!l.project) return toast('اختر المشروع', true);
+  var b = $('cliSave'); b.disabled = true; b.textContent = 'جاري الحفظ…';
+  call('saveClientLink', [S.token, l], function(r){
+    b.disabled = false; b.textContent = 'حفظ الرابط'; closeCliForm(); renderClients(r);
+    toast(l.token ? 'حُدّث تقدّم المشروع — يراه العميل فوراً' : 'أُنشئ رابط العميل — انسخه وأرسله له');
+  }, function(e){ b.disabled = false; b.textContent = 'حفظ الرابط'; toast(e, true); });
+};
+
+/* ================= شاشة المكتب ================= */
+function loadScreen(regen){
+  call('getScreenLink', [S.token, !!regen], function(r){
+    $('scrUrl').value = r.url; $('scrOpen').href = r.url; $('scrBox').classList.remove('hide');
+    if (regen) toast('أُنشئ رابط جديد — الرابط القديم توقّف');
+  });
+}
+$('scrCopy').onclick = function(){ copyText($('scrUrl').value, $('scrUrl')); };
+$('scrNew').onclick = function(){
+  var b = this;
+  if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'تأكيد: إيقاف الرابط القديم'; setTimeout(function(){ delete b.dataset.sure; b.textContent = 'رابط جديد'; }, 4000); return; }
+  delete b.dataset.sure; b.textContent = 'رابط جديد'; loadScreen(true);
+};
+
+$('asgSend').onclick = function(){
+  var a = { assignee: S.asgTo, project: $('asgProject').value.trim(), details: $('asgDetails').value.trim(), category: $('asgCat').value, priority: S.asgPri, due: $('asgDue').value };
+  if (!a.assignee) return toast('اختر الموظف المكلّف', true);
+  if (!a.project) return toast('اكتب المشروع أو العميل', true);
+  if (!a.details) return toast('اكتب تفاصيل المهمة', true);
+  var b = $('asgSend'); b.disabled = true; b.innerHTML = '<div class="spin"></div><span>جاري الإسناد…</span>';
+  call('assignTask', [S.token, a], function(m){
+    b.disabled = false; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>إسناد وإرسال إشعار</span>';
+    $('asgProject').value = ''; $('asgDetails').value = ''; $('asgDue').value = '';
+    var to = a.assignee; S.asgTo = '';
+    renderAdmin(m);
+    success(null, 'أُسندت المهمة', 'سيظهر إشعار لـ ' + shortName(to) + ' في البوابة' + ((m.team.filter(function(t){ return t.name === to; })[0] || {}).hasEmail ? ' ويصله بريد' : ''));
+    call('getDashboard', [S.token], function(d){ renderAll(d); notifyAssigned(unseenOf(d)); });
+  }, function(e){ b.disabled = false; b.innerHTML = '<span>إسناد وإرسال إشعار</span>'; toast(e, true); });
+};
+$('repBtn').onclick = function(){
+  var mo = $('repMonth').value; if (!mo) return toast('اختر الشهر', true);
+  var b = $('repBtn'); b.disabled = true; b.innerHTML = '<div class="spin"></div><span>جاري الإنشاء…</span>';
+  $('repOut').innerHTML = '';
+  call('generateMonthlyReport', [S.token, mo], function(r){
+    b.disabled = false; b.innerHTML = '<span>إنشاء التقرير PDF</span>';
+    $('repOut').innerHTML = '<a class="rlink" target="_blank" href="' + esc(r.url) + '">' + svg(ICO.doc, 1.8).replace('<svg', '<svg width="18" height="18" style="stroke:var(--brand)"') + 'فتح ' + esc(r.name) + '</a>';
+    toast('جاهز! حُفظ التقرير في مجلد التقارير في الدرايف');
+  }, function(e){ b.disabled = false; b.innerHTML = '<span>إنشاء التقرير PDF</span>'; toast(e, true); });
+};
+
+$('submit').onclick = submitTask;
+$('meBtn').onclick = function(e){ e.stopPropagation(); $('menu').classList.toggle('hide'); };
+document.addEventListener('click', function(){ $('menu').classList.add('hide'); });
+$('refreshBtn').onclick = function(){ call('getDashboard', [S.token], function(d){ renderAll(d); toast('تم تحديث البيانات'); }); };
+$('logoutBtn').onclick = function(){ var t = S.token; lsSet(''); S.token = ''; call('logout', [t], function(){}); showLogin(); };
+$('backWho').onclick = function(){ $('stepPin').classList.add('hide'); $('stepWho').classList.remove('hide'); };
+
+var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 258.0 151.0C257.7 151.0 257.4 151.1 257.2 151.2L257.0 151.4L257.0 156.5C257.0 162.2 257.0 162.0 258.0 162.0C258.3 162.0 258.6 161.9 258.8 161.8ZM321.8 161.8L322.0 161.6L322.0 156.5C322.0 150.8 322.0 151.0 321.0 151.0C320.7 151.0 320.4 151.1 320.2 151.2L320.0 151.4L320.0 156.5C320.0 162.2 320.0 162.0 321.0 162.0C321.3 162.0 321.6 161.9 321.8 161.8ZM350.3 161.7C351.5 161.4 352.8 160.7 353.0 160.3C353.1 160.0 353.2 159.2 353.2 158.1L353.2 156.3L352.9 155.9L352.7 155.6L351.1 155.5C349.3 155.5 348.9 155.6 348.6 156.1C348.2 156.9 348.8 157.5 350.0 157.5C350.9 157.5 351.2 157.8 351.2 158.5C351.1 159.3 350.2 159.9 348.7 159.9C348.0 159.9 347.6 159.8 347.5 159.7C347.3 159.6 346.9 159.3 346.7 159.2C346.3 158.9 346.1 158.7 345.9 158.3C345.8 157.9 345.6 157.5 345.5 157.3C345.0 156.3 345.5 154.7 346.6 153.6L347.3 152.9L348.1 152.8C349.1 152.7 350.3 152.9 350.9 153.3C351.5 153.7 351.5 153.7 352.3 153.2C353.1 152.6 353.1 152.3 352.0 151.5C351.6 151.2 351.3 151.1 350.0 150.9L348.5 150.7L347.5 150.8C346.4 151.1 346.2 151.1 345.5 151.7C345.2 151.9 344.8 152.2 344.6 152.4C344.0 152.8 343.3 154.5 343.1 155.5C342.8 158.0 343.9 160.2 346.1 161.2C347.6 162.0 348.5 162.1 350.3 161.7ZM221.1 161.5C221.6 161.2 221.6 160.5 221.2 160.1L220.9 159.8L218.5 159.8L216.1 159.8L215.8 159.5C215.4 159.0 215.4 158.0 215.8 157.5L216.1 157.2L218.1 157.2C220.4 157.2 220.5 157.1 220.7 156.7C220.9 156.2 220.9 155.9 220.6 155.6L220.3 155.2L218.2 155.2L216.1 155.2L215.8 154.9C215.4 154.5 215.3 154.0 215.5 153.5C215.8 152.8 216.2 152.8 218.8 152.8L220.9 152.8L221.2 152.5C221.6 152.1 221.6 151.5 221.2 151.1L220.9 150.8L217.3 150.9L213.7 150.9L213.4 151.2L213.2 151.5L213.2 156.3L213.2 161.2L213.4 161.5C213.7 161.8 213.7 161.8 217.5 161.8L220.8 161.8L221.1 161.5ZM228.4 161.6L228.8 161.3L228.8 158.5C228.8 156.2 228.8 155.7 229.0 155.6C229.3 155.2 229.7 155.4 230.2 156.3C230.4 156.6 230.9 157.3 231.3 157.8C231.7 158.3 232.3 159.0 232.6 159.4C233.1 160.1 233.8 160.9 234.3 161.5C234.7 162.0 235.4 162.0 235.8 161.6L236.1 161.3L236.1 156.7C236.2 154.1 236.2 151.9 236.1 151.7C236.1 150.8 234.9 150.4 234.3 151.0L234.0 151.4L234.0 154.0C234.0 156.7 234.0 157.0 233.5 157.0C233.3 157.0 233.0 156.6 232.6 156.0C232.2 155.4 231.7 154.7 231.4 154.4C230.4 153.1 229.9 152.4 229.3 151.7L228.6 150.9L227.9 150.9C227.5 150.9 227.2 150.9 227.1 151.1L226.8 151.4L226.9 156.3L226.9 161.3L227.2 161.6C227.4 161.7 227.6 161.9 227.8 161.9C228.0 161.9 228.3 161.7 228.4 161.6ZM249.8 161.3L251.0 160.7L251.2 160.2C251.5 159.7 251.5 159.4 251.5 158.0L251.5 156.2L251.1 155.9L250.8 155.5L249.1 155.5L247.4 155.5L247.1 155.8C247.0 155.9 246.9 156.2 246.9 156.5C246.9 157.2 247.2 157.5 248.1 157.5C249.5 157.5 250.0 158.4 249.0 159.3C248.4 159.8 248.0 159.9 246.7 159.9L245.8 159.8L245.0 159.3C243.9 158.5 243.4 157.1 243.7 155.5C244.0 154.5 244.0 154.4 244.8 153.6C245.8 152.6 247.4 152.5 248.9 153.2L249.6 153.6L250.1 153.4C251.2 152.9 251.3 152.4 250.4 151.6C249.4 150.8 247.5 150.5 245.5 150.9C244.4 151.1 244.0 151.3 244.0 151.5C244.0 151.6 243.8 151.7 243.6 151.8C242.6 152.3 241.8 153.8 241.4 155.7L241.2 156.5L241.5 157.5C242.1 159.6 242.6 160.4 244.2 161.2C245.3 161.8 245.7 161.9 247.2 161.8L248.6 161.8L249.8 161.3ZM266.4 161.6L266.8 161.4L266.8 158.6C266.8 156.1 266.8 155.7 267.0 155.5C267.3 155.1 267.7 155.3 268.2 156.2C268.5 156.7 269.0 157.4 269.3 157.8C269.7 158.2 270.2 158.8 270.4 159.1C272.7 162.0 273.0 162.3 273.8 161.6L274.1 161.3L274.1 156.4C274.1 153.8 274.1 151.5 274.1 151.4C274.1 150.9 272.9 150.7 272.4 151.1L272.2 151.4L272.2 153.9C272.3 155.6 272.2 156.6 272.1 156.7C271.9 157.1 271.4 157.1 271.2 156.7C271.1 156.6 270.6 156.0 270.2 155.4C269.8 154.8 269.3 154.1 269.1 153.8C268.6 153.1 268.0 152.4 267.2 151.5L266.6 150.9L265.9 150.9C265.5 150.9 265.2 150.9 265.1 151.1L264.8 151.4L264.9 156.3L264.9 161.3L265.2 161.6C265.6 161.9 266.0 162.0 266.4 161.6ZM287.8 161.6C288.1 161.3 288.1 160.4 287.8 160.1L287.6 159.8L285.0 159.8L282.4 159.8L282.2 159.6C281.9 159.2 281.9 157.7 282.2 157.4L282.5 157.1L284.3 157.2C285.4 157.2 286.4 157.2 286.6 157.1C287.3 156.9 287.4 155.8 286.7 155.3C286.5 155.2 286.1 155.2 284.5 155.2C283.4 155.2 282.5 155.2 282.4 155.1C281.8 154.8 281.8 153.1 282.4 152.9C282.6 152.8 283.8 152.8 285.1 152.8L287.4 152.8L287.7 152.6C288.0 152.3 288.1 151.4 287.8 151.1L287.7 150.8L284.0 150.9L280.3 150.9L280.1 151.1L279.8 151.4L279.9 156.3L279.9 161.3L280.2 161.6L280.4 161.8L284.0 161.8L287.5 161.8L287.8 161.6ZM300.8 161.6C301.3 161.2 301.3 160.2 300.8 159.9C300.7 159.9 299.5 159.8 298.1 159.8L295.7 159.8L295.4 159.4C295.0 159.0 295.0 158.0 295.4 157.5L295.7 157.2L297.6 157.2C300.0 157.2 299.9 157.2 300.2 156.9C300.6 156.5 300.6 155.9 300.2 155.5L299.9 155.2L297.8 155.2L295.8 155.2L295.4 154.9C295.2 154.6 295.1 154.5 295.1 154.0C295.1 152.9 295.6 152.7 298.7 152.8L300.5 152.9L300.8 152.6C301.3 152.2 301.3 151.5 300.9 151.1L300.7 150.8L297.1 150.9C293.8 150.9 293.5 150.9 293.2 151.1L293.0 151.3L293.0 156.2C293.0 161.0 293.0 161.5 293.4 161.8C293.6 161.9 300.6 161.8 300.8 161.6ZM307.8 161.7C308.4 161.6 308.5 161.1 308.5 159.7L308.4 158.5L308.7 158.2C309.2 157.8 310.5 157.9 310.8 158.3C311.0 158.5 311.2 158.9 311.5 159.1C311.7 159.4 312.0 159.8 312.1 160.1C312.2 160.3 312.6 160.9 313.0 161.2L313.6 161.9L314.5 161.8C314.9 161.8 315.4 161.7 315.4 161.6C315.5 161.5 314.9 160.3 314.5 159.8C314.0 159.2 313.4 158.2 313.4 157.8C313.4 157.5 313.5 157.3 314.2 156.8C315.1 156.3 315.5 154.1 315.0 152.7C314.8 152.2 313.6 151.1 313.1 151.1C312.9 151.0 312.3 151.0 311.9 150.9C310.5 150.7 307.1 150.9 306.8 151.2L306.5 151.4L306.5 156.2C306.5 161.3 306.5 161.5 307.1 161.7C307.3 161.8 307.4 161.9 307.5 161.9C307.5 161.9 307.6 161.8 307.8 161.7ZM329.8 161.7C330.4 161.5 330.5 161.2 330.5 158.3C330.5 156.5 330.5 155.5 330.6 155.4C330.8 155.3 331.8 156.0 332.0 156.3C332.1 156.4 332.5 157.0 332.9 157.5C333.3 158.1 333.8 158.7 333.9 158.9C334.3 159.4 334.9 160.2 335.8 161.1C336.4 161.8 336.5 161.9 336.9 161.9C338.0 161.9 338.0 161.9 338.0 156.3L338.0 151.4L337.7 151.1C337.3 150.6 336.7 150.7 336.3 151.1L336.0 151.4L336.0 154.1C336.1 157.0 336.0 157.2 335.5 157.2C335.3 157.2 334.9 156.9 334.9 156.7C334.9 156.6 334.5 156.1 334.1 155.6C333.7 155.0 333.2 154.5 333.1 154.3C332.9 154.1 332.5 153.5 332.1 153.0C331.6 152.4 331.2 151.8 331.0 151.6C330.6 151.0 330.4 150.9 329.7 150.9C329.2 150.9 329.0 150.9 328.8 151.1L328.5 151.4L328.5 156.2C328.5 161.3 328.5 161.5 329.1 161.7C329.3 161.8 329.4 161.9 329.5 161.9C329.5 161.9 329.6 161.8 329.8 161.7ZM308.8 155.8L308.5 155.6L308.5 154.5C308.5 153.3 308.6 153.1 309.2 152.9C309.7 152.7 311.2 152.8 312.0 153.0C313.2 153.3 313.5 154.8 312.4 155.6L311.9 155.9L310.5 156.0C309.3 156.0 309.0 156.0 308.8 155.8ZM135.1 136.8C135.5 136.6 135.8 136.2 136.0 135.3C136.1 134.9 136.3 134.4 136.5 134.0C136.7 133.6 136.9 133.0 137.1 132.6C137.2 132.2 137.4 131.7 137.5 131.5C137.6 131.3 137.8 130.7 138.0 130.2C138.1 129.7 138.4 129.0 138.6 128.7C138.7 128.4 138.9 127.9 139.0 127.6C139.1 127.2 139.3 126.7 139.5 126.4C139.7 126.1 139.9 125.5 140.1 125.0C140.2 124.6 140.4 124.0 140.6 123.7C140.7 123.4 140.9 122.8 141.0 122.4C141.1 122.1 141.3 121.5 141.5 121.3C141.6 121.0 141.9 120.4 142.0 120.0C142.1 119.6 142.4 119.0 142.5 118.7C142.7 118.4 142.9 118.0 142.9 117.8C143.0 117.1 143.4 116.3 143.6 116.1C143.7 116.0 143.8 115.7 143.9 115.4C144.2 114.5 144.9 114.0 145.5 114.2C146.0 114.5 146.7 115.7 146.9 116.5C147.1 116.9 147.3 117.7 147.5 118.1C147.7 118.6 148.0 119.3 148.1 119.7C148.2 120.1 148.4 120.6 148.5 120.9C148.7 121.1 148.9 121.7 149.0 122.1C149.1 122.5 149.3 123.0 149.4 123.3C149.6 123.5 149.8 124.1 149.9 124.5C150.1 124.9 150.3 125.6 150.5 126.0C150.7 126.4 150.9 127.0 151.0 127.4C151.1 127.8 151.3 128.3 151.5 128.7C151.7 129.0 151.9 129.6 152.0 130.0C152.1 130.4 152.3 131.0 152.5 131.3C152.7 131.7 152.9 132.2 153.0 132.6C153.1 133.0 153.3 133.6 153.5 134.0C153.7 134.4 153.9 135.1 154.0 135.5C154.2 136.0 154.3 136.4 154.6 136.6L154.9 136.9L157.2 137.0C160.3 137.0 160.5 136.9 159.6 135.1C159.3 134.7 159.0 133.9 158.9 133.5C158.8 133.1 158.6 132.5 158.4 132.3C158.3 132.0 158.1 131.5 158.0 131.1C157.9 130.6 157.7 130.1 157.5 129.8C157.3 129.5 157.1 128.9 157.0 128.5C156.9 128.1 156.7 127.6 156.6 127.3C156.4 127.0 156.1 126.3 156.0 125.8C155.8 125.3 155.6 124.7 155.5 124.5C155.4 124.3 155.1 123.7 155.0 123.2C154.9 122.7 154.6 122.0 154.4 121.7C154.3 121.4 154.1 120.8 154.0 120.4C153.8 120.0 153.6 119.4 153.5 119.1C153.3 118.9 153.1 118.3 153.0 117.9C152.9 117.5 152.7 116.9 152.5 116.6C152.3 116.3 152.1 115.8 152.0 115.4C151.9 115.1 151.7 114.4 151.4 113.9C151.2 113.4 151.0 112.8 151.0 112.7C151.0 112.5 150.1 111.1 149.6 110.5C149.1 110.0 147.6 109.4 146.6 109.2C143.6 108.7 140.9 109.7 139.8 111.9C139.7 112.1 139.5 112.4 139.4 112.5C139.3 112.6 139.1 113.1 139.0 113.5C138.9 113.9 138.7 114.4 138.6 114.7C138.4 115.0 138.2 115.6 138.1 116.0C137.9 116.5 137.7 117.1 137.5 117.4C137.3 117.7 137.1 118.2 137.0 118.6C136.9 118.9 136.7 119.4 136.6 119.7C136.4 120.0 136.2 120.6 136.1 121.0C135.9 121.5 135.7 122.1 135.5 122.4C135.3 122.7 135.1 123.2 135.0 123.6C134.9 124.0 134.7 124.6 134.5 125.0C134.3 125.4 134.1 126.0 133.9 126.4C133.8 126.8 133.6 127.3 133.5 127.5C133.4 127.7 133.2 128.2 133.1 128.6C132.9 129.0 132.7 129.6 132.5 130.0C132.3 130.4 132.1 131.0 131.9 131.4C131.8 131.8 131.6 132.3 131.5 132.5C131.4 132.7 131.2 133.3 131.0 133.8C130.8 134.4 130.6 135.1 130.4 135.4C130.0 136.0 129.9 136.6 130.2 136.8C130.4 137.1 134.5 137.1 135.1 136.8ZM195.1 136.8C195.3 136.7 195.5 136.5 195.5 136.4C195.5 136.3 195.5 135.5 195.5 134.5C195.5 133.5 195.5 132.7 195.5 132.6C195.5 132.1 195.0 132.0 189.9 132.0C187.2 132.0 184.5 131.9 183.9 131.9L182.7 131.8L181.6 131.2C180.4 130.5 180.2 130.4 179.6 128.8L179.2 127.8L179.2 119.0L179.1 110.2L178.9 109.9L178.7 109.6L176.8 109.5L174.9 109.5L174.5 109.8L174.2 110.1L174.2 118.8C174.1 126.4 174.1 127.5 174.3 128.0C174.4 128.3 174.6 129.4 174.8 130.4C175.0 131.4 175.2 132.3 175.3 132.4C175.4 132.6 175.7 132.9 175.9 133.2C176.4 134.0 177.2 134.8 177.7 135.1C178.0 135.3 178.4 135.5 178.6 135.7C178.8 135.8 179.2 136.0 179.5 136.1C179.7 136.1 180.3 136.3 180.6 136.5C181.6 136.9 182.9 137.0 189.3 137.0C194.0 137.0 194.8 137.0 195.1 136.8ZM223.1 136.8C223.6 136.6 223.6 136.9 223.5 131.0L223.4 125.8L223.8 125.0C224.0 124.6 224.3 124.0 224.5 123.8C224.6 123.7 224.9 123.3 225.1 123.1C225.4 122.6 226.3 121.2 227.1 120.2C227.4 119.8 227.7 119.3 227.8 119.1C228.0 118.9 228.2 118.5 228.5 118.2C228.7 117.9 229.0 117.6 229.1 117.4C229.2 117.2 229.3 117.0 229.4 116.9C229.6 116.8 229.8 116.4 230.0 116.1C230.3 115.6 230.8 114.9 231.5 114.0C231.7 113.8 231.9 113.4 232.0 113.2C232.2 112.9 232.8 112.0 233.3 111.4C234.0 110.6 234.2 110.1 233.8 109.7C233.6 109.5 233.2 109.5 231.4 109.5C229.0 109.5 228.6 109.6 228.2 110.2C228.0 110.4 227.8 110.7 227.6 110.9C227.4 111.1 227.2 111.5 227.0 111.8C226.7 112.4 226.0 113.4 225.6 113.9C225.4 114.1 225.2 114.5 225.0 114.8C224.6 115.5 224.0 116.4 223.7 116.9C223.5 117.1 223.2 117.6 223.1 117.9C222.9 118.3 222.6 118.7 222.4 119.0C222.2 119.2 222.0 119.5 221.8 119.7C221.4 120.5 220.6 120.5 220.2 119.7C220.0 119.5 219.8 119.2 219.7 119.0C219.5 118.7 219.2 118.3 219.1 117.9C218.9 117.6 218.6 117.1 218.4 116.9C218.1 116.5 217.5 115.7 217.0 114.8C216.8 114.5 216.6 114.1 216.4 113.9C216.1 113.5 215.5 112.6 215.0 111.8C214.2 110.5 213.8 109.9 213.3 109.7C212.6 109.4 208.4 109.4 208.2 109.6C207.8 110.0 208.0 110.6 208.5 111.2C208.8 111.5 209.0 111.8 209.0 111.9C209.0 111.9 209.2 112.2 209.4 112.4C209.6 112.6 209.8 113.0 210.0 113.3C210.3 113.7 210.9 114.6 211.8 115.9C212.0 116.1 212.3 116.5 212.5 116.8C212.7 117.1 213.0 117.5 213.1 117.7C213.3 117.9 213.6 118.4 213.9 118.8C214.2 119.2 214.6 119.8 214.8 120.1C215.0 120.4 215.3 120.8 215.5 121.0C215.7 121.2 215.9 121.6 216.1 121.8C216.5 122.6 217.3 123.7 217.6 124.0C217.7 124.2 218.0 124.7 218.2 125.1L218.6 125.8L218.5 131.0C218.4 136.8 218.4 136.6 218.9 136.8C219.3 137.1 222.6 137.1 223.1 136.8ZM265.1 136.8C267.5 136.3 268.5 135.8 270.1 134.2L270.9 133.4L271.3 132.2C271.9 130.4 271.9 130.1 272.0 119.8C272.0 109.6 272.0 109.5 271.4 109.5C271.3 109.5 270.5 109.5 269.5 109.5C268.5 109.5 267.7 109.5 267.6 109.5C267.1 109.5 267.1 109.7 267.0 119.6L266.9 129.2L266.4 130.0C265.3 131.8 264.3 132.1 259.4 132.0L256.5 131.9L255.4 131.2C254.3 130.5 253.9 129.8 253.9 129.0C253.9 128.8 253.8 128.3 253.7 128.1C253.5 127.6 253.5 126.1 253.5 118.9L253.5 110.2L253.1 109.9L252.8 109.5L251.0 109.5L249.2 109.5L248.9 109.9L248.5 110.2L248.5 119.5C248.6 127.6 248.6 129.0 248.8 130.2C248.9 131.0 249.0 131.9 249.1 132.1C249.2 132.7 250.3 134.3 251.2 135.1C252.3 136.0 253.4 136.4 256.3 136.9C257.3 137.0 264.0 136.9 265.1 136.8ZM304.4 136.8C304.9 136.7 305.5 136.6 305.7 136.6C305.9 136.6 306.3 136.5 306.7 136.4C307.1 136.3 307.7 136.1 307.9 136.0C308.8 135.8 311.0 133.9 311.0 133.3C311.0 133.2 311.1 132.9 311.3 132.6C311.7 131.9 311.8 131.0 312.0 129.3C312.2 125.8 310.9 123.2 308.0 121.8C306.4 120.9 305.6 120.8 300.5 120.9L296.6 120.9L295.6 120.6C294.5 120.4 293.5 119.9 293.3 119.6C293.0 119.3 292.6 118.0 292.6 117.5C292.6 116.9 293.3 115.6 293.7 115.3C293.9 115.1 294.6 114.9 295.2 114.7L296.3 114.5L302.7 114.5C306.3 114.5 309.3 114.5 309.4 114.5C309.9 114.5 310.0 113.9 310.0 112.0C310.0 110.1 309.9 109.5 309.4 109.5C309.3 109.5 306.3 109.5 302.8 109.5L296.4 109.5L295.1 109.8C294.3 109.9 293.4 110.0 293.1 110.0C292.6 110.0 292.2 110.1 291.9 110.3C291.6 110.5 291.0 110.8 290.7 110.9C289.9 111.4 288.7 112.8 288.2 113.8C288.1 114.1 288.0 114.7 287.9 115.3C287.9 115.9 287.8 116.7 287.7 117.0L287.5 117.5L287.7 118.0C287.8 118.3 287.9 118.8 287.9 119.1C287.9 120.3 288.1 121.2 288.7 122.0C289.8 123.7 291.4 124.8 293.1 125.0C293.7 125.1 294.6 125.2 295.2 125.3C295.7 125.4 298.0 125.5 300.1 125.5C304.9 125.6 305.4 125.7 306.3 126.8C307.5 128.3 307.2 130.1 305.4 131.3C304.4 132.0 304.6 132.0 295.9 132.0C289.2 132.0 288.4 132.0 288.2 132.2C288.0 132.4 288.0 132.8 288.0 134.5C288.0 136.2 288.0 136.6 288.2 136.8C288.5 137.1 303.1 137.1 304.4 136.8ZM332.4 136.9C332.9 136.6 332.9 136.6 332.9 132.1C332.9 129.7 332.9 127.6 332.9 127.4C332.9 127.3 333.0 127.0 333.2 126.8L333.5 126.5L336.6 126.5L339.7 126.5L340.2 126.8C340.5 127.0 340.7 127.3 341.0 127.7C341.1 128.0 341.4 128.4 341.5 128.5C341.5 128.6 341.8 129.0 342.0 129.4C342.2 129.9 342.5 130.4 342.7 130.6C342.8 130.8 343.2 131.4 343.5 132.0C343.8 132.6 344.2 133.2 344.3 133.4C344.5 133.6 344.8 134.1 345.0 134.6C345.2 135.0 345.5 135.4 345.6 135.6C345.7 135.7 345.9 136.0 346.0 136.2C346.3 137.0 346.4 137.0 349.1 137.0C351.1 137.0 351.5 137.0 351.7 136.8C352.0 136.5 351.9 136.3 351.4 135.8C351.2 135.5 351.0 135.2 351.0 135.2C351.0 135.1 350.8 134.8 350.7 134.5C350.5 134.3 350.2 133.7 349.9 133.3C349.1 131.8 348.7 131.1 348.5 130.8C348.4 130.7 348.1 130.3 348.0 129.9C347.9 129.6 347.6 129.2 347.5 129.1C347.4 128.9 347.2 128.6 347.1 128.3C346.9 128.0 346.7 127.6 346.4 127.3C345.8 126.7 345.9 126.3 346.5 125.7C346.8 125.4 347.3 125.1 347.6 125.0C348.0 124.9 348.4 124.6 349.1 123.8C350.8 121.8 351.1 120.9 351.1 118.1C351.1 115.4 351.0 114.5 350.4 113.5C349.7 112.4 348.8 111.5 347.9 111.0C347.6 110.9 347.1 110.6 346.9 110.4C346.5 110.2 346.0 110.0 344.7 109.8L343.1 109.6L335.7 109.6L328.3 109.6L328.1 109.9C327.7 110.4 327.7 113.6 328.1 114.1L328.3 114.4L335.6 114.5L342.8 114.6L343.8 114.8C344.9 115.1 345.7 115.8 346.0 116.8C346.2 117.4 346.2 118.8 346.0 119.4C345.8 119.9 345.0 121.0 344.7 121.0C344.7 121.0 344.2 121.2 343.7 121.4L342.8 121.8L336.4 121.9C329.1 121.9 329.6 121.9 328.6 122.9C328.4 123.2 328.1 123.5 328.1 123.5C328.1 123.5 328.1 123.9 328.0 124.3C327.9 124.7 327.9 127.6 327.9 130.7L327.8 136.5L328.1 136.8L328.3 137.0L330.2 137.0C331.4 137.0 332.2 136.9 332.4 136.9Z';
+Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
+buildPad();
+S.token = lsGet();
+if (S.token) loadApp(); else showLogin();
+</script>
+</body>
+</html>

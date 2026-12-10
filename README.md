@@ -1,2 +1,7 @@
-# alyusr-tasks
-Alyusr daily task portal (front end)
+# بوابة المهام — مكتب اليسر
+
+واجهة بوابة تسجيل المهام اليومية لفريق مكتب اليسر الهندسي.
+
+- البوابة: https://w-lasker-eng.github.io/alyusr-tasks/
+- البيانات لا تُحفظ هنا؛ كل شيء يُكتب في ملف «سجل المهام اليومية» على Google Drive عبر Google Apps Script.
+- هذا المستودع يُبنى من ملفات Apps Script نفسها — لا تعدّله يدوياً.
