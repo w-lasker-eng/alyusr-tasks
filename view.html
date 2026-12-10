@@ -146,6 +146,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 <script>
 /* بديل google.script.run: يستدعي Apps Script كواجهة JSON بدون حسابات Google */
 window.__STATIC = true;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; });
 (function(){
   var API = 'https://script.google.com/macros/s/AKfycbwuVMsqRc-cvDj2VICFI6u0gONvybbayPpE-lIeH9cPYDaxCcgpHT_jSjTlxu_6SUpSpg/exec';
   function mk(ok, fail){

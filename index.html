@@ -434,6 +434,21 @@ html[data-theme=dark] .ptag, html[data-theme=dark] .gprog{color:#E7A9B4}
 .awaybar b{font-size:14px}
 .pre.leave .av{filter:none;opacity:1;outline:2px dashed #2F6FB3;outline-offset:2px}
 .pre.leave .av i{background:#2F6FB3}
+
+/* ================= زر تثبيت التطبيق ================= */
+.instbtn{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;margin:16px auto 0;border:1.5px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:12px 16px;font-weight:700;font-size:14.5px;backdrop-filter:blur(6px)}
+.instbtn img{width:38px;height:38px;border-radius:10px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.instbtn .t{flex:1;text-align:right;line-height:1.4}
+.instbtn small{display:block;font-weight:500;font-size:11.5px;color:rgba(255,255,255,.7)}
+.instbtn .go2{background:#fff;color:var(--brand);border-radius:10px;padding:7px 12px;font-size:13px}
+.ios-steps{padding:6px 18px 20px;display:grid;gap:12px}
+.ios-step{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:12px 14px}
+.ios-step .n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ios-step .tx{flex:1;font-size:14px;line-height:1.6}
+.ios-step .ic{width:34px;height:34px;border-radius:9px;background:var(--card);display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.ios-step .ic svg{width:20px;height:20px;stroke:#0A84FF}
+.ios-note{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7;padding:0 18px 18px}
 @media (max-width:420px){.agrid{grid-template-columns:repeat(2,1fr)}.two{flex-direction:column;gap:0}}
 @media (max-width:420px){
   .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -454,6 +469,7 @@ html[data-theme=dark] .ptag, html[data-theme=dark] .gprog{color:#E7A9B4}
 <script>
 /* بديل google.script.run: يستدعي Apps Script كواجهة JSON بدون حسابات Google */
 window.__STATIC = true;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; });
 (function(){
   var API = 'https://script.google.com/macros/s/AKfycbwuVMsqRc-cvDj2VICFI6u0gONvybbayPpE-lIeH9cPYDaxCcgpHT_jSjTlxu_6SUpSpg/exec';
   function mk(ok, fail){
@@ -514,6 +530,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       <div class="pad" id="pad"></div>
     </div>
   </div>
+  <button class="instbtn hide" id="installLogin" type="button"><img src="icon-192.png" alt=""><span class="t">ثبّت تطبيق مهام اليسر<small>على شاشتك الرئيسية — يفتح كتطبيق وتصلك الإشعارات</small></span><span class="go2">تثبيت</span></button>
   <div class="lg-foot"><b>نبني بيُسر</b><span class="lat">Building with ease</span><br>كل موظف يدخل برمزه الخاص · المهام تُحفظ مباشرة في سجل المكتب</div>
 </section>
 
@@ -529,6 +546,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
         <div style="position:relative">
           <button class="me" id="meBtn"><span id="meName"></span><div class="av" id="meAv"></div></button>
           <div class="menu hide" id="menu" style="left:0">
+            <button id="installBtn" class="hide">📲 ثبّت التطبيق</button>
             <button id="leaveBtn">🌴 إجازة / غياب</button>
             <button id="pushBtn">🔔 تفعيل الإشعارات</button>
             <button id="themeBtn">🌙 الوضع الليلي</button>
@@ -1558,6 +1576,48 @@ function paintParts(){
     box.appendChild(r);
   });
 }
+
+
+/* ================= تثبيت التطبيق ================= */
+var IS_STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+var IS_IOS2 = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var IS_IOS_SAFARI = IS_IOS2 && !/crios|fxios|edgios|opios/i.test(navigator.userAgent);
+function canInstall(){ return !!window.__STATIC && !IS_STANDALONE && (!!window.__bip || IS_IOS2); }
+function paintInstall(){
+  var show = canInstall();
+  $('installLogin').classList.toggle('hide', !show);
+  $('installBtn').classList.toggle('hide', !show);
+}
+function iosGuide(){
+  var ov = document.createElement('div'); ov.className = 'sheet';
+  var share = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var plus = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  ov.innerHTML = '<div class="pane"><div class="hd"><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:12px"><div class="t"><b>ثبّت تطبيق مهام اليسر</b><p>ثلاث خطوات على الآيفون</p></div><button class="x" type="button">×</button></div>' +
+    (IS_IOS_SAFARI ? '' : '<div class="ios-note" style="color:var(--red);font-weight:700;padding-top:10px">افتح هذا الرابط في متصفح Safari أولاً — Apple لا تسمح بالتثبيت من Chrome أو غيره على الآيفون.</div>') +
+    '<div class="ios-steps">' +
+    '<div class="ios-step"><span class="n">1</span><span class="tx">اضغط زر <b>المشاركة</b> في أسفل Safari</span><span class="ic">' + share + '</span></div>' +
+    '<div class="ios-step"><span class="n">2</span><span class="tx">انزل واختر <b>«إضافة إلى الشاشة الرئيسية»</b></span><span class="ic">' + plus + '</span></div>' +
+    '<div class="ios-step"><span class="n">3</span><span class="tx">اضغط <b>«إضافة»</b> — ستظهر أيقونة اليسر على شاشتك</span><span class="ic"><img src="icon-192.png" alt="" style="width:26px;height:26px;border-radius:6px"></span></div>' +
+    '</div><div class="ios-note">بعدها افتح التطبيق من الأيقونة وسجّل دخولك، ثم فعّل الإشعارات 🔔</div></div>';
+  document.body.appendChild(ov);
+  var close = function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.onclick = function(e){ if (e.target === ov) close(); };
+  ov.querySelector('.x').onclick = close;
+}
+function doInstall(){
+  $('menu').classList.add('hide');
+  if (window.__bip){
+    var ev = window.__bip; window.__bip = null;
+    ev.prompt();
+    ev.userChoice.then(function(r){ if (r && r.outcome === 'accepted') toast('تم تثبيت التطبيق ✓ — تجده على شاشتك الرئيسية'); paintInstall(); });
+  } else if (IS_IOS2) iosGuide();
+  else toast('من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+}
+$('installLogin').onclick = doInstall;
+$('installBtn').onclick = doInstall;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; paintInstall(); });
+window.addEventListener('appinstalled', function(){ window.__bip = null; IS_STANDALONE = true; paintInstall(); toast('تم تثبيت التطبيق ✓'); });
+paintInstall();
 
 $('asgSend').onclick = function(){
   var parts = {}; S.asgSel.forEach(function(n){ if ((S.asgParts[n] || '').trim()) parts[n] = S.asgParts[n].trim(); });
