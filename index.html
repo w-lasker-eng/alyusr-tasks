@@ -457,6 +457,68 @@ html[data-theme=dark] .ptag, html[data-theme=dark] .gprog{color:#E7A9B4}
   .kpi .val{font-size:22px}
   .people{grid-template-columns:repeat(2,1fr)}
 }
+
+/* ================= حديقة الفريق ================= */
+.gd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.gd-stats div{background:var(--bg);border-radius:14px;padding:10px 6px;text-align:center}
+.gd-stats b{display:block;font-size:20px;color:var(--brand)}
+.gd-stats span{font-size:11px;color:var(--muted)}
+.gd-tools{display:flex;gap:8px;align-items:center}
+.gd-tools button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px}
+.gd-bed{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .15s, box-shadow .15s}
+.gd-bed:active{transform:scale(.985)}
+.gd-bed.mine{border:2px solid var(--brand);box-shadow:0 8px 24px rgba(110,0,27,.15);margin-bottom:12px}
+.gd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:520px){.gd-grid{grid-template-columns:1fr}}
+.gd-hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 8px}
+.gd-who b{display:block;font-size:14px}
+.gd-who small{font-size:11px;color:var(--muted)}
+.gd-lv{font-size:12px;font-weight:700;background:var(--mint);color:var(--deep);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.gd-svg{display:block;width:100%;height:auto}
+.gd-ft{display:flex;gap:10px;align-items:center;padding:8px 12px 4px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.gd-ft .up{color:var(--ok);font-weight:700}
+.gd-ft .gd-pts{margin-inline-start:auto;font-weight:700;color:var(--brand)}
+.gd-prog{height:6px;background:var(--bg);border-radius:6px;margin:4px 12px 0;overflow:hidden}
+.gd-prog i{display:block;height:100%;background:linear-gradient(90deg,#58A85F,#9CCB86);border-radius:6px}
+.gd-next{font-size:11px;color:var(--muted);padding:5px 12px 11px}
+.gd-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gd-leg{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:14px;padding:6px 10px}
+.gd-leg b{display:block;font-size:13px}
+.gd-leg small{font-size:11px;color:var(--muted);line-height:1.4}
+.gd-note{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 0 0}
+.gd-pane{max-width:640px}
+.gd-scroll{overflow-y:auto;padding:12px}
+.gd-scroll .gd-svg{border-radius:16px}
+.gd-collab{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-top:10px;color:var(--muted)}
+.gd-collab span{background:var(--mint);color:var(--deep);border-radius:999px;padding:3px 10px;font-weight:600}
+.gd-info{margin-top:10px;background:var(--bg);border-radius:14px;padding:12px;font-size:13px;color:var(--muted);min-height:60px}
+.gd-pi{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.gd-pi b{font-size:14px}
+.gd-pi em{font-style:normal;font-size:11px;color:#B8860B;background:#FFF4D1;border-radius:999px;padding:2px 8px}
+.gd-pi small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.gd-pi .pj{font-weight:600;margin-top:4px}
+.gd-pi p{margin:4px 0 0;line-height:1.6;color:var(--muted)}
+.gd-p{cursor:pointer}
+.gd-p use{transform-box:fill-box;transform-origin:50% 100%;animation:gdSway 4.5s ease-in-out infinite}
+.gd-p.grow{transform-box:fill-box;transform-origin:50% 100%;animation:gdGrow .7s cubic-bezier(.2,1.5,.4,1) both}
+.gd-p.sel use{filter:drop-shadow(0 0 3px #FFD76A) drop-shadow(0 0 2px #fff)}
+@keyframes gdSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes gdGrow{from{transform:scale(0)}}
+.gd-cloud{animation:gdCloud 40s linear infinite}
+.gd-cloud.c2{animation-duration:55s}
+@keyframes gdCloud{from{transform:translateX(-120px)}to{transform:translateX(320px)}}
+.gd-star{animation:gdTw 3s ease-in-out infinite}
+@keyframes gdTw{50%{opacity:.25}}
+.gd-water{animation:gdTw 1.2s ease-in-out infinite}
+.gd-fly{animation:gdFly 9s ease-in-out infinite}
+.gd-fly.f1{animation-duration:12s;animation-delay:-4s}
+.gd-fly.f2{animation-duration:10s;animation-delay:-7s}
+@keyframes gdFly{0%{transform:translate(0,0)}25%{transform:translate(70px,-10px)}50%{transform:translate(150px,8px)}75%{transform:translate(60px,16px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.gd-p use,.gd-cloud,.gd-fly,.gd-star,.gd-water{animation:none}}
+html[data-theme=dark] .gd-stats b{color:#F3B6C2}
+html[data-theme=dark] .gd-lv{background:#2A121A;color:#F3E7E9}
+html[data-theme=dark] .gd-bed.mine{border-color:#C9707F}
+html[data-theme=dark] .gd-pi em{background:#3A2E12;color:#F3D27A}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -646,6 +708,21 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       </div></div>
     </div>
 
+
+    <!-- حديقة الفريق -->
+    <div id="tab-garden" class="hide">
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>حديقة الفريق <span class="lat">Team garden</span></h3><div class="gd-tools"><button type="button" id="gdNightBtn" onclick="S.gdNight = !(S.gdNight != null ? S.gdNight : GD.isNight(S.garden ? S.garden.hour : 12)); renderGarden(false)">🌙 ليل</button></div></div>
+        <div class="gd-stats" id="gdStats"></div>
+        <div id="gdBoard"><div class="empty">جاري سقي الحديقة… 🌱</div></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>دليل النباتات <span class="lat">Legend</span></h3><span>كل تصنيف يُنبت زهرة</span></div>
+        <div class="gd-legend" id="gdLegend"></div>
+        <p class="gd-note">🌷 كل مهمة مكتملة تُنبت نبتة — حجمها حسب الأولوية · 🌱 المهمة المفتوحة برعم يتفتّح عند إنجازها · ✦ المهمة المسندة لها هالة ذهبية ونقاط إضافية · 🦋 المهام الجماعية تجلب فراشات للمشاركين · اضغط على أي حوض لتراه كاملاً.</p>
+      </div></div>
+    </div>
+
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
       <div class="sect"><div class="card ai">
@@ -743,6 +820,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     <button data-tab="open"><span class="cnt hide" id="navCnt"></span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>مهامي</button>
     <button data-tab="wall"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>الحائط</button>
     <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>يومي</button>
+    <button data-tab="garden"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c-4 0-6-2.5-6-6 3.5 0 6 2 6 6z"/><path d="M12 13c4 0 6-2.5 6-6-3.5 0-6 2-6 6z"/><circle cx="12" cy="6" r="2.5"/><path d="M7 21h10"/></svg>الحديقة</button>
     <button data-tab="admin" class="hide" id="navAdmin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>الإدارة</button>
   </div></nav>
 </section>
@@ -878,7 +956,7 @@ function loadApp(){
   call('getDashboard', [S.token], function(d){
     renderAll(d, true); show('app');
     var qt = ''; try { qt = new URLSearchParams(location.search).get('tab') || ''; } catch(e){}
-    switchTab(['new','open','today','wall','admin'].indexOf(qt) !== -1 && (qt !== 'admin' || d.isManager) ? qt : 'new');
+    switchTab(['new','open','today','wall','garden','admin'].indexOf(qt) !== -1 && (qt !== 'admin' || d.isManager) ? qt : 'new');
     notifyAssigned(unseenOf(d));
     if (!feedSince()) setFeedSince(Date.now());
     paintPush();
@@ -993,8 +1071,9 @@ function renderToday(){
   }).join('') + '</div>';
 }
 function switchTab(tab){
-  ['new','open','today','wall','admin'].forEach(function(x){ $('tab-' + x).classList.toggle('hide', x !== tab); });
+  ['new','open','today','wall','garden','admin'].forEach(function(x){ $('tab-' + x).classList.toggle('hide', x !== tab); });
   if (tab === 'wall') loadWall();
+  if (tab === 'garden') loadGarden();
   if (tab === 'admin'){ loadAdmin(); loadSummary(); if (!S.cli) loadClients(); if (!$('scrUrl').value) loadScreen(false); }
   Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
   window.scrollTo({top:0, behavior:'smooth'});
@@ -1669,6 +1748,220 @@ Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p)
 buildPad();
 S.token = lsGet();
 if (S.token) loadApp(); else showLogin();
+
+/* ================= حديقة الفريق ================= */
+var GD = (function(){
+  var NAMES = { rose:'وردة', tulip:'توليب', sunflower:'دوار الشمس', lavender:'لافندر', palm:'نخلة', daisy:'أقحوان', cactus:'صبار', lily:'زنبق', bush:'شجيرة' };
+  var ORDER = ['rose','tulip','sunflower','lavender','palm','daisy','cactus','lily','bush'];
+  var LV_ICON = ['🌱','🌿','🌳','🏝️'];
+  var STEM = '#3E8A48', LEAF = '#58A85F', LEAF2 = '#3F8F4B';
+  function leaves(y, s){ s = s || 1; return '<path d="M20 ' + y + 'c-5-4-9-3-11-7c5-2 9 0 11 4z" fill="' + LEAF + '"/><path d="M20 ' + (y + 6) + 'c5-4 9-3 11-7c-5-2-9 0-11 4z" fill="' + LEAF2 + '"/>'; }
+  function stem(top){ return '<path d="M20 63C20 52 21 ' + (top + 14) + ' 20 ' + top + '" stroke="' + STEM + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }
+  function petals(n, cx, cy, rx, ry, dist, fill, extra){
+    var o = '';
+    for (var k = 0; k < n; k++) o += '<ellipse cx="' + cx + '" cy="' + (cy - dist) + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '" transform="rotate(' + (k * 360 / n).toFixed(1) + ' ' + cx + ' ' + cy + ')"' + (extra || '') + '/>';
+    return o;
+  }
+  var ART = {
+    rose: stem(24) + leaves(40) + '<path d="M14 26c2 3 10 3 12 0l-6 4z" fill="' + LEAF2 + '"/><circle cx="20" cy="20" r="8.5" fill="url(#gdRose)"/>' +
+      '<path d="M20 20m-2.6 0a2.6 2.6 0 1 1 2.6 2.6a4.8 4.8 0 1 0-4.8-4.8M13 18.5c2-4 7-6 11-4" fill="none" stroke="#7E0B22" stroke-width="1.2" stroke-linecap="round"/>',
+    tulip: stem(30) + '<path d="M20 63c-1-10-6-16-10-20c5 1 9 6 10 12z" fill="' + LEAF + '"/>' +
+      '<path d="M12.5 15l4 5.5L20 13.5l3.5 7 4-5.5c1.2 10-2 16-7.5 16s-8.7-6-7.5-16z" fill="url(#gdTulip)"/><path d="M20 13.5l-2.5 9 2.5 8.5" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1"/>',
+    sunflower: stem(18) + leaves(34) + leaves(46) + petals(14, 20, 16, 2.6, 6, 7.4, '#F4B41A') + '<circle cx="20" cy="16" r="5.6" fill="#6B3D1E"/><circle cx="20" cy="16" r="3.6" fill="#8A5428"/>' +
+      '<g fill="#4A2812"><circle cx="18.5" cy="15" r=".7"/><circle cx="21.5" cy="15.5" r=".7"/><circle cx="20" cy="17.6" r=".7"/></g>',
+    lavender: (function(){
+      var o = '', st = [[11, 15, -8], [20, 9, 0], [29, 15, 8]];
+      st.forEach(function(s){
+        o += '<path d="M20 63Q' + (20 + s[2] / 3) + ' 40 ' + s[0] + ' ' + (s[1] + 14) + '" stroke="' + STEM + '" stroke-width="1.8" fill="none"/>';
+        for (var k = 0; k < 6; k++){ var y = s[1] + k * 2.6, x = s[0] + (s[2] / 30) * k * 2.6; o += '<ellipse cx="' + (x - 1.4).toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="1.8" ry="2.4" fill="' + (k % 2 ? '#8E6CCB' : '#A88BE0') + '"/><ellipse cx="' + (x + 1.4).toFixed(1) + '" cy="' + (y + 1).toFixed(1) + '" rx="1.8" ry="2.4" fill="' + (k % 2 ? '#A88BE0' : '#7E5DBE') + '"/>'; }
+      });
+      return o + '<path d="M20 63c-3-6-8-8-12-8c3 3 7 5 12 8zM20 63c3-6 8-8 12-8c-3 3-7 5-12 8z" fill="' + LEAF + '"/>';
+    })(),
+    palm: '<path d="M18.2 63c.6-14 1.6-28 2.4-42h2.6c-.4 14-1.2 28-1.2 42z" fill="url(#gdTrunk)"/>' +
+      (function(){ var o = ''; for (var y = 26; y < 62; y += 5) o += '<path d="M18.6 ' + y + 'h3.8" stroke="#6E4A2A" stroke-width=".8" opacity=".6"/>'; return o; })() +
+      '<g fill="none" stroke-linecap="round"><path d="M22 21c-6-6-13-6-18-1" stroke="#3E8A48" stroke-width="3"/><path d="M22 21c6-6 13-6 18-1" stroke="#3E8A48" stroke-width="3"/>' +
+      '<path d="M22 21c-4-8-10-11-15-10" stroke="#58A85F" stroke-width="2.6"/><path d="M22 21c4-8 10-11 15-10" stroke="#58A85F" stroke-width="2.6"/>' +
+      '<path d="M22 21c-7-1-12 3-14 8" stroke="#4E9C55" stroke-width="2.4"/><path d="M22 21c7-1 12 3 14 8" stroke="#4E9C55" stroke-width="2.4"/><path d="M22 21c0-6 1-10 3-13" stroke="#6CB873" stroke-width="2.2"/></g>' +
+      '<g fill="#C9771F"><circle cx="20.5" cy="24" r="1.6"/><circle cx="23.5" cy="24.4" r="1.6"/><circle cx="22" cy="26.2" r="1.6"/></g>',
+    daisy: stem(24) + leaves(42) + petals(12, 20, 22, 2.2, 5.4, 6.2, '#FFFFFF', ' stroke="#E6E1E2" stroke-width=".5"') + '<circle cx="20" cy="22" r="3.8" fill="#F2B51C"/><circle cx="19" cy="21" r="1.2" fill="#FFD866"/>',
+    cactus: '<path d="M15 63V30a5 5 0 0 1 10 0v33z" fill="url(#gdCactus)"/><path d="M15 46h-3a3 3 0 0 1-3-3v-7a2.5 2.5 0 0 1 5 0v5h1z" fill="#4E9A5A"/>' +
+      '<path d="M25 40h3a3 3 0 0 0 3-3v-6a2.5 2.5 0 0 0-5 0v4h-1z" fill="#4E9A5A"/><path d="M20 27v35M17.5 30v32M22.5 30v32" stroke="#3B7E46" stroke-width=".7" opacity=".7"/>' +
+      petals(6, 20, 25, 1.7, 3, 2.6, '#F06A9B') + '<circle cx="20" cy="25" r="1.4" fill="#FFD35C"/>',
+    lily: stem(26) + '<path d="M20 63c2-10 8-15 12-17c-2 5-7 10-12 17z" fill="' + LEAF + '"/>' +
+      petals(6, 20, 22, 2.6, 6.4, 6, 'url(#gdLily)') + '<g stroke="#D9772B" stroke-width=".8"><path d="M20 22l-2-5M20 22l2-5M20 22l0-6"/></g><circle cx="18" cy="17" r=".9" fill="#B5531A"/><circle cx="22" cy="17" r=".9" fill="#B5531A"/><circle cx="20" cy="16" r=".9" fill="#B5531A"/>',
+    bush: '<circle cx="12" cy="50" r="10" fill="#3F8F4B"/><circle cx="28" cy="50" r="10" fill="#3F8F4B"/><circle cx="20" cy="43" r="12" fill="#58A85F"/><circle cx="16" cy="40" r="5" fill="#6CB873" opacity=".7"/>' +
+      '<g fill="#E2475B"><circle cx="13" cy="47" r="1.8"/><circle cx="25" cy="41" r="1.8"/><circle cx="20" cy="51" r="1.8"/><circle cx="29" cy="50" r="1.6"/><circle cx="18" cy="38" r="1.6"/></g><path d="M8 62h24" stroke="#2F6E3A" stroke-width="3" stroke-linecap="round"/>',
+    bud: '<path d="M20 63C20 55 20.5 48 20 40" stroke="' + STEM + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M20 58c-4-3-7-2-8-5c4-1 6 1 8 3zM20 54c4-3 7-2 8-5c-4-1-6 1-8 3z" fill="' + LEAF + '"/>' +
+      '<path d="M20 31c3.2 2 4 6 2.6 9.5H17.4C16 37 16.8 33 20 31z" fill="#7DBB6A"/><path d="M20 31c1.4 1.4 1.9 3.4 1.6 5h-3.2c-.3-1.6.2-3.6 1.6-5z" fill="#F08AA8"/>'
+  };
+  var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+    '<radialGradient id="gdRose" cx=".4" cy=".35"><stop offset="0" stop-color="#F0566E"/><stop offset="1" stop-color="#B0142F"/></radialGradient>' +
+    '<linearGradient id="gdTulip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A1C4"/><stop offset="1" stop-color="#D1407E"/></linearGradient>' +
+    '<linearGradient id="gdLily" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F6B6C8"/></linearGradient>' +
+    '<linearGradient id="gdTrunk" x1="0" x2="1"><stop offset="0" stop-color="#9C6B3C"/><stop offset="1" stop-color="#6E4A2A"/></linearGradient>' +
+    '<linearGradient id="gdCactus" x1="0" x2="1"><stop offset="0" stop-color="#63AE6B"/><stop offset="1" stop-color="#3F8A4C"/></linearGradient>' +
+    '<radialGradient id="gdHalo"><stop offset="0" stop-color="#FFD76A" stop-opacity=".85"/><stop offset="1" stop-color="#FFD76A" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="gdDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE6F3"/><stop offset="1" stop-color="#F6EFE3"/></linearGradient>' +
+    '<linearGradient id="gdNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121735"/><stop offset="1" stop-color="#3A2440"/></linearGradient>' +
+    '<linearGradient id="gdSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5E3C"/><stop offset="1" stop-color="#5E3D26"/></linearGradient>' +
+    ORDER.concat(['bud']).map(function(k){ return '<symbol id="gp-' + k + '" viewBox="0 0 40 64" overflow="visible">' + ART[k] + '</symbol>'; }).join('') +
+    '<symbol id="gp-fly" viewBox="0 0 20 16" overflow="visible"><path d="M10 8C6 0 0 1 1 6s6 4 9 2zM10 8c4-8 10-7 9-2s-6 4-9 2z" fill="#F29F3D"/><path d="M10 8c-3 2-7 6-5 8s4-3 5-8zM10 8c3 2 7 6 5 8s-4-3-5-8z" fill="#E07A2A"/><path d="M10 4v9" stroke="#3B2A1E" stroke-width="1.2" stroke-linecap="round"/></symbol>' +
+    '</defs></svg>';
+
+  function h(n){ n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); n = n ^ (n >>> 15); return (n >>> 0) / 4294967296; }
+  function lvOf(levels, pts){ var i = 0; levels.forEach(function(l, k){ if (pts >= l.min) i = k; }); return i; }
+  function isNight(hour){ return hour >= 18 || hour < 5; }
+
+  /* يرسم حوضاً: m = موظف، opt = {full:bool, night:bool, flies:n, levels} */
+  function bed(m, opt){
+    var W = 360, PER = opt.full ? 9 : 12;
+    var list = m.b.slice();
+    var cap = opt.full ? list.length : PER * 3, more = Math.max(0, list.length - cap);
+    if (!opt.full) list = list.slice(-cap);
+    var rows = Math.max(opt.full ? 3 : 3, Math.ceil(list.length / PER));
+    var GAP = opt.full ? 30 : 17, skyH = opt.full ? 92 : 62;
+    var H = skyH + 28 + rows * GAP + (opt.full ? 26 : 18);
+    var night = opt.night, away = !!m.away, lv = lvOf(opt.levels, m.pts);
+    var o = '<svg class="gd-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="حديقة ' + esc(m.name) + '">';
+    o += '<rect width="' + W + '" height="' + H + '" fill="url(#' + (night || away ? 'gdNight' : 'gdDay') + ')"/>';
+    if (night || away){
+      for (var s = 0; s < 18; s++) o += '<circle class="gd-star" style="animation-delay:' + (h(s * 7 + 3) * 3).toFixed(2) + 's" cx="' + (h(s * 13 + 1) * W).toFixed(0) + '" cy="' + (h(s * 17 + 5) * (skyH - 10)).toFixed(0) + '" r="' + (h(s) > .7 ? 1.3 : .8) + '" fill="#fff"/>';
+      o += '<circle cx="' + (W - 40) + '" cy="26" r="11" fill="#F5E9C8"/><circle cx="' + (W - 35) + '" cy="22" r="10" fill="url(#gdNight)"/>';
+    } else {
+      o += '<circle cx="' + (W - 42) + '" cy="28" r="13" fill="#FFD56B" opacity=".9"/><circle cx="' + (W - 42) + '" cy="28" r="20" fill="#FFD56B" opacity=".18"/>';
+      o += '<g class="gd-cloud"><ellipse cx="70" cy="26" rx="22" ry="7" fill="#fff" opacity=".85"/><ellipse cx="84" cy="21" rx="13" ry="8" fill="#fff" opacity=".85"/></g>';
+      o += '<g class="gd-cloud c2"><ellipse cx="190" cy="40" rx="18" ry="5.5" fill="#fff" opacity=".7"/><ellipse cx="200" cy="36" rx="10" ry="6" fill="#fff" opacity=".7"/></g>';
+    }
+    var g0 = skyH;
+    // تلال خلفية + أرض
+    o += '<path d="M0 ' + (g0 + 4) + 'Q90 ' + (g0 - 14) + ' 180 ' + (g0 + 2) + 'T360 ' + (g0 - 2) + 'V' + H + 'H0z" fill="' + (night || away ? '#2D4A36' : '#9CCB86') + '"/>';
+    o += '<rect y="' + (g0 + 10) + '" width="' + W + '" height="' + (H - g0 - 10) + '" fill="url(#gdSoil)"/>';
+    o += '<path d="M0 ' + (g0 + 12) + 'Q30 ' + (g0 + 6) + ' 60 ' + (g0 + 12) + 'T120 ' + (g0 + 12) + 'T180 ' + (g0 + 12) + 'T240 ' + (g0 + 12) + 'T300 ' + (g0 + 12) + 'T360 ' + (g0 + 12) + 'V' + (g0 + 4) + 'H0z" fill="' + (night || away ? '#3C6A46' : '#79B163') + '"/>';
+    // خطوط الأحواض
+    for (var r = 0; r < rows; r++){
+      var yb = g0 + 28 + r * GAP;
+      o += '<path d="M8 ' + (yb + 2) + 'H352" stroke="rgba(0,0,0,.16)" stroke-width="' + (opt.full ? 3 : 2) + '" stroke-linecap="round"/>';
+    }
+    if (lv >= 2){ // سياج
+      var fy = g0 + 8;
+      o += '<g fill="#C89B6A" stroke="#8C6440" stroke-width=".6">';
+      for (var fx = 6; fx < W; fx += 14) o += '<path d="M' + fx + ' ' + (fy + 10) + 'v-13l2.5-3 2.5 3v13z"/>';
+      o += '<rect x="0" y="' + (fy - 1) + '" width="' + W + '" height="2.4"/><rect x="0" y="' + (fy + 5) + '" width="' + W + '" height="2.4"/></g>';
+    }
+    if (lv >= 3){ // نافورة + فوانيس
+      var fx2 = 26, fy2 = g0 + 2;
+      o += '<g><ellipse cx="' + fx2 + '" cy="' + (fy2 + 6) + '" rx="16" ry="5" fill="#CFC6BC"/><ellipse cx="' + fx2 + '" cy="' + (fy2 + 5) + '" rx="12" ry="3.4" fill="#6FB6D9"/>' +
+        '<rect x="' + (fx2 - 2) + '" y="' + (fy2 - 8) + '" width="4" height="13" fill="#CFC6BC"/><path class="gd-water" d="M' + fx2 + ' ' + (fy2 - 8) + 'c-3-6-8-4-10 3M' + fx2 + ' ' + (fy2 - 8) + 'c3-6 8-4 10 3" stroke="#8FD0EE" stroke-width="1.6" fill="none"/></g>';
+      [W - 70, W - 14].forEach(function(lx){ o += '<path d="M' + lx + ' ' + (g0 + 12) + 'v-22" stroke="#5A4636" stroke-width="1.6"/><rect x="' + (lx - 3.5) + '" y="' + (g0 - 16) + '" width="7" height="8" rx="2" fill="' + (night || away ? '#FFD36E' : '#E9D9A8') + '" stroke="#5A4636" stroke-width=".8"/>' + (night || away ? '<circle cx="' + lx + '" cy="' + (g0 - 12) + '" r="12" fill="#FFD36E" opacity=".18"/>' : ''); });
+    }
+    if (lv >= 1){ // أحجار وعشب
+      for (var t = 0; t < 7; t++){ var tx = 20 + h(t * 31 + 9) * 320, ty = g0 + 14 + h(t * 11) * 6; o += '<path d="M' + tx.toFixed(0) + ' ' + ty.toFixed(0) + 'l2-6 1.5 6 2.5-5 .5 5z" fill="' + (night || away ? '#4B7F53' : '#5E9E4E') + '"/>'; }
+    }
+    // النباتات: الأقدم في الخلف والأحدث في الأمام
+    var today = opt.today, n = list.length;
+    for (var k = 0; k < n; k++){
+      var p = list[k], row = Math.floor(k / PER), col = k % PER;
+      var rowsUsed = Math.ceil(n / PER), rr = rows - rowsUsed + row;
+      var rowScale = opt.full ? 1 : (.74 + .26 * rr / Math.max(1, rows - 1));
+      var sz = [0, .56, .76, 1][p[3]] * rowScale * (opt.full ? 1.05 : .95);
+      var open = p[4] & 1, asg = p[4] & 2;
+      var pw = 40 * sz, ph = 64 * sz;
+      var slot = (W - 24) / PER;
+      var cx = 12 + slot * (col + .5) + (h(p[0] * 3 + 1) - .5) * slot * .35 + (row % 2 ? slot * .25 : 0);
+      var by = g0 + 28 + rr * GAP + 2;
+      var delay = opt.anim ? Math.min(1.6, k * (1.6 / Math.max(n, 1))).toFixed(2) : 0;
+      o += '<g class="gd-p' + (opt.anim ? ' grow' : '') + (p[1] === today ? ' new' : '') + '" data-k="' + k + '"' + (opt.anim ? ' style="animation-delay:' + delay + 's"' : '') + '>';
+      if (asg && !open) o += '<circle cx="' + cx.toFixed(1) + '" cy="' + (by - ph * .66).toFixed(1) + '" r="' + (pw * .55).toFixed(1) + '" fill="url(#gdHalo)"/>';
+      o += '<use href="#gp-' + (open ? 'bud' : p[2]) + '" x="' + (cx - pw / 2).toFixed(1) + '" y="' + (by - ph).toFixed(1) + '" width="' + pw.toFixed(1) + '" height="' + ph.toFixed(1) + '" style="animation-delay:-' + (h(p[0]) * 4).toFixed(2) + 's"' + (night || away ? ' opacity=".82"' : '') + '/>';
+      if (p[1] === today) o += '<text x="' + cx.toFixed(1) + '" y="' + (by - ph - 2).toFixed(1) + '" font-size="' + (opt.full ? 9 : 7) + '" text-anchor="middle">✨</text>';
+      o += '<rect class="hit" x="' + (cx - Math.max(pw, 14) / 2).toFixed(1) + '" y="' + (by - ph).toFixed(1) + '" width="' + Math.max(pw, 14).toFixed(1) + '" height="' + ph.toFixed(1) + '" fill="transparent"/></g>';
+    }
+    if (!n) o += '<text x="180" y="' + (g0 + 50) + '" text-anchor="middle" font-size="12" fill="#F3E7E9" font-family="IBM Plex Sans Arabic,Tahoma">التربة جاهزة 🌱 — أنجز مهمتك الأولى لتنبت أول زهرة</text>';
+    if (more) o += '<g><rect x="8" y="' + (H - 21) + '" width="58" height="16" rx="8" fill="rgba(0,0,0,.35)"/><text x="37" y="' + (H - 10) + '" text-anchor="middle" font-size="9.5" fill="#fff" font-family="IBM Plex Sans Arabic,Tahoma">+' + more + ' نبتة</text></g>';
+    // فراشات التعاون
+    for (var f = 0; f < Math.min(3, opt.flies || 0); f++){
+      o += '<g class="gd-fly f' + f + '"><use href="#gp-fly" x="' + (60 + f * 100) + '" y="' + (g0 - 30 + f * 8) + '" width="' + (opt.full ? 18 : 14) + '" height="' + (opt.full ? 14 : 11) + '"/></g>';
+    }
+    if (away) o += '<g><rect x="' + (W / 2 - 70) + '" y="12" width="140" height="22" rx="11" fill="rgba(255,255,255,.14)"/><text x="' + (W / 2) + '" y="27" text-anchor="middle" font-size="11" fill="#fff" font-family="IBM Plex Sans Arabic,Tahoma">💤 ' + esc(m.away) + ' — الحديقة نائمة</text></g>';
+    return o + '</svg>';
+  }
+  return { NAMES: NAMES, ORDER: ORDER, LV_ICON: LV_ICON, DEFS: DEFS, bed: bed, lvOf: lvOf, isNight: isNight, icon: function(k, s){ s = s || 34; return '<svg viewBox="0 0 40 64" width="' + (s * .66).toFixed(0) + '" height="' + s + '"><use href="#gp-' + k + '"/></svg>'; } };
+})();
+
+function loadGarden(){
+  if (!S.garden) $('gdBoard').innerHTML = '<div class="empty">جاري سقي الحديقة… 🌱</div>';
+  call('getGarden', [S.token], function(g){ var first = !S.garden; S.garden = g; renderGarden(first); });
+}
+function gdFlies(g, name){
+  var n = 0, with_ = [];
+  g.bridges.forEach(function(b){ if (b.a === name || b.b === name){ n += b.n; with_.push({ name: b.a === name ? b.b : b.a, n: b.n, full: b.full }); } });
+  return { n: n, with_: with_ };
+}
+function gdShort(n){ var p = String(n).trim().split(/\s+/); return p.length > 2 ? p[0] + ' ' + p[1] : n; }
+function renderGarden(anim){
+  var g = S.garden; if (!g) return;
+  if (!document.getElementById('gdDefs')){ var d = document.createElement('div'); d.id = 'gdDefs'; d.innerHTML = GD.DEFS; document.body.appendChild(d); }
+  var night = S.gdNight != null ? S.gdNight : GD.isNight(g.hour);
+  $('gdNightBtn').textContent = night ? '☀️ نهار' : '🌙 ليل';
+  var all = g.members.slice(), me = all.filter(function(m){ return m.name === g.me; })[0];
+  var others = all.filter(function(m){ return m.name !== g.me; });
+  var tot = 0, tod = 0, buds = 0, pts = 0;
+  all.forEach(function(m){ tot += m.done; tod += m.today; buds += m.open; pts += m.pts; });
+  var collab = g.bridges.reduce(function(a, b){ return a + b.n; }, 0);
+  $('gdStats').innerHTML =
+    '<div><b>' + tot + '</b><span>نبتة في الحديقة</span></div><div><b>' + tod + '</b><span>تفتّحت اليوم</span></div>' +
+    '<div><b>' + buds + '</b><span>برعم ينتظر</span></div><div><b>' + collab + '</b><span>🦋 تعاون</span></div>';
+  var html = '';
+  function card(m, mine){
+    var lv = GD.lvOf(g.levels, m.pts), nx = g.levels[lv + 1], cur = g.levels[lv];
+    var pct = nx ? Math.min(100, Math.round((m.pts - cur.min) * 100 / (nx.min - cur.min))) : 100;
+    var fl = gdFlies(g, m.name);
+    return '<div class="gd-bed' + (mine ? ' mine' : '') + '" data-n="' + esc(m.name) + '">' +
+      '<div class="gd-hd"><div class="gd-who"><b>' + esc(mine ? 'حديقتي' : gdShort(m.name)) + '</b><small>' + esc(mine ? gdShort(m.name) : (m.role || '')) + '</small></div>' +
+      '<span class="gd-lv">' + GD.LV_ICON[lv] + ' ' + esc(cur.name) + '</span></div>' +
+      GD.bed(m, { night: night, levels: g.levels, today: g.today, flies: fl.n, anim: anim }) +
+      '<div class="gd-ft"><span>🌷 ' + m.done + '</span><span>🌱 ' + m.open + '</span>' + (m.today ? '<span class="up">+' + m.today + ' اليوم</span>' : '') + (fl.n ? '<span>🦋 ' + fl.n + '</span>' : '') +
+      '<span class="gd-pts">' + m.pts + ' نقطة</span></div>' +
+      '<div class="gd-prog"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="gd-next">' + (nx ? 'باقي ' + (nx.min - m.pts) + ' نقطة لتصبح «' + esc(nx.name) + '» ' + GD.LV_ICON[lv + 1] : 'وصلت أعلى مستوى — واحة كاملة 🏝️') + '</div></div>';
+  }
+  if (me) html += card(me, true);
+  html += '<div class="gd-grid">' + others.map(function(m){ return card(m, false); }).join('') + '</div>';
+  $('gdBoard').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('.gd-bed'), function(el){ el.onclick = function(){ openBed(el.dataset.n); }; });
+  $('gdLegend').innerHTML = GD.ORDER.map(function(k){
+    var cats = (g.map || []).filter(function(x){ return x[1] === k; }).map(function(x){ return x[0]; });
+    return '<div class="gd-leg">' + GD.icon(k, 40) + '<div><b>' + GD.NAMES[k] + '</b><small>' + esc(cats.length ? cats.join('، ') : 'باقي التصنيفات') + '</small></div></div>';
+  }).join('') + '<div class="gd-leg">' + GD.icon('bud', 40) + '<div><b>برعم</b><small>مهمة لم تكتمل بعد</small></div></div>';
+}
+function openBed(name){
+  var g = S.garden, m = g.members.filter(function(x){ return x.name === name; })[0]; if (!m) return;
+  var night = S.gdNight != null ? S.gdNight : GD.isNight(g.hour), mine = name === g.me;
+  var fl = gdFlies(g, name), lv = GD.lvOf(g.levels, m.pts);
+  var ov = document.createElement('div'); ov.className = 'sheet';
+  ov.innerHTML = '<div class="pane gd-pane"><div class="hd"><div class="t"><b>' + (mine ? 'حديقتي' : 'حديقة ' + esc(gdShort(name))) + ' ' + GD.LV_ICON[lv] + '</b><p>' +
+    m.done + ' نبتة · ' + m.open + ' برعم · ' + m.pts + ' نقطة' + (m.away ? ' · 💤 ' + esc(m.away) : '') + '</p></div><button class="x" type="button">×</button></div>' +
+    '<div class="gd-scroll">' + GD.bed(m, { full: true, night: night, levels: g.levels, today: g.today, flies: fl.n, anim: true }) +
+    (fl.with_.length ? '<div class="gd-collab">🦋 تعاون مع: ' + fl.with_.map(function(w){ return '<span>' + esc(gdShort(w.name)) + ' (' + w.n + ')</span>'; }).join('') + '</div>' : '') +
+    '<div class="gd-info" id="gdInfo">' + (m.b.length ? 'اضغط على أي نبتة لترى المهمة التي أنبتتها 🌷' : 'لا توجد نباتات بعد') + '</div></div></div>';
+  document.body.appendChild(ov);
+  var close = function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.onclick = function(e){ if (e.target === ov) close(); };
+  ov.querySelector('.x').onclick = close;
+  Array.prototype.forEach.call(ov.querySelectorAll('.gd-p'), function(el){
+    el.onclick = function(e){
+      e.stopPropagation();
+      Array.prototype.forEach.call(ov.querySelectorAll('.gd-p.sel'), function(x){ x.classList.remove('sel'); });
+      el.classList.add('sel');
+      var p = m.b[Number(el.dataset.k)], open = p[4] & 1, asg = p[4] & 2;
+      var d = p[1].split('-').reverse().join('/');
+      ov.querySelector('#gdInfo').innerHTML = '<div class="gd-pi">' + GD.icon(open ? 'bud' : p[2], 46) + '<div><b>' + (open ? 'برعم — ' + esc(p[8] || 'قيد التنفيذ') : GD.NAMES[p[2]]) + (asg ? ' <em>✦ مسندة</em>' : '') + '</b>' +
+        '<small>' + d + ' · ' + esc(p[6] || 'بدون تصنيف') + '</small><div class="pj">' + esc(p[5] || '—') + '</div>' + (p[7] ? '<p>' + esc(p[7]) + '</p>' : '') + '</div></div>';
+    };
+  });
+}
+
 </script>
 </body>
 </html>
