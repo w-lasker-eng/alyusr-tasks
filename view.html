@@ -112,6 +112,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .tm .av{width:3.4em;height:3.4em;margin:0 auto .4em;font-size:1.05em;position:relative;border:2px solid transparent}
 .sc .tm.on .av{border-color:#3DDC84;box-shadow:0 0 1.2em rgba(61,220,132,.35)}
 .sc .tm.off .av{opacity:.35;filter:grayscale(.8)}
+.sc .tm.away .av{opacity:.75;outline:2px dashed #7FB2E8;outline-offset:2px}
 .sc .tm .av i{position:absolute;bottom:-.3em;left:-.3em;background:#3DDC84;color:#063;font-style:normal;font-size:.68em;min-width:1.6em;height:1.6em;border-radius:999px;display:grid;place-items:center;font-weight:700}
 .sc .tm small{font-size:.78em;color:rgba(255,255,255,.8)}
 .sc .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em}
@@ -258,7 +259,7 @@ function renderScreen(d){
   // الفريق
   var on = 0;
   $('team').innerHTML = d.team.map(function(t){ if (t.today) on++;
-    return '<div class="tm ' + (t.today ? 'on' : 'off') + '">' + avatar(t.name).replace('</div>', (t.today ? '<i>' + t.today + '</i>' : '') + '</div>') + '<small>' + esc(shortName(t.name)) + '</small></div>'; }).join('');
+    return '<div class="tm ' + (t.away ? 'away' : t.today ? 'on' : 'off') + '">' + avatar(t.name).replace('</div>', (t.away ? '<i style="background:#7FB2E8">🌴</i>' : t.today ? '<i>' + t.today + '</i>' : '') + '</div>') + '<small>' + esc(shortName(t.name)) + (t.away ? '<br>إجازة' : '') + '</small></div>'; }).join('');
   $('teamSum').textContent = on + ' / ' + d.team.length + ' سجّلوا';
   // الأسبوع
   var mx = Math.max.apply(null, d.week.map(function(w){ return w.count; }).concat([1]));

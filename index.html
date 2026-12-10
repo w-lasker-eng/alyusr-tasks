@@ -40,7 +40,7 @@ input,textarea,select{font:inherit;color:var(--ink)}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.7}}
 
 /* ---------- Login ---------- */
-#login{min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;padding:44px 18px 30px;position:relative;overflow:hidden}
+#login{min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(44px + env(safe-area-inset-top)) 18px 30px;position:relative;overflow:hidden}
 #login > *{position:relative;z-index:1}
 #login > .deco{position:absolute;z-index:0}
 .lg-head{text-align:center;margin-bottom:26px}
@@ -78,10 +78,10 @@ input,textarea,select{font:inherit;color:var(--ink)}
 
 /* ---------- App ---------- */
 #app{min-height:100vh;padding-bottom:96px}
-.top{color:#fff;padding:18px 18px 86px;position:relative;overflow:hidden}
+.top{color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 86px;position:relative;overflow:hidden}
 .top > .wrap{position:relative;z-index:1}
 .wrap{max-width:620px;margin:0 auto}
-.bar{display:flex;align-items:center;justify-content:space-between}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 .brandrow{display:flex;align-items:center;gap:10px}
 .brandrow .logo{width:112px;height:38px}
 .brandrow .sep{width:1px;height:26px;background:rgba(255,255,255,.3)}
@@ -259,8 +259,8 @@ details.more[open] summary::before{content:'− '}
 .emp:last-child{border-bottom:0}
 .emp .av{width:34px;height:34px;font-size:12px}
 .emp .nm{font-size:13px;font-weight:600}
-.bar{height:7px;border-radius:9px;background:var(--mint);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:9px}
+.pbar{height:7px;border-radius:9px;background:var(--mint);overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--brand));border-radius:9px}
 .emp .num{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .emp .num b{color:var(--ink);font-size:13px}
 .picks{display:flex;gap:8px;flex-wrap:wrap}
@@ -283,7 +283,7 @@ details.done-list summary{cursor:pointer;font-size:13px;font-weight:600;color:va
 .cli b{font-size:14px}.cli small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
 .cli .off{font-size:11px;color:var(--red);background:rgba(180,35,24,.08);border-radius:999px;padding:2px 9px;white-space:nowrap}
 .cli .pb{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:12px;font-weight:700;color:var(--brand)}
-.cli .pb .bar{flex:1;margin:0}
+.cli .pb .pbar{flex:1;margin:0}
 .cli .acts{margin-top:10px}
 .linkbox{display:flex;gap:6px;margin-top:10px}
 .linkbox input{flex:1;font-size:12px;direction:ltr;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);min-width:0}
@@ -327,7 +327,7 @@ html[data-theme=dark] .asg p, html[data-theme=dark] .post p, html[data-theme=dar
 html[data-theme=dark] .pre .av i{border-color:var(--card)}
 html[data-theme=dark] .nav .in{background:#1A0509;border:1px solid #2E1017}
 html[data-theme=dark] .person:hover{border-color:var(--gold)}
-html[data-theme=dark] .bar i{background:linear-gradient(90deg,#C9707F,#8A1530)}
+html[data-theme=dark] .pbar i{background:linear-gradient(90deg,#C9707F,#8A1530)}
 html[data-theme=dark] .ak b, html[data-theme=dark] .subhead, html[data-theme=dark] .post .pj, html[data-theme=dark] .rlink,
 html[data-theme=dark] .linkbtn, html[data-theme=dark] details.done-list summary{color:#E7A9B4}
 html[data-theme=dark] .chipx{background:#2A121A}
@@ -379,6 +379,61 @@ html[data-theme=dark] .spark{color:#E7A9B4}
 .pushcard button{border:0;background:#fff;color:var(--brand);border-radius:12px;padding:9px 14px;font-weight:700;font-size:13px;white-space:nowrap}
 .pushcard .no{background:transparent;color:rgba(255,255,255,.75);padding:9px 6px}
 .menu button .on{color:var(--ok);font-weight:700}
+
+/* ================= المهام الجماعية ================= */
+.pick .lv{display:block;font-size:10px;font-weight:600;line-height:1.2}
+.pick{flex-direction:row}
+.pick .tx{display:flex;flex-direction:column;align-items:flex-start}
+.pick.away{opacity:.55}
+.lv-low{color:var(--ok)}.lv-mid{color:#C58A12}.lv-high{color:#C2622D}.lv-max{color:var(--red)}.lv-leave{color:#2F6FB3}
+.parts{margin-top:10px;display:grid;gap:8px}
+.parts .pr{display:flex;align-items:center;gap:8px}
+.parts .pr .av{width:30px;height:30px;font-size:11px}
+.parts .pr b{font-size:13px;min-width:64px;white-space:nowrap}
+.parts .pr input{flex:1;min-width:0;width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+.grp{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.gm{display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0}
+.gm > span:not(.av):not(.gst){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gm b{white-space:nowrap}
+.gm .av{width:26px;height:26px;font-size:10px}
+.gm .gst{margin-inline-start:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--bg);color:var(--muted)}
+.gm .gst.g-ok{background:rgba(30,142,87,.12);color:var(--ok)}
+.gm .gst.g-go{background:rgba(197,138,18,.12);color:#B07A0E}
+.gm.me b{color:var(--brand)}
+.gprog{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand)}
+.gprog .pbar{flex:1;margin:0}
+.ptag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--mint);border-radius:8px;padding:3px 9px;margin:2px 0 6px}
+html[data-theme=dark] .ptag, html[data-theme=dark] .gprog{color:#E7A9B4}
+
+/* ================= ضغط العمل ================= */
+.wl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.wl:last-child{border-bottom:0}
+.wl .av{width:36px;height:36px;font-size:13px}
+.wl .nm{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center}
+.wl small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.wl .pbar i{transition:width .8s}
+.wl .sc{text-align:center;min-width:44px}
+.wl .sc b{display:block;font-size:18px;line-height:1.1}
+.wl .sc span{font-size:10px;color:var(--muted)}
+.lvchip{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--bg)}
+
+/* ================= الإجازات ================= */
+.lvrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lvrow:last-child{border-bottom:0}
+.lvrow .av{width:32px;height:32px;font-size:12px}
+.lvrow .t{flex:1;min-width:0;font-size:13px}
+.lvrow .t b{display:block;font-size:13.5px}
+.lvrow .t span{color:var(--muted);font-size:12px}
+.lvrow button{border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:10px;padding:6px 10px;font-size:12px}
+.lvform{padding:14px 16px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.lvform .two{display:flex;gap:10px}.lvform .two > *{flex:1;min-width:0}
+.lvform label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.lvform .field{margin:0}
+.lvlist{padding:6px 16px 16px;overflow-y:auto}
+.awaybar{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#2F6FB3,#1F4F86);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:1.6}
+.awaybar b{font-size:14px}
+.pre.leave .av{filter:none;opacity:1;outline:2px dashed #2F6FB3;outline-offset:2px}
+.pre.leave .av i{background:#2F6FB3}
 @media (max-width:420px){.agrid{grid-template-columns:repeat(2,1fr)}.two{flex-direction:column;gap:0}}
 @media (max-width:420px){
   .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
@@ -474,6 +529,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
         <div style="position:relative">
           <button class="me" id="meBtn"><span id="meName"></span><div class="av" id="meAv"></div></button>
           <div class="menu hide" id="menu" style="left:0">
+            <button id="leaveBtn">🌴 إجازة / غياب</button>
             <button id="pushBtn">🔔 تفعيل الإشعارات</button>
             <button id="themeBtn">🌙 الوضع الليلي</button>
             <button id="refreshBtn">تحديث البيانات</button>
@@ -501,6 +557,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- تسجيل -->
     <div id="tab-new">
+      <div class="awaybar hide" id="awayBar"></div>
       <div class="pushcard hide" id="pushCard"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         <div class="t"><b>فعّل الإشعارات</b>تصلك المهام المسندة والتعليقات فوراً على جوالك</div>
         <button type="button" id="pushYes">تفعيل</button><button type="button" class="no" id="pushNo">لاحقاً</button>
@@ -588,9 +645,18 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
         <div class="pres" id="admToday"></div>
       </div></div>
       <div class="sect"><div class="card">
+        <div class="cardhead"><h3>ضغط العمل <span class="lat">Workload</span></h3><span>الحدود من ورقة «الإعدادات»</span></div>
+        <div id="admWl"></div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>الإجازات والغياب <span class="lat">Leave</span></h3><button class="linkbtn" id="admLeaveAdd" type="button">+ تسجيل إجازة</button></div>
+        <div id="admLeaves"></div>
+      </div></div>
+      <div class="sect"><div class="card">
         <div class="cardhead"><h3>إسناد مهمة <span class="lat">Assign</span></h3><span>يصل الموظف إشعار فوري</span></div>
-        <span class="lab" style="margin-top:4px">المكلّف</span>
+        <span class="lab" style="margin-top:4px">المكلّفون <span style="font-weight:400;color:var(--muted)">— اختر أكثر من شخص لمهمة جماعية</span></span>
         <div class="picks" id="asgWho"></div>
+        <div class="parts hide" id="asgParts"></div>
         <label class="lab" for="asgProject">المشروع / العميل</label>
         <input class="field" id="asgProject" list="projList" autocomplete="off" placeholder="اسم المشروع أو العميل">
         <label class="lab" for="asgDetails">المهمة المطلوبة</label>
@@ -964,19 +1030,21 @@ function renderAssigned(d){
   box.innerHTML = '';
   list.forEach(function(a){
     var div = document.createElement('div'); div.className = 'asg' + (a.overdue ? ' late' : '');
-    div.innerHTML = '<div class="from">' + (a.seen ? '' : '<span class="newdot"></span>') + 'أسندها ' + esc(a.by) + (a.created ? ' · ' + esc(a.created.slice(0,10)) : '') + '</div>' +
-      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div><p>' + esc(a.details) + '</p>' +
+    div.innerHTML = '<div class="from">' + (a.seen ? '' : '<span class="newdot"></span>') + (a.group ? '👥 ' : '') + 'أسندها ' + esc(a.by) + (a.created ? ' · ' + esc(a.created.slice(0,10)) : '') + '</div>' +
+      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div>' + (a.part ? '<span class="ptag">دورك: ' + esc(a.part) + '</span>' : '') + '<p>' + esc(a.details) + '</p>' + groupHtml(a, d.name) +
       '<div class="meta"><span>' + esc(a.status) + '</span>' + (a.category ? '<span>' + esc(a.category) + '</span>' : '') + (a.priority ? '<span>أولوية ' + esc(a.priority) + '</span>' : '') + '</div><div class="acts"></div>';
     var acts = div.querySelector('.acts');
     var mk = function(label, act, cls){
       var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
       b.onclick = function(){ asgAction(a, act, acts); }; acts.appendChild(b);
     };
-    mk('✓ تم الإنجاز', 'done', 'done');
+    mk(a.group ? '✓ أنهيت جزئي' : '✓ تم الإنجاز', 'done', 'done');
     if (a.status === 'جديدة') mk('ابدأ العمل عليها', 'start');
-    acts.appendChild(cBtn('a:' + a.id, a.comments, a.project, a.details, function(n){ a.comments = n; }));
+    acts.appendChild(cBtn(a.group ? 'g:' + a.group : 'a:' + a.id, a.comments, (a.group ? '👥 ' : '') + a.project, a.details, function(n){ a.comments = n; }));
+    paintAvs(div);
     box.appendChild(div);
   });
+  renderAway(d);
 }
 function asgAction(a, act, acts){
   if (acts) Array.prototype.forEach.call(acts.children, function(x){ x.disabled = true; });
@@ -1088,20 +1156,33 @@ function renderAdmin(m){
   $('admTodaySum').textContent = 'سجّل ' + logged + ' من ' + m.team.length;
   var pres = $('admToday'); pres.innerHTML = '';
   m.team.forEach(function(t){
-    var d = document.createElement('div'); d.className = 'pre' + (t.today ? '' : ' off');
+    var wv = wlOf(m, t.name);
+    var d = document.createElement('div'); d.className = 'pre' + (wv && wv.level === 'leave' ? ' leave' : t.today ? '' : ' off');
     d.innerHTML = '<div class="av"></div><small>' + esc(shortName(t.name)) + '</small>';
     var av = d.querySelector('.av'); avatar(av, t.name);
-    var i = document.createElement('i'); i.textContent = t.today ? t.today : '–'; av.appendChild(i);
+    var i = document.createElement('i'); i.textContent = wv && wv.level === 'leave' ? '🌴' : t.today ? t.today : '–'; av.appendChild(i);
     pres.appendChild(d);
   });
   // نموذج الإسناد
   var who = $('asgWho'); who.innerHTML = '';
+  S.asgSel = S.asgSel.filter(function(n){ return m.team.some(function(t){ return t.name === n; }); });
   m.team.forEach(function(t){
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'pick' + (S.asgTo === t.name ? ' on' : '');
-    b.innerHTML = '<div class="av"></div><span>' + esc(shortName(t.name)) + '</span>'; avatar(b.querySelector('.av'), t.name);
-    b.onclick = function(){ S.asgTo = t.name; Array.prototype.forEach.call(who.children, function(x){ x.classList.remove('on'); }); b.classList.add('on'); };
+    var w = wlOf(m, t.name);
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = 'pick' + (S.asgSel.indexOf(t.name) !== -1 ? ' on' : '') + (w && w.level === 'leave' ? ' away' : '');
+    b.innerHTML = '<div class="av"></div><span class="tx"><span>' + esc(shortName(t.name)) + '</span>' +
+      (w ? '<span class="lv lv-' + w.level + '">' + (w.level === 'leave' ? '🌴 ' + esc(w.label) : '● ' + esc(w.label) + (w.open ? ' · ' + w.open : '')) + '</span>' : '') + '</span>';
+    avatar(b.querySelector('.av'), t.name);
+    b.onclick = function(){
+      var i = S.asgSel.indexOf(t.name);
+      if (i === -1){ S.asgSel.push(t.name); b.classList.add('on'); if (w && (w.level === 'max' || w.level === 'leave')) toast(w.level === 'leave' ? shortName(t.name) + ' في ' + w.label + ' حتى ' + w.leaveTo : 'تنبيه: ضغط عمل ' + shortName(t.name) + ' مرتفع جداً (' + w.score + ' نقطة)', true); }
+      else { S.asgSel.splice(i, 1); b.classList.remove('on'); }
+      paintParts();
+    };
     who.appendChild(b);
   });
+  paintParts();
+  renderWorkload(m); renderAdminLeaves(m);
   var cs = $('asgCat'), cur = cs.value;
   cs.innerHTML = m.lists.categories.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
   if (cur) cs.value = cur;
@@ -1118,14 +1199,18 @@ function renderAdmin(m){
   $('admOpenSum').textContent = m.open.length ? tasksWord(m.open.length) + ' مفتوحة' : '';
   var box = $('admAsg'); box.innerHTML = '';
   if (!m.open.length) box.innerHTML = '<div class="empty" style="padding:18px">لا توجد مهام مسندة مفتوحة</div>';
+  var seenG = {};
   m.open.forEach(function(a){
+    if (a.group){ if (seenG[a.group]) return; seenG[a.group] = 1; }
     var div = document.createElement('div'); div.className = 'asg' + (a.overdue ? ' late' : '');
-    div.innerHTML = '<div class="from"><span class="av" style="width:22px;height:22px;font-size:9px"></span><b style="font-size:12px;color:var(--ink)">' + esc(a.to) + '</b> · ' + esc(a.status) + (a.seen ? ' · اطّلع' : ' · لم يطّلع بعد') + '</div>' +
-      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div><p>' + esc(a.details) + '</p><div class="acts"></div>';
-    avatar(div.querySelector('.from .av'), a.to);
+    div.innerHTML = (a.group ? '<div class="from">👥 مهمة جماعية · ' + a.total + ' مهندسين</div>' :
+      '<div class="from"><span class="av" style="width:22px;height:22px;font-size:9px"></span><b style="font-size:12px;color:var(--ink)">' + esc(a.to) + '</b> · ' + esc(a.status) + (a.seen ? ' · اطّلع' : ' · لم يطّلع بعد') + '</div>') +
+      '<div class="row1"><b>' + esc(a.project) + '</b>' + dueChip(a) + '</div><p>' + esc(a.details) + '</p>' + groupHtml(a, '') + '<div class="acts"></div>';
+    if (!a.group) avatar(div.querySelector('.from .av'), a.to);
+    paintAvs(div);
     var acts = div.querySelector('.acts');
     var tm = m.team.filter(function(t){ return t.name === a.to; })[0];
-    if (tm && tm.hasEmail){
+    if (!a.group && tm && tm.hasEmail){
       var r = document.createElement('button'); r.type = 'button'; r.textContent = 'إرسال تذكير';
       r.onclick = function(){ r.disabled = true; call('updateAssignment', [S.token, a.id, 'remind'], function(res){ renderAll(res.dash); if (res.mgr) renderAdmin(res.mgr); toast('أُرسل التذكير إلى ' + a.to); }, function(e){ r.disabled = false; toast(e, true); }); };
       acts.appendChild(r);
@@ -1133,10 +1218,10 @@ function renderAdmin(m){
     var c = document.createElement('button'); c.type = 'button'; c.textContent = 'إلغاء المهمة';
     c.onclick = function(){
       if (!c.dataset.sure){ c.dataset.sure = 1; c.textContent = 'اضغط مرة أخرى للتأكيد'; c.style.color = 'var(--red)'; setTimeout(function(){ if (c.parentNode){ delete c.dataset.sure; c.textContent = 'إلغاء المهمة'; c.style.color = ''; } }, 4000); return; }
-      c.disabled = true; call('updateAssignment', [S.token, a.id, 'cancel'], function(res){ renderAll(res.dash); if (res.mgr) renderAdmin(res.mgr); toast('أُلغيت المهمة'); });
+      c.disabled = true; call('updateAssignment', [S.token, a.id, 'cancel'], function(res){ renderAll(res.dash); if (res.mgr) renderAdmin(res.mgr); toast(a.group ? 'أُلغيت المهمة الجماعية' : 'أُلغيت المهمة'); });
     };
     acts.appendChild(c);
-    acts.appendChild(cBtn('a:' + a.id, a.comments, a.to + ' — ' + a.project, a.details));
+    acts.appendChild(cBtn(a.group ? 'g:' + a.group : 'a:' + a.id, a.comments, a.group ? '👥 ' + a.project : a.to + ' — ' + a.project, a.details));
     box.appendChild(div);
   });
   if (m.closed.length){
@@ -1149,7 +1234,7 @@ function renderAdmin(m){
   var emp = $('admEmp'); emp.innerHTML = '';
   M.employees.forEach(function(e){
     var r = document.createElement('div'); r.className = 'emp';
-    r.innerHTML = '<div class="av"></div><div><div class="nm">' + esc(e.name) + '</div><div class="bar"><i style="width:' + (e.total ? e.pct : 0) + '%"></i></div></div>' +
+    r.innerHTML = '<div class="av"></div><div><div class="nm">' + esc(e.name) + '</div><div class="pbar"><i style="width:' + (e.total ? e.pct : 0) + '%"></i></div></div>' +
       '<div class="num"><b>' + e.done + '</b> / ' + e.total + '<br>' + (e.total ? e.pct + '%' : '—') + '</div>';
     avatar(r.querySelector('.av'), e.name); emp.appendChild(r);
   });
@@ -1179,7 +1264,7 @@ function renderClients(r){
     var d = document.createElement('div'); d.className = 'cli';
     d.innerHTML = '<div class="r1"><div><b>' + esc(c.project) + '</b><small>' + esc(c.client || 'بدون اسم عميل') + ' · ' + esc(c.stage || '—') + '</small></div>' +
       (c.active ? '' : '<span class="off">موقوف</span>') + '</div>' +
-      '<div class="pb"><div class="bar"><i style="width:' + c.progress + '%"></i></div>' + c.progress + '%</div>' +
+      '<div class="pb"><div class="pbar"><i style="width:' + c.progress + '%"></i></div>' + c.progress + '%</div>' +
       '<small style="font-size:11px;color:var(--muted)">' + tasksWord(c.tasks) + ' في السجل · ' + (c.visits ? 'زاره العميل ' + c.visits + ' مرة' + (c.lastVisit ? ' · آخرها ' + esc(c.lastVisit) : '') : 'لم يُفتح بعد') + '</small>' +
       '<div class="linkbox"><input readonly value="' + esc(c.url) + '"><button type="button">نسخ</button></div>' +
       '<div class="acts"><a href="' + esc(c.url) + '" target="_blank" style="text-decoration:none"><button type="button">معاينة</button></a></div>';
@@ -1359,18 +1444,136 @@ $('pushBtn').onclick = function(){ $('menu').classList.add('hide'); enablePush()
 function feedSince(){ try { return Number(localStorage.getItem('alyusr_feed_ts')) || 0; } catch(e){ return 0; } }
 function setFeedSince(v){ try { localStorage.setItem('alyusr_feed_ts', String(v)); } catch(e){} }
 
+
+/* ================= ضغط العمل ================= */
+var LV_COL = { low: 'var(--ok)', mid: '#C58A12', high: '#C2622D', max: 'var(--red)', leave: '#2F6FB3' };
+function wlOf(m, n){ return (m.workload || []).filter(function(w){ return w.name === n; })[0] || null; }
+function renderWorkload(m){
+  var box = $('admWl'); box.innerHTML = '';
+  var max = Math.max.apply(null, (m.workload || []).map(function(w){ return w.score; }).concat([8]));
+  (m.workload || []).slice().sort(function(a, b){ return (a.level === 'leave') - (b.level === 'leave') || b.score - a.score; }).forEach(function(w){
+    var r = document.createElement('div'); r.className = 'wl';
+    var det = w.level === 'leave' ? 'في ' + esc(w.label) + ' حتى ' + esc(w.leaveTo) :
+      [w.open ? tasksWord(w.open) + ' مسندة' : 'لا مسندة', w.soon ? w.soon + ' قريبة الموعد' : '', w.late ? w.late + ' متأخرة' : '', w.own ? w.own + ' شخصية مفتوحة' : ''].filter(String).join(' · ') +
+      (w.nextLeave ? ' · 🌴 إجازة من ' + esc(w.nextLeave) : '');
+    r.innerHTML = '<div class="av"></div><div><div class="nm">' + esc(w.name) + ' <span class="lvchip lv-' + w.level + '">' + (w.level === 'leave' ? '🌴 ' : '') + esc(w.label) + '</span></div>' +
+      '<div class="pbar"><i style="width:' + (w.level === 'leave' ? 0 : Math.min(100, w.score / max * 100)) + '%;background:' + LV_COL[w.level] + '"></i></div><small>' + det + '</small></div>' +
+      '<div class="sc"><b style="color:' + LV_COL[w.level] + '">' + (w.level === 'leave' ? '—' : w.score) + '</b><span>نقطة</span></div>';
+    avatar(r.querySelector('.av'), w.name); box.appendChild(r);
+  });
+}
+
+/* ================= الإجازات ================= */
+function leaveSpan(l){ return l.from === l.to ? l.from : l.from + ' ← ' + l.to; }
+function renderAdminLeaves(m){
+  var box = $('admLeaves');
+  if (!m.leaves || !m.leaves.length){ box.innerHTML = '<div class="empty" style="padding:12px">لا توجد إجازات مسجّلة قادمة</div>'; return; }
+  box.innerHTML = '';
+  m.leaves.forEach(function(l){
+    var r = document.createElement('div'); r.className = 'lvrow';
+    r.innerHTML = '<div class="av"></div><div class="t"><b>' + esc(l.name) + '</b><span>' + esc(l.type) + ' · ' + esc(leaveSpan(l)) + (l.notes ? ' · ' + esc(l.notes) : '') + '</span></div>';
+    avatar(r.querySelector('.av'), l.name); box.appendChild(r);
+  });
+}
+function openLeaves(){
+  var ov = document.createElement('div'); ov.className = 'sheet';
+  ov.innerHTML = '<div class="pane"><div class="hd"><div class="t"><b>🌴 الإجازات والغياب</b><p>سجّل إجازتك أو غيابك — يصل إشعار للمدير، ولا تُحسب عليك أيام عدم التسجيل.</p></div><button class="x" type="button">×</button></div>' +
+    '<div class="lvform"><div class="cm-empty">جاري التحميل…</div></div><div class="lvlist"></div></div>';
+  document.body.appendChild(ov);
+  var close = function(){ if (ov.parentNode) ov.parentNode.removeChild(ov); };
+  ov.onclick = function(e){ if (e.target === ov) close(); };
+  ov.querySelector('.x').onclick = close;
+  var form = ov.querySelector('.lvform'), list = ov.querySelector('.lvlist');
+  var paint = function(r){
+    var today = S.dash ? S.dash.today : '';
+    form.innerHTML = (r.isManager ? '<div><label>الموظف</label><select class="field" id="lvWho">' + r.team.map(function(n){ return '<option' + (n === r.me ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>' : '') +
+      '<div><label>النوع</label><select class="field" id="lvType">' + r.types.map(function(t){ return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="two"><div><label>من</label><input class="field" type="date" id="lvFrom" value="' + today + '"></div><div><label>إلى</label><input class="field" type="date" id="lvTo" value="' + today + '"></div></div>' +
+      '<div><label>ملاحظات (اختياري)</label><input class="field" id="lvNotes" placeholder="مثلاً: سفر، مراجعة طبية، دورة تدريبية…"></div>' +
+      '<button class="go" type="button" id="lvSave" style="margin-top:2px"><span>تسجيل</span></button>';
+    var items = r.isManager ? r.all : r.mine;
+    list.innerHTML = '<div class="subhead" style="margin-top:8px">' + (r.isManager ? 'الإجازات القادمة للفريق' : 'إجازاتك القادمة') + '</div>';
+    if (!items.length) list.innerHTML += '<div class="empty" style="padding:10px">لا توجد إجازات قادمة</div>';
+    items.forEach(function(l){
+      var row = document.createElement('div'); row.className = 'lvrow';
+      row.innerHTML = '<div class="av"></div><div class="t"><b>' + esc(l.name) + '</b><span>' + esc(l.type) + ' · ' + esc(leaveSpan(l)) + (l.notes ? ' · ' + esc(l.notes) : '') + '</span></div>';
+      avatar(row.querySelector('.av'), l.name);
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'إلغاء';
+      b.onclick = function(){
+        if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'تأكيد؟'; return; }
+        b.disabled = true; call('cancelLeave', [S.token, l.row], function(x){ paint(x); toast('أُلغيت'); refreshAfterLeave(); });
+      };
+      row.appendChild(b); list.appendChild(row);
+    });
+    $('lvFrom').onchange = function(){ if ($('lvTo').value < this.value) $('lvTo').value = this.value; };
+    $('lvSave').onclick = function(){
+      var l = { name: r.isManager ? $('lvWho').value : '', type: $('lvType').value, from: $('lvFrom').value, to: $('lvTo').value, notes: $('lvNotes').value.trim() };
+      if (!l.from) return toast('حدّد تاريخ البداية', true);
+      var sv = $('lvSave'); sv.disabled = true; sv.innerHTML = '<div class="spin"></div><span>جاري التسجيل…</span>';
+      call('addLeave', [S.token, l], function(x){
+        paint(x); toast(x.warning || 'سُجّلت ✓ — وصل إشعار للمدير', !!x.warning); refreshAfterLeave();
+      }, function(e){ sv.disabled = false; sv.innerHTML = '<span>تسجيل</span>'; toast(e, true); });
+    };
+  };
+  call('getLeaves', [S.token], paint, function(m){ form.innerHTML = '<div class="cm-empty">' + esc(m) + '</div>'; });
+}
+function refreshAfterLeave(){
+  call('getDashboard', [S.token], function(d){ renderAll(d); });
+  if (!$('tab-admin').classList.contains('hide')) loadAdmin();
+}
+$('leaveBtn').onclick = function(){ $('menu').classList.add('hide'); openLeaves(); };
+$('admLeaveAdd').onclick = openLeaves;
+function renderAway(d){
+  var b = $('awayBar');
+  if (!d.leave){ b.classList.add('hide'); return; }
+  b.classList.remove('hide');
+  b.innerHTML = '<span style="font-size:22px">🌴</span><div><b>أنت في ' + esc(d.leave.type) + '</b><br>' + (d.leave.from === d.leave.to ? 'اليوم' : 'حتى ' + esc(d.leave.to)) + ' — لن تصلك تذكيرات التسجيل. استمتع!</div>';
+}
+
+/* ================= المهام الجماعية: عرض ================= */
+var ST_ICON = { 'جديدة': ['لم يبدأ', ''], 'قيد التنفيذ': ['يعمل عليها', 'g-go'], 'مكتملة': ['✓ أنهى', 'g-ok'] };
+function groupHtml(a, meName){
+  if (!a.members) return '';
+  var pct = a.total ? Math.round(a.doneCount * 100 / a.total) : 0;
+  return '<div class="gprog">👥 مهمة جماعية · ' + a.doneCount + '/' + a.total + '<div class="pbar"><i style="width:' + pct + '%"></i></div></div><div class="grp">' +
+    a.members.map(function(m){ var s = ST_ICON[m.status] || [m.status, ''];
+      return '<div class="gm' + (m.name === meName ? ' me' : '') + '"><span class="av" data-n="' + esc(m.name) + '"></span><b>' + esc(shortName(m.name)) + '</b>' +
+        (m.part ? '<span style="color:var(--muted)">— ' + esc(m.part) + '</span>' : '') + '<span class="gst ' + s[1] + '">' + esc(s[0]) + '</span></div>'; }).join('') + '</div>';
+}
+function paintAvs(root){ Array.prototype.forEach.call(root.querySelectorAll('.av[data-n]'), function(el){ avatar(el, el.getAttribute('data-n')); }); }
+
+/* ================= نموذج الإسناد: اختيار متعدد + أدوار ================= */
+S.asgSel = []; S.asgParts = {};
+function paintParts(){
+  var box = $('asgParts');
+  if (S.asgSel.length < 2){ box.classList.add('hide'); box.innerHTML = ''; return; }
+  box.classList.remove('hide');
+  box.innerHTML = '<span class="lab" style="margin:0">توزيع الأدوار <span style="font-weight:400;color:var(--muted)">(اختياري)</span></span>';
+  S.asgSel.forEach(function(n){
+    var r = document.createElement('div'); r.className = 'pr';
+    r.innerHTML = '<span class="av"></span><b>' + esc(shortName(n)) + '</b><input placeholder="مثلاً: المخططات الإنشائية">';
+    avatar(r.querySelector('.av'), n);
+    var inp = r.querySelector('input'); inp.value = S.asgParts[n] || '';
+    inp.oninput = function(){ S.asgParts[n] = inp.value; };
+    box.appendChild(r);
+  });
+}
+
 $('asgSend').onclick = function(){
-  var a = { assignee: S.asgTo, project: $('asgProject').value.trim(), details: $('asgDetails').value.trim(), category: $('asgCat').value, priority: S.asgPri, due: $('asgDue').value };
-  if (!a.assignee) return toast('اختر الموظف المكلّف', true);
+  var parts = {}; S.asgSel.forEach(function(n){ if ((S.asgParts[n] || '').trim()) parts[n] = S.asgParts[n].trim(); });
+  var a = { assignees: S.asgSel.slice(), parts: parts, project: $('asgProject').value.trim(), details: $('asgDetails').value.trim(), category: $('asgCat').value, priority: S.asgPri, due: $('asgDue').value };
+  if (!a.assignees.length) return toast('اختر الموظف المكلّف', true);
   if (!a.project) return toast('اكتب المشروع أو العميل', true);
   if (!a.details) return toast('اكتب تفاصيل المهمة', true);
   var b = $('asgSend'); b.disabled = true; b.innerHTML = '<div class="spin"></div><span>جاري الإسناد…</span>';
   call('assignTask', [S.token, a], function(m){
     b.disabled = false; b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span>إسناد وإرسال إشعار</span>';
     $('asgProject').value = ''; $('asgDetails').value = ''; $('asgDue').value = '';
-    var to = a.assignee; S.asgTo = '';
+    var tos = a.assignees; S.asgSel = []; S.asgParts = {};
     renderAdmin(m);
-    success(null, 'أُسندت المهمة', 'سيظهر إشعار لـ ' + shortName(to) + ' في البوابة' + ((m.team.filter(function(t){ return t.name === to; })[0] || {}).hasEmail ? ' ويصله بريد' : ''));
+    success(null, tos.length > 1 ? 'أُسندت المهمة الجماعية 👥' : 'أُسندت المهمة',
+      'وصل إشعار لـ ' + tos.map(shortName).join('، ') + (a.due ? ' · وأُضيفت للتقويم' : ''));
+    if (m.warnings && m.warnings.length) setTimeout(function(){ toast('⚠️ ' + m.warnings.join(' — '), true); }, 2600);
     call('getDashboard', [S.token], function(d){ renderAll(d); notifyAssigned(unseenOf(d)); });
   }, function(e){ b.disabled = false; b.innerHTML = '<span>إسناد وإرسال إشعار</span>'; toast(e, true); });
 };
