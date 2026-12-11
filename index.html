@@ -554,6 +554,15 @@ html[data-theme=dark] .gd-pi em{background:#3A2E12;color:#F3D27A}
 .lo-pane .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .lo-pane .row button{border-radius:14px;padding:12px;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .lo-pane .row .yes{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ===== صفحة الحي ===== */
+.c3-nbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px}
+.c3-ic{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:22px;flex:none}
+.c3-ic.big{width:48px;height:48px;font-size:28px;background:var(--bg)}
+#c3Wrap{background:linear-gradient(#9fb8cc,#d9cdb8)}
+#c3Wrap .g3-load{background:linear-gradient(#9fb8cc,#d9cdb8)}
+.nav .in.n7 button{font-size:10.5px;padding:9px 1px}
+.nav .in.n7 button svg{width:19px;height:19px}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -769,6 +778,27 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       </div></div>
     </div>
 
+
+    <!-- حيّ الإنجاز -->
+    <div id="tab-city" class="hide">
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>حيّ الإنجاز <span class="lat">Achievement city</span></h3><button type="button" class="c3-nbtn" id="c3NightBtn" onclick="c3ToggleNight()">🌙 ليل</button></div>
+        <div class="gd-stats" id="c3Stats"></div>
+        <div class="g3-stagewrap" id="c3Wrap">
+          <div id="c3Stage" style="position:absolute;inset:0"></div>
+          <div class="g3-tools"><button type="button" onclick="C3.inst && C3.inst.hero()">🏙️ حيّي</button><button type="button" onclick="C3.inst && C3.inst.home()">🗺️ عرض عام</button><span class="sp"></span><button type="button" id="c3FullBtn" onclick="c3Full()">⛶ ملء الشاشة</button></div>
+          <div class="g3-hint">اسحب للدوران · قرّب بإصبعين · اضغط على مبنى أو لافتة حيّ</div>
+          <div class="g3-load" id="c3Load"><div><i></i>جاري بناء الحي…</div></div>
+        </div>
+        <div class="g3-info" id="c3Info">اضغط على أي مبنى لترى المهمة التي بنته، أو على لافتة الحي للانتقال إليه 🏗️</div>
+      </div></div>
+      <div class="sect"><div class="card">
+        <div class="cardhead"><h3>دليل المباني <span class="lat">Legend</span></h3><span>كل تصنيف يبني مبنى</span></div>
+        <div class="gd-legend" id="c3Legend"></div>
+        <p class="gd-note">🏗️ كل مهمة مفتوحة موقع إنشاء برافعة، وعند إنجازها يكتمل المبنى — ارتفاعه حسب الأولوية · ✦ المهمة المسندة يعلوها ضوء ذهبي ونقاط إضافية · 🌉 المهام الجماعية تصل أحياء المشاركين بأقواس من الضوء (ذهبي = مكتملة) · يتطور كل حيّ من «حيّ ناشئ» إلى «بلدة» فـ«مدينة» فـ«عاصمة» بمَعلمٍ ذهبي في ساحته · ليلاً تضيء النوافذ والشوارع.</p>
+      </div></div>
+    </div>
+
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
       <div class="sect"><div class="card ai">
@@ -867,6 +897,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     <button data-tab="wall"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>الحائط</button>
     <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>يومي</button>
     <button data-tab="garden"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c-4 0-6-2.5-6-6 3.5 0 6 2 6 6z"/><path d="M12 13c4 0 6-2.5 6-6-3.5 0-6 2-6 6z"/><circle cx="12" cy="6" r="2.5"/><path d="M7 21h10"/></svg>الحديقة</button>
+    <button data-tab="city"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-9l4 2v7"/><path d="M13 9v.01M13 12v.01M13 15v.01"/></svg>الحي</button>
     <button data-tab="admin" class="hide" id="navAdmin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>الإدارة</button>
   </div></nav>
 </section>
@@ -1002,7 +1033,7 @@ function loadApp(){
   call('getDashboard', [S.token], function(d){
     renderAll(d, true); show('app');
     var qt = ''; try { qt = new URLSearchParams(location.search).get('tab') || ''; } catch(e){}
-    switchTab(['new','open','today','wall','garden','admin'].indexOf(qt) !== -1 && (qt !== 'admin' || d.isManager) ? qt : 'new');
+    switchTab(['new','open','today','wall','garden','city','admin'].indexOf(qt) !== -1 && (qt !== 'admin' || d.isManager) ? qt : 'new');
     notifyAssigned(unseenOf(d));
     if (!feedSince()) setFeedSince(Date.now());
     paintPush();
@@ -1029,6 +1060,7 @@ function renderAll(d, first){
   var nc = $('navCnt'); nc.textContent = openAll; nc.classList.toggle('hide', !openAll);
   $('navAdmin').classList.toggle('hide', !d.isManager);
   document.querySelector('.nav .in').style.setProperty('--n', document.querySelectorAll('.nav button:not(.hide)').length);
+  document.querySelector('.nav .in').classList.toggle('n7', document.querySelectorAll('.nav button:not(.hide)').length >= 7);
   renderAssigned(d);
 
   // Week
@@ -1117,10 +1149,11 @@ function renderToday(){
   }).join('') + '</div>';
 }
 function switchTab(tab){
-  ['new','open','today','wall','garden','admin'].forEach(function(x){ $('tab-' + x).classList.toggle('hide', x !== tab); });
+  ['new','open','today','wall','garden','city','admin'].forEach(function(x){ $('tab-' + x).classList.toggle('hide', x !== tab); });
   if (tab === 'wall') loadWall();
   if (tab === 'garden') loadGarden();
   else if (window.G3 && G3.inst) G3.inst.pause(true);
+  if (tab === 'city') loadCity(); else if (window.C3 && C3.inst) C3.inst.pause(true);
   if (tab === 'admin'){ loadAdmin(); loadSummary(); if (!S.cli) loadClients(); if (!$('scrUrl').value) loadScreen(false); }
   Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
   window.scrollTo({top:0, behavior:'smooth'});
@@ -2076,6 +2109,70 @@ function g3Full(){
   $('g3FullBtn').textContent = on ? '✕ إغلاق' : '⛶ ملء الشاشة';
 }
 
+
+/* ===== صفحة «الحي» ===== */
+var C3 = { inst: null, key: '', loading: false, failed: false };
+var C3_TYPE = { rose: 'tower', sunflower: 'concrete', tulip: 'shop', lavender: 'hall', palm: 'bank', daisy: 'antenna', cactus: 'warehouse', lily: 'gov', bush: 'house' };
+var C3_NAMES = { tower: 'برج زجاجي', concrete: 'مبنى سكني', shop: 'مركز تجاري', hall: 'قاعة مؤتمرات', bank: 'مقر شركة', antenna: 'برج اتصالات', warehouse: 'مستودع', gov: 'مبنى البلدية', house: 'فيلا', site: 'موقع إنشاء' };
+var C3_ICON = { tower: '🏙️', concrete: '🏢', shop: '🛍️', hall: '🏛️', bank: '🏦', antenna: '📡', warehouse: '🏭', gov: '🏤', house: '🏡', site: '🏗️' };
+var C3_LV = ['حيّ ناشئ', 'بلدة', 'مدينة', 'عاصمة'], C3_LVI = ['🏘️', '🏙️', '🌆', '👑'];
+function loadCity(){
+  if (S.garden) renderCity();
+  else $('c3Info').textContent = 'جاري تجهيز الحي…';
+  C3.infoReset = true;
+  call('getGarden', [S.token], function(g){ S.garden = g; renderCity(); });
+}
+function c3Night(){ return S.cNight != null ? S.cNight : GD.isNight(S.garden ? S.garden.hour : 12); }
+function c3ToggleNight(){ S.cNight = !c3Night(); renderCity(); }
+function c3Load(cb){
+  if (window.C3D) return cb();
+  window.addEventListener('c3d-ready', cb, { once: true });
+  if (C3.loading) return; C3.loading = true;
+  var s = document.createElement('script'); s.type = 'module'; s.textContent = $('c3src').textContent; document.head.appendChild(s);
+  setTimeout(function(){ if (!window.C3D){ C3.failed = true; $('c3Load').innerHTML = '<div>تعذّر تحميل الحي ثلاثي الأبعاد — تحقق من الاتصال وأعد فتح الصفحة</div>'; } }, 25000);
+}
+function renderCity(){
+  var g = S.garden; if (!g) return;
+  var tot = 0, open = 0, tod = 0;
+  g.members.forEach(function(m){ tot += m.done; open += m.open; tod += m.today; });
+  var collab = g.bridges.reduce(function(a, b){ return a + b.n; }, 0);
+  $('c3Stats').innerHTML = '<div><b>' + tot + '</b><span>مبنى مكتمل</span></div><div><b>' + open + '</b><span>قيد الإنشاء</span></div><div><b>' + tod + '</b><span>بُني اليوم</span></div><div><b>' + collab + '</b><span>جسر تعاون</span></div>';
+  $('c3NightBtn').textContent = c3Night() ? '☀️ نهار' : '🌙 ليل';
+  var cat = {}; (g.map || []).forEach(function(x){ var t = C3_TYPE[x[1]]; (cat[t] = cat[t] || []).push(x[0]); });
+  $('c3Legend').innerHTML = ['tower', 'concrete', 'shop', 'hall', 'bank', 'antenna', 'warehouse', 'gov', 'house', 'site'].map(function(t){
+    return '<div class="gd-leg"><div class="c3-ic">' + C3_ICON[t] + '</div><div><b>' + C3_NAMES[t] + '</b><small>' + esc(t === 'site' ? 'مهمة لم تكتمل بعد — تعمل فيها رافعة' : t === 'house' ? (cat.house ? cat.house.join('، ') + ' وباقي التصنيفات' : 'باقي التصنيفات') : (cat[t] || ['—']).join('، ')) + '</small></div></div>';
+  }).join('');
+  var key = g.members.map(function(m){ return m.name + ':' + m.b.length + ':' + m.pts + ':' + m.open + ':' + (m.away || ''); }).join('|') + '#' + g.bridges.length;
+  if (C3.inst && C3.key === key){ C3.inst.setNight(c3Night()); C3.inst.pause(false); return; }
+  if (C3.failed) return;
+  $('c3Load').classList.remove('hide');
+  c3Load(function(){
+    if (!window.C3D.supported()){ $('c3Load').innerHTML = '<div>جهازك لا يدعم العرض ثلاثي الأبعاد 😔<br><small>جرّب «الحديقة» بعرض اللوح</small></div>'; C3.failed = true; return; }
+    if (C3.inst){ C3.inst.dispose(); C3.inst = null; }
+    try {
+      C3.inst = window.C3D.mount($('c3Stage'), S.garden, {
+        night: c3Night(), anim: true,
+        onBuilding: function(m, p, type){
+          var openT = p[4] & 1, asg = p[4] & 2, d = p[1].split('-').reverse().join('/');
+          $('c3Info').innerHTML = '<div class="g3-who">' + esc(m.name === S.garden.me ? 'حيّي' : 'حيّ ' + gdShort(m.name)) + '</div><div class="gd-pi"><div class="c3-ic big">' + C3_ICON[type] + '</div><div><b>' + (openT ? 'موقع إنشاء — ' + esc(p[8] || 'قيد التنفيذ') : C3_NAMES[type]) + (asg ? ' <em>✦ مسندة</em>' : '') + '</b><small>' + d + ' · ' + esc(p[6] || 'بدون تصنيف') + ' · ' + ['', 'صغير', 'متوسط', 'كبير'][p[3]] + '</small><div class="pj">' + esc(p[5] || '—') + '</div>' + (p[7] ? '<p>' + esc(p[7]) + '</p>' : '') + '</div></div>';
+        },
+        onDistrict: function(m){
+          var lv = GD.lvOf(S.garden.levels, m.pts), nx = S.garden.levels[lv + 1];
+          $('c3Info').innerHTML = '<div class="gd-pi"><div class="c3-ic big">' + C3_LVI[lv] + '</div><div><b>' + esc(m.name === S.garden.me ? 'حيّي' : 'حيّ ' + gdShort(m.name)) + ' — ' + C3_LV[lv] + '</b><small>' + m.done + ' مبنى · ' + m.open + ' قيد الإنشاء · ' + m.pts + ' نقطة' + (m.away ? ' · 💤 ' + esc(m.away) : '') + '</small><div class="pj">' + (nx ? 'باقي ' + (nx.min - m.pts) + ' نقطة ليصبح «' + C3_LV[lv + 1] + '»' : 'وصل أعلى مستوى — عاصمة 👑') + '</div></div></div>';
+        }
+      });
+      C3.key = key;
+    } catch (e) { C3.failed = true; $('c3Load').innerHTML = '<div>تعذّر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز</div>'; return; }
+    $('c3Load').classList.add('hide');
+    if (C3.infoReset){ C3.infoReset = false; $('c3Info').textContent = 'اضغط على أي مبنى لترى المهمة التي بنته، أو على لافتة الحي للانتقال إليه 🏗️'; }
+  });
+}
+function c3Full(){
+  var st = $('c3Wrap'), on = !st.classList.contains('full');
+  st.classList.toggle('full', on); document.body.style.overflow = on ? 'hidden' : '';
+  $('c3FullBtn').textContent = on ? '✕ إغلاق' : '⛶ ملء الشاشة';
+}
+
 </script>
 <script type="text/plain" id="g3src">
 /* ===== حديقة الفريق الواقعية — Three.js ===== */
@@ -2797,6 +2894,761 @@ function supported() { try { const c = document.createElement('canvas'); return 
 
 window.G3D = { mount, supported };
 window.dispatchEvent(new Event('g3d-ready'));
+
+</script>
+<script type="text/plain" id="c3src">
+/* ===== حيّ الإنجاز — مدينة ثلاثية الأبعاد (Three.js) ===== */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || Math.min(screen.width, screen.height) < 600;
+const TYPE_OF = { rose: 'tower', sunflower: 'concrete', tulip: 'shop', lavender: 'hall', palm: 'bank', daisy: 'antenna', cactus: 'warehouse', lily: 'gov', bush: 'house' };
+const NAMES = { tower: 'برج زجاجي', concrete: 'مبنى سكني', shop: 'مركز تجاري', hall: 'قاعة مؤتمرات', bank: 'مقر شركة', antenna: 'برج اتصالات', warehouse: 'مستودع', gov: 'مبنى البلدية', house: 'فيلا', site: 'موقع إنشاء' };
+const LEVELS = ['حيّ ناشئ', 'بلدة', 'مدينة', 'عاصمة'];
+
+/* ---------- أدوات ---------- */
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+function T(c, srgb = true, wrap = true) { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; }
+function speck(x, w, h, n, cols, r, a0, a1, s0, s1) { for (let i = 0; i < n; i++) { x.globalAlpha = a0 + r() * (a1 - a0); x.fillStyle = cols[Math.floor(r() * cols.length)]; const s = s0 + r() * (s1 - s0); x.fillRect(r() * w, r() * h, s, s); } x.globalAlpha = 1; }
+
+/* ---------- قوام الواجهات: كل بلاطة = 8 أعمدة × 8 طوابق (24م × 28م) ---------- */
+const TILE_W = 24, TILE_H = 28, CELL = 64, N8 = 8;
+function facade(kind, seed) {
+  const S = CELL * N8, [c, x] = cv(S, S), [e, ex] = cv(S, S), r = rng(seed);
+  ex.fillStyle = '#000'; ex.fillRect(0, 0, S, S);
+  const lit = (i, j, cx, cy, cw, ch, p) => {
+    if (r() > p) return;
+    const warm = r() < .72, k = .55 + r() * .45;
+    ex.fillStyle = warm ? `rgba(255,${190 + r() * 40 | 0},${110 + r() * 50 | 0},${k})` : `rgba(${200 + r() * 40 | 0},${225 + r() * 25 | 0},255,${k})`;
+    ex.fillRect(cx, cy, cw, ch);
+    if (r() < .35) { ex.fillStyle = 'rgba(0,0,0,.45)'; ex.fillRect(cx, cy, cw * (.3 + r() * .5), ch); } // ستارة
+  };
+  if (kind === 'glass' || kind === 'brand' || kind === 'teal') {
+    const top = kind === 'brand' ? '#3a0a16' : kind === 'teal' ? '#0f3a3a' : '#16324a', bot = kind === 'brand' ? '#7a2335' : kind === 'teal' ? '#3f7d78' : '#4f7f9e';
+    for (let i = 0; i < N8; i++) for (let j = 0; j < N8; j++) {
+      const X = i * CELL, Y = j * CELL, g = x.createLinearGradient(X, Y, X + CELL * .6, Y + CELL);
+      const sh = (r() - .5) * .25;
+      g.addColorStop(0, top); g.addColorStop(.55 + sh * .5, bot); g.addColorStop(1, top);
+      x.fillStyle = g; x.fillRect(X, Y, CELL, CELL);
+      x.fillStyle = `rgba(255,255,255,${.04 + r() * .08})`; x.fillRect(X, Y, CELL, CELL);
+      // حزام الطابق (spandrel)
+      x.fillStyle = kind === 'brand' ? '#2a070f' : '#1b2630'; x.fillRect(X, Y + CELL * .8, CELL, CELL * .2);
+      lit(i, j, X + 3, Y + 3, CELL - 6, CELL * .76, kind === 'brand' ? .38 : .32);
+    }
+    x.fillStyle = kind === 'brand' ? '#a8873c' : '#6f7a81';
+    for (let i = 0; i <= N8; i++) x.fillRect(i * CELL - 2, 0, 4, S);
+    for (let j = 0; j <= N8; j++) x.fillRect(0, j * CELL + CELL * .8 - 1, S, 2);
+    // انعكاس سماوي مائل
+    const rg = x.createLinearGradient(0, 0, S, S); rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(.45, 'rgba(255,255,255,.10)'); rg.addColorStop(.5, 'rgba(255,255,255,.18)'); rg.addColorStop(.55, 'rgba(255,255,255,.08)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, S, S);
+  } else if (kind === 'punched' || kind === 'stone' || kind === 'house') {
+    const wall = kind === 'stone' ? '#ddd0b6' : kind === 'house' ? '#eadfcb' : '#cfc6b8';
+    x.fillStyle = wall; x.fillRect(0, 0, S, S);
+    speck(x, S, S, 9000, ['#b8ad9b', '#e9e1d2', '#a99e8b', '#f2ece0'], r, .15, .45, 1, 2.5);
+    if (kind === 'stone') { x.strokeStyle = 'rgba(120,100,70,.35)'; x.lineWidth = 1; for (let y = 0; y < S; y += 16) { x.beginPath(); x.moveTo(0, y); x.lineTo(S, y); x.stroke(); for (let xx = (y / 16) % 2 ? 0 : 24; xx < S; xx += 48) { x.beginPath(); x.moveTo(xx, y); x.lineTo(xx, y + 16); x.stroke(); } } }
+    for (let i = 0; i < N8; i++) for (let j = 0; j < N8; j++) {
+      const X = i * CELL, Y = j * CELL;
+      if (kind === 'house' && (i + j * 3) % 3 === 1) continue;
+      let ww = CELL * (kind === 'house' ? .36 : kind === 'stone' ? .42 : .52), hh = CELL * (kind === 'stone' ? .66 : kind === 'house' ? .46 : .56);
+      const wx = X + (CELL - ww) / 2, wy = Y + CELL * (kind === 'stone' ? .14 : .2);
+      x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(wx - 3, wy - 3, ww + 6, hh + 8); // ظل الإطار
+      x.fillStyle = kind === 'house' ? '#f7f1e6' : '#ece6da'; x.fillRect(wx - 2, wy - 2, ww + 4, hh + 4);
+      const g = x.createLinearGradient(wx, wy, wx + ww, wy + hh); g.addColorStop(0, '#2b3f50'); g.addColorStop(.6, '#5d7f96'); g.addColorStop(1, '#22313d');
+      x.fillStyle = g;
+      if (kind === 'stone') { x.beginPath(); x.moveTo(wx, wy + hh); x.lineTo(wx, wy + ww / 2); x.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); x.lineTo(wx + ww, wy + hh); x.closePath(); x.fill(); }
+      else x.fillRect(wx, wy, ww, hh);
+      x.fillStyle = 'rgba(230,230,220,.7)'; x.fillRect(wx + ww / 2 - 1, wy, 2, hh);
+      if (kind === 'house') { x.fillStyle = '#7a5230'; x.fillRect(wx - ww * .32, wy - 2, ww * .28, hh + 4); x.fillRect(wx + ww * 1.04, wy - 2, ww * .28, hh + 4); }
+      if (kind === 'punched') { x.fillStyle = 'rgba(80,70,60,.45)'; x.fillRect(wx - 6, wy + hh + 2, ww + 12, 4); }
+      lit(i, j, wx, wy, ww, hh, kind === 'house' ? .32 : .3);
+    }
+  } else if (kind === 'metal') {
+    for (let i = 0; i < S; i += 8) { const g = x.createLinearGradient(i, 0, i + 8, 0); g.addColorStop(0, '#9aa3a8'); g.addColorStop(.5, '#cfd5d8'); g.addColorStop(1, '#8a9399'); x.fillStyle = g; x.fillRect(i, 0, 8, S); }
+    speck(x, S, S, 2500, ['#7c8489', '#b0b7bb'], r, .1, .3, 1, 3);
+    x.fillStyle = 'rgba(0,0,0,.25)'; for (let j = 0; j < N8; j++) x.fillRect(0, j * CELL + CELL - 3, S, 3);
+  } else if (kind === 'shopglass') {
+    for (let i = 0; i < N8; i++) { const X = i * CELL; const g = x.createLinearGradient(X, 0, X, S); g.addColorStop(0, '#3b5364'); g.addColorStop(1, '#8fb0c2'); x.fillStyle = g; x.fillRect(X, 0, CELL, S); x.fillStyle = '#2b2b2b'; x.fillRect(X, 0, 5, S); }
+    for (let i = 0; i < 40; i++) { x.fillStyle = ['#c84', '#a33', '#ddd', '#38a', '#6a4'][i % 5]; x.globalAlpha = .55; x.fillRect(r() * S, S * (.55 + r() * .35), 10 + r() * 20, 14 + r() * 26); }
+    x.globalAlpha = 1;
+    ex.fillStyle = 'rgba(255,225,170,.95)'; ex.fillRect(0, 0, S, S);
+    for (let i = 0; i < N8; i++) { ex.fillStyle = '#000'; ex.fillRect(i * CELL, 0, 5, S); }
+  }
+  return { map: T(c), emit: T(e) };
+}
+function simpleTex(kind, seed) {
+  const r = rng(seed);
+  if (kind === 'asphalt') { const [c, x] = cv(512, 512); x.fillStyle = '#3a3c3f'; x.fillRect(0, 0, 512, 512); speck(x, 512, 512, 16000, ['#2c2e30', '#4a4c50', '#55575b', '#232425'], r, .3, .7, 1, 2); for (let i = 0; i < 14; i++) { x.strokeStyle = 'rgba(20,20,20,.35)'; x.lineWidth = 1 + r() * 2; x.beginPath(); let X = r() * 512, Y = r() * 512; x.moveTo(X, Y); for (let k = 0; k < 6; k++) { X += (r() - .5) * 60; Y += (r() - .5) * 60; x.lineTo(X, Y); } x.stroke(); } return T(c); }
+  if (kind === 'pave') { const [c, x] = cv(256, 256); x.fillStyle = '#cfc7b9'; x.fillRect(0, 0, 256, 256); speck(x, 256, 256, 3000, ['#bdb4a5', '#ddd6ca'], r, .3, .6, 1, 2); x.strokeStyle = 'rgba(110,100,85,.55)'; x.lineWidth = 2; for (let i = 0; i <= 256; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); } return T(c); }
+  if (kind === 'plaza') { const [c, x] = cv(512, 512); x.fillStyle = '#e2d7c3'; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#d4c6ad' : '#e8dfcf'; x.fillRect(i * 64 + 2, j * 64 + 2, 60, 60); } x.strokeStyle = '#a8946f'; x.lineWidth = 6; x.beginPath(); x.arc(256, 256, 180, 0, 6.283); x.stroke(); x.beginPath(); x.arc(256, 256, 120, 0, 6.283); x.stroke(); speck(x, 512, 512, 3000, ['#b9a987', '#efe7d8'], r, .2, .5, 1, 2); return T(c); }
+  if (kind === 'grass') { const [c, x] = cv(256, 256); x.fillStyle = '#5b7f38'; x.fillRect(0, 0, 256, 256); speck(x, 256, 256, 7000, ['#4a6d2c', '#6c9245', '#7ea152', '#3e5f24'], r, .3, .7, 1, 3); return T(c); }
+  if (kind === 'sand') { const [c, x] = cv(512, 512); x.fillStyle = '#cdb38a'; x.fillRect(0, 0, 512, 512); speck(x, 512, 512, 12000, ['#b99c72', '#dcc59f', '#c4a77d', '#e4d1b0'], r, .3, .6, 1, 3); return T(c); }
+  if (kind === 'roof') { const [c, x] = cv(256, 256); x.fillStyle = '#7b7772'; x.fillRect(0, 0, 256, 256); speck(x, 256, 256, 6000, ['#6a6661', '#8e8a84', '#5c5853'], r, .3, .7, 1, 2); x.strokeStyle = 'rgba(40,40,40,.25)'; for (let i = 0; i < 256; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); } return T(c); }
+  if (kind === 'awning') { const [c, x] = cv(128, 64); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#f3ede4' : '#7a0e25'; x.fillRect(i * 16, 0, 16, 64); } return T(c); }
+  if (kind === 'stripes') { const [c, x] = cv(64, 256); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#f2f2f2' : '#c0262d'; x.fillRect(0, i * 32, 64, 32); } return T(c); }
+  if (kind === 'bark') { const [c, x] = cv(128, 256); x.fillStyle = '#6b5440'; x.fillRect(0, 0, 128, 256); for (let y = 0; y < 256; y += 10) { x.fillStyle = 'rgba(40,28,18,.5)'; x.fillRect(0, y, 128, 3); } speck(x, 128, 256, 1500, ['#57432f', '#8a735b'], r, .3, .6, 1, 3); return T(c); }
+  if (kind === 'leaf') { const [c, x] = cv(256, 256); x.beginPath(); x.moveTo(128, 256); x.bezierCurveTo(20, 200, 10, 60, 128, 4); x.bezierCurveTo(246, 60, 236, 200, 128, 256); x.closePath(); const g = x.createLinearGradient(0, 0, 256, 0); g.addColorStop(0, '#2f6420'); g.addColorStop(.5, '#5b9a3e'); g.addColorStop(1, '#2f6420'); x.fillStyle = g; x.fill(); x.strokeStyle = 'rgba(210,235,180,.5)'; x.lineWidth = 3; x.beginPath(); x.moveTo(128, 256); x.lineTo(128, 8); x.stroke(); return T(c, true, false); }
+  if (kind === 'frond') { const [c, x] = cv(256, 64); x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 256, 64); x.strokeStyle = '#4d7d2c'; x.lineWidth = 3; x.beginPath(); x.moveTo(0, 32); x.quadraticCurveTo(128, 26, 256, 34); x.stroke(); for (let i = 6; i < 250; i += 5) { const L = 26 * Math.sin(Math.PI * i / 256) + 4; x.strokeStyle = i % 10 ? '#5f9a3a' : '#3f7426'; x.lineWidth = 2; x.beginPath(); x.moveTo(i, 32); x.lineTo(i + 6, 32 - L); x.moveTo(i, 32); x.lineTo(i + 6, 32 + L); x.stroke(); } return T(c, true, false); }
+  if (kind === 'glow') { const [c, x] = cv(128, 128); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(.3, 'rgba(255,210,140,.5)'); g.addColorStop(1, 'rgba(255,190,100,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return T(c, true, false); }
+  if (kind === 'pool') { const [c, x] = cv(128, 128); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,214,150,.55)'); g.addColorStop(1, 'rgba(255,200,120,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return T(c, true, false); }
+  if (kind === 'dash') { const [c, x] = cv(64, 16); x.fillStyle = 'rgba(255,215,110,0)'; x.fillRect(0, 0, 64, 16); const g = x.createLinearGradient(0, 0, 64, 0); g.addColorStop(0, 'rgba(255,215,110,0)'); g.addColorStop(.5, 'rgba(255,225,140,1)'); g.addColorStop(1, 'rgba(255,215,110,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 16); return T(c); }
+}
+function labelTex(title, sub, gold) {
+  const [c, x] = cv(512, 160);
+  x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 512, 160);
+  const r = 46; x.beginPath(); x.moveTo(r, 8); x.lineTo(512 - r, 8); x.arcTo(504, 8, 504, 80, r); x.arcTo(504, 152, 512 - r, 152, r); x.lineTo(r, 152); x.arcTo(8, 152, 8, 80, r); x.arcTo(8, 8, r, 8, r); x.closePath();
+  x.fillStyle = gold ? 'rgba(110,0,27,.92)' : 'rgba(20,16,22,.72)'; x.fill(); x.lineWidth = 4; x.strokeStyle = gold ? '#e6c46a' : 'rgba(255,255,255,.35)'; x.stroke();
+  x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#fff';
+  x.font = 'bold 56px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText(title, 256, 76);
+  x.font = '500 32px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillStyle = gold ? '#f3dca0' : '#e8e2da'; x.fillText(sub, 256, 128);
+  return T(c, true, false);
+}
+function signTex(title, l1, l2) {
+  const [c, x] = cv(1024, 384), r = rng(title.length * 3 + 1);
+  x.fillStyle = '#d9cdb5'; x.fillRect(0, 0, 1024, 384); speck(x, 1024, 384, 9000, ['#c6b89c', '#e8ddc8', '#b5a688'], r, .2, .5, 1, 3);
+  x.strokeStyle = '#8e7a56'; x.lineWidth = 10; x.strokeRect(24, 24, 976, 336);
+  x.direction = 'rtl'; x.textAlign = 'center';
+  x.fillStyle = '#6E001B'; x.font = 'bold 120px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText(title, 512, 170);
+  x.fillStyle = '#5a4a36'; x.font = '600 58px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillText(l1, 512, 258);
+  if (l2) { x.font = '500 46px "IBM Plex Sans Arabic", Tahoma, sans-serif'; x.fillStyle = '#7a6a52'; x.fillText(l2, 512, 330); }
+  return T(c, true, false);
+}
+
+/* ---------- مُجمِّع الهندسة (دلو لكل مادة) ---------- */
+function Bucket() {
+  const B = {};
+  const get = k => B[k] || (B[k] = { p: [], n: [], u: [] });
+  function tri(k, a, b, c, n, ua, ub, uc) { const q = get(k); q.p.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]); q.n.push(n[0], n[1], n[2], n[0], n[1], n[2], n[0], n[1], n[2]); q.u.push(ua[0], ua[1], ub[0], ub[1], uc[0], uc[1]); }
+  function quad(k, a, b, c, d, n, u) { tri(k, a, b, c, n, u[0], u[1], u[2]); tri(k, a, c, d, n, u[0], u[2], u[3]); }
+  // منشور بجوانب قابلة للتبليط (u بالمتر/TILE_W)، وسقف اختياري
+  function prism(kS, kT, x, z, w, d, y0, y1, ou, ov, tw, th) {
+    tw = tw || TILE_W; th = th || TILE_H; ou = ou || 0; ov = ov || 0;
+    const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, v0 = y0 / th + ov, v1 = y1 / th + ov;
+    const U = (a, b) => [[ou + a, v0], [ou + b, v0], [ou + b, v1], [ou + a, v1]];
+    quad(kS, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], U(0, w / tw));
+    quad(kS, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], U(.37, .37 + d / tw));
+    quad(kS, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], U(.61, .61 + w / tw));
+    quad(kS, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], U(.13, .13 + d / tw));
+    if (kT) quad(kT, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], [[x0 / 10, z1 / 10], [x1 / 10, z1 / 10], [x1 / 10, z0 / 10], [x0 / 10, z0 / 10]]);
+  }
+  const M = new THREE.Matrix4();
+  function geom(k, g, m) {
+    if (m) g.applyMatrix4(m);
+    if (g.index) g = g.toNonIndexed();
+    const q = get(k), p = g.attributes.position.array, n = g.attributes.normal.array, u = g.attributes.uv ? g.attributes.uv.array : new Float32Array(p.length / 3 * 2);
+    for (let i = 0; i < p.length; i++) { q.p.push(p[i]); q.n.push(n[i]); }
+    for (let i = 0; i < u.length; i++) q.u.push(u[i]);
+  }
+  function at(k, g, x, y, z, rx, ry, rz, sx, sy, sz) {
+    const e = new THREE.Euler(rx || 0, ry || 0, rz || 0, 'YXZ'), q = new THREE.Quaternion().setFromEuler(e);
+    M.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(sx || 1, sy || sx || 1, sz || sx || 1)); geom(k, g, M);
+  }
+  function build(mats, parent, opt) {
+    Object.keys(B).forEach(k => {
+      const q = B[k]; if (!q.p.length || !mats[k]) return;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(q.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(q.u, 2));
+      g.computeBoundingSphere();
+      const m = new THREE.Mesh(g, mats[k]); m.castShadow = !(opt && opt.noCast && opt.noCast.indexOf(k) !== -1); m.receiveShadow = true;
+      if (mats[k].userData.depth) m.customDepthMaterial = mats[k].userData.depth;
+      parent.add(m);
+    });
+  }
+  return { prism, quad, geom, at, build };
+}
+
+/* ---------- المواد ---------- */
+function materials() {
+  const F = {};
+  ['glass', 'brand', 'teal', 'punched', 'stone', 'house', 'metal', 'shopglass'].forEach((k, i) => F[k] = facade(k, 31 + i * 17));
+  const fac = (k, o) => new THREE.MeshStandardMaterial(Object.assign({ map: F[k].map, emissiveMap: F[k].emit, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0 }, o));
+  const tx = {}; ['asphalt', 'pave', 'plaza', 'grass', 'sand', 'roof', 'awning', 'stripes', 'bark', 'leaf', 'frond', 'glow', 'pool', 'dash'].forEach((k, i) => tx[k] = simpleTex(k, 7 + i));
+  tx.asphalt.repeat.set(1, 1);
+  const M = {
+    glass: fac('glass', { metalness: .6, roughness: .12, envMapIntensity: .75 }),
+    brand: fac('brand', { metalness: .55, roughness: .16, envMapIntensity: .7 }),
+    teal: fac('teal', { metalness: .55, roughness: .14, envMapIntensity: .7 }),
+    punched: fac('punched', { roughness: .85 }),
+    stone: fac('stone', { roughness: .8 }),
+    house: fac('house', { roughness: .88 }),
+    metal: fac('metal', { metalness: .45, roughness: .5 }),
+    shopglass: fac('shopglass', { metalness: .3, roughness: .1, envMapIntensity: .6 }),
+    roof: new THREE.MeshStandardMaterial({ map: tx.roof, roughness: .95 }),
+    concrete: new THREE.MeshStandardMaterial({ color: '#bdb6aa', roughness: .9 }),
+    white: new THREE.MeshStandardMaterial({ color: '#efebe3', roughness: .6 }),
+    dark: new THREE.MeshStandardMaterial({ color: '#2b2d30', roughness: .7, metalness: .3 }),
+    steel: new THREE.MeshStandardMaterial({ color: '#8d969c', roughness: .35, metalness: .85 }),
+    gold: new THREE.MeshStandardMaterial({ color: '#d6ad4c', roughness: .25, metalness: 1, emissive: '#5a3c00', emissiveIntensity: .2 }),
+    copper: new THREE.MeshStandardMaterial({ color: '#6fa595', roughness: .45, metalness: .6 }),
+    domeW: new THREE.MeshStandardMaterial({ color: '#f4efe6', roughness: .35, metalness: .1 }),
+    awning: new THREE.MeshStandardMaterial({ map: tx.awning, roughness: .8, side: THREE.DoubleSide }),
+    redwhite: new THREE.MeshStandardMaterial({ map: tx.stripes, roughness: .6 }),
+    crane: new THREE.MeshStandardMaterial({ color: '#f2b519', roughness: .5, metalness: .3 }),
+    fence: new THREE.MeshStandardMaterial({ color: '#e46b1c', roughness: .7 }),
+    flag: new THREE.MeshStandardMaterial({ color: '#0d6b3a', roughness: .8, side: THREE.DoubleSide }),
+    wall: new THREE.MeshStandardMaterial({ color: '#e2d6c1', roughness: .9 }),
+    wood: new THREE.MeshStandardMaterial({ color: '#7a5230', roughness: .8 }),
+    asphalt: new THREE.MeshStandardMaterial({ map: tx.asphalt, roughness: .92 }),
+    pave: new THREE.MeshStandardMaterial({ map: tx.pave, roughness: .9 }),
+    plaza: new THREE.MeshStandardMaterial({ map: tx.plaza, roughness: .8 }),
+    grass: new THREE.MeshStandardMaterial({ map: tx.grass, roughness: .95 }),
+    sand: new THREE.MeshStandardMaterial({ map: tx.sand, roughness: 1, color: '#b3a691' }),
+    curb: new THREE.MeshStandardMaterial({ color: '#a39d93', roughness: .9 }),
+    paint: new THREE.MeshStandardMaterial({ color: '#f1efe8', roughness: .6, emissive: '#ffffff', emissiveIntensity: 0 }),
+    yellowPaint: new THREE.MeshStandardMaterial({ color: '#e8b923', roughness: .6 }),
+    water: new THREE.MeshPhysicalMaterial({ color: '#5aa3c4', roughness: .05, metalness: .1, clearcoat: 1 }),
+    lampHead: new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd59a', emissiveIntensity: 0 }),
+    beacon: new THREE.MeshStandardMaterial({ color: '#ffd76a', emissive: '#ffbf3a', emissiveIntensity: 1.5 }),
+    redLight: new THREE.MeshStandardMaterial({ color: '#ff3b30', emissive: '#ff2a1a', emissiveIntensity: 2 }),
+    bark: new THREE.MeshStandardMaterial({ map: tx.bark, roughness: .95 }),
+    leaf: new THREE.MeshStandardMaterial({ map: tx.leaf, alphaTest: .45, side: THREE.DoubleSide, roughness: .7 }),
+    frond: new THREE.MeshStandardMaterial({ map: tx.frond, alphaTest: .4, side: THREE.DoubleSide, roughness: .7 }),
+    hill: new THREE.MeshStandardMaterial({ color: '#8a6e54', roughness: 1, flatShading: true })
+  };
+  M.leaf.userData.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tx.leaf, alphaTest: .45 });
+  M.frond.userData.depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tx.frond, alphaTest: .4 });
+  ['punched', 'stone', 'house', 'metal', 'roof', 'concrete', 'white', 'wall', 'asphalt', 'pave', 'plaza', 'grass', 'sand', 'curb', 'paint', 'hill', 'bark', 'leaf', 'frond', 'crane', 'fence', 'domeW', 'awning', 'redwhite'].forEach(k => { if (M[k]) M[k].envMapIntensity = .35; });
+  ['asphalt', 'pave', 'plaza', 'grass', 'sand', 'curb', 'paint', 'concrete', 'roof', 'punched', 'stone', 'house', 'wall', 'white'].forEach(k => { M[k].envMapIntensity = .14; });
+  M.tx = tx;
+  return M;
+}
+const NIGHT_EMIT = ['glass', 'brand', 'teal', 'punched', 'stone', 'house', 'shopglass'];
+
+/* ---------- مولّدات المباني ---------- */
+// كل مولد يأخذ (B, x, z, s, r, opt) ويعيد الارتفاع الكلي
+const GEN = {
+  tower(B, x, z, s, r) {
+    const fl = [0, 12, 19, 28][s] + Math.floor(r() * 4), h = fl * 3.5, w = 10 + s * .6, ou = r(), ov = r();
+    B.prism('dark', 'roof', x, z, w + 2.4, w + 2.4, 0, 5, 0, 0);
+    B.prism('glass', null, x, z, w, w, 5, h * .72, ou, ov);
+    const w2 = w * .78; B.prism('glass', 'roof', x, z, w2, w2, h * .72, h, ou + .3, ov);
+    B.prism('steel', 'roof', x, z, w * 1.02, w * 1.02, h * .72 - .5, h * .72 + .3, 0, 0);
+    for (let i = 0; i < 4; i++) B.prism('steel', null, x + (i % 2 ? 1 : -1) * w2 * .52, z + (i < 2 ? 1 : -1) * w2 * .52, .25, .25, h, h + 3, 0, 0);
+    B.prism('steel', 'steel', x, z, w2 * .5, w2 * .5, h, h + 2.5, 0, 0);
+    B.at('steel', new THREE.CylinderGeometry(.12, .3, 10, 6), x, h + 7.5, z);
+    B.at('redLight', new THREE.SphereGeometry(.4, 8, 6), x, h + 12.6, z);
+    return h + 13;
+  },
+  concrete(B, x, z, s, r) {
+    const fl = [0, 5, 7, 10][s] + Math.floor(r() * 2), h = fl * 3.5, w = 11, d = 10, ou = r() * 2, ov = r();
+    B.prism('punched', 'roof', x, z, w, d, 0, h, ou, ov);
+    B.prism('concrete', 'concrete', x, z, w + .4, d + .4, h, h + 1, 0, 0);
+    for (let f = 1; f < fl; f++) for (let k = 0; k < 3; k++) { B.prism('concrete', 'concrete', x - w / 3 + k * w / 3, z + d / 2 + .7, 2.6, 1.4, f * 3.5 - .2, f * 3.5, 0, 0); B.prism('steel', null, x - w / 3 + k * w / 3, z + d / 2 + 1.38, 2.6, .05, f * 3.5, f * 3.5 + 1, 0, 0); }
+    for (let k = 0; k < 2 + s; k++) B.prism('metal', 'steel', x + (r() - .5) * w * .6, z + (r() - .5) * d * .6, 1.6 + r(), 1.2 + r(), h + 1, h + 2.2 + r(), 0, 0);
+    B.prism('white', 'white', x + w * .3, z - d * .25, 2.4, 2.4, h + 1, h + 3.2, 0, 0);
+    return h + 3;
+  },
+  shop(B, x, z, s, r) {
+    const fl = [0, 2, 2, 3][s], up = fl * 3.6, w = 13, d = 11;
+    B.prism('shopglass', null, x, z, w, d, 0, 4.6, r(), 0, 24, 9.2);
+    B.prism('punched', 'roof', x, z, w, d, 4.6, 4.6 + up, r(), .3);
+    B.prism('brand', null, x, z, w + .2, d + .2, 4.6, 5.6, 0, 0);
+    const aw = new THREE.PlaneGeometry(w * .92, 2.4); aw.rotateX(-1.1);
+    B.at('awning', aw, x, 4.3, z + d / 2 + .9);
+    B.at('awning', aw.clone(), x + w / 2 + .9, 4.3, z, 0, Math.PI / 2, 0);
+    B.prism('white', 'white', x, z, w + .5, d + .5, 4.6 + up, 4.6 + up + .8, 0, 0);
+    B.prism('metal', 'steel', x - 2, z - 2, 3, 2, 4.6 + up + .8, 4.6 + up + 2.2, 0, 0);
+    return 4.6 + up + 2.5;
+  },
+  hall(B, x, z, s, r) {
+    const h = [0, 8, 9.5, 11.5][s], w = 14, d = 12;
+    B.prism('stone', 'roof', x, z, w, d, 0, h, r(), 0);
+    B.prism('white', 'white', x, z, w + .6, d + .6, h, h + .7, 0, 0);
+    for (let k = 0; k < 6; k++) B.at('white', new THREE.CylinderGeometry(.35, .4, h - 1.2, 12), x - w * .4 + k * w * .16, (h - 1.2) / 2, z + d / 2 + 2);
+    B.prism('white', 'white', x, z + d / 2 + 2, w * .95, 4.4, h - 1.2, h - .4, 0, 0);
+    const dr = Math.min(w, d) * .34;
+    B.at('white', new THREE.CylinderGeometry(dr, dr, 2.6, 32, 1, true), x, h + .7 + 1.3, z);
+    B.at(s >= 2 ? 'copper' : 'domeW', new THREE.SphereGeometry(dr, 32, 14, 0, 6.283, 0, Math.PI / 2), x, h + 3.3, z);
+    B.at('gold', new THREE.CylinderGeometry(.08, .2, 2.4, 6), x, h + 3.3 + dr + 1.2, z);
+    return h + 4 + dr + 2.4;
+  },
+  bank(B, x, z, s, r) {
+    const fl = [0, 9, 14, 21][s] + Math.floor(r() * 3), h = fl * 3.5, w = 11;
+    B.prism('stone', 'roof', x, z, w + 3, w + 3, 0, 7.5, r(), 0);
+    for (let k = 0; k < 5; k++) B.at('white', new THREE.CylinderGeometry(.4, .45, 7, 12), x - (w + 3) * .4 + k * (w + 3) * .2, 3.5, z + (w + 3) / 2 + .6);
+    B.prism('brand', null, x, z, w, w, 7.5, h, r(), r());
+    B.prism('gold', 'gold', x, z, w + .3, w + .3, h, h + .6, 0, 0);
+    B.prism('brand', 'roof', x, z, w * .7, w * .7, h + .6, h + 6, 0, .5);
+    B.at('gold', new THREE.CylinderGeometry(w * .42, w * .42, .5, 4, 1, false, Math.PI / 4), x, h + 6.25, z);
+    B.at('gold', new THREE.ConeGeometry(w * .3, 5, 4, 1, false, Math.PI / 4), x, h + 9, z);
+    return h + 12;
+  },
+  antenna(B, x, z, s, r) {
+    const fl = [0, 7, 10, 14][s], h = fl * 3.5, w = 8.5;
+    B.prism('teal', 'roof', x, z, w, w, 0, h, r(), r());
+    B.prism('steel', 'steel', x, z, w + .3, w + .3, h, h + .5, 0, 0);
+    const mh = 12 + s * 3;
+    B.at('redwhite', new THREE.CylinderGeometry(.25, .7, mh, 8), x, h + .5 + mh / 2, z);
+    for (let k = 0; k < 3; k++) { const a = k * 2.1; B.at('white', new THREE.CylinderGeometry(1.1, 1.1, .25, 20), x + Math.cos(a) * 1.1, h + mh * .55 + k * 1.8, z + Math.sin(a) * 1.1, Math.PI / 2, -a + Math.PI / 2, 0); }
+    B.at('redLight', new THREE.SphereGeometry(.45, 8, 6), x, h + mh + .9, z);
+    return h + mh + 1.5;
+  },
+  warehouse(B, x, z, s, r) {
+    const h = [0, 7.5, 8.5, 9.5][s], w = 14, d = 12;
+    B.prism('metal', null, x, z, w, d, 0, h, r(), 0, 24, 28);
+    const rf = new THREE.CylinderGeometry(d / 2, d / 2, w, 24, 1, false, -Math.PI / 2, Math.PI); rf.rotateZ(Math.PI / 2); rf.scale(1, .45, 1);
+    B.at('steel', rf, x, h, z);
+    for (let k = 0; k < 3; k++) B.prism('dark', null, x - w * .3 + k * w * .3, z + d / 2 + .05, 3, .1, 0, 4.2, 0, 0);
+    B.prism('fence', 'fence', x, z + d / 2 + .3, w * .96, .5, 4.4, 4.7, 0, 0);
+    return h + d * .25;
+  },
+  gov(B, x, z, s, r) {
+    const fl = [0, 3, 4, 5][s], h = fl * 4, w = 15, d = 11;
+    B.prism('stone', 'roof', x, z, w, d, 0, h, r(), 0, 24, 32);
+    B.prism('stone', 'roof', x, z + .5, w * .36, d + 1, 0, h + 4, .2, 0, 24, 32);
+    B.prism('white', 'white', x, z, w + .5, d + .5, h, h + .6, 0, 0);
+    for (let k = 0; k < 7; k++) B.prism('white', 'white', x - w * .45 + k * w * .15, z + d / 2 + .2, .5, .5, h + .6, h + 1.4, 0, 0);
+    B.at('gold', new THREE.SphereGeometry(1.4, 16, 10, 0, 6.283, 0, Math.PI / 2), x, h + 4, z + .5);
+    B.at('steel', new THREE.CylinderGeometry(.08, .1, 9, 6), x + w / 2 + 1.5, 4.5, z + d / 2 + 2);
+    const fg = new THREE.PlaneGeometry(3, 2); fg.translate(1.5, 0, 0); B.at('flag', fg, x + w / 2 + 1.5, 8, z + d / 2 + 2);
+    return h + 6;
+  },
+  house(B, x, z, s, r, extra) {
+    const fl = s >= 3 ? 3 : 2, h = fl * 3.4, w = 10, d = 9;
+    B.prism('house', 'roof', x - .8, z - .5, w, d, 0, h, r(), 0, 24, 27.2);
+    B.prism('house', 'roof', x + w * .3, z + d * .3, w * .45, d * .5, 0, h - 3.4, r(), 0, 24, 27.2);
+    for (let k = 0; k < 9; k++) B.at('wall', new THREE.ConeGeometry(.35, .9, 4), x - .8 - w / 2 + .6 + k * (w - 1.2) / 8, h + .45, z - .5 + d / 2 - .1, 0, Math.PI / 4, 0);
+    B.prism('wall', 'wall', x - .8, z - .5, w + .2, d + .2, h, h + .35, 0, 0);
+    // سور الفيلا
+    const L = 15.4;
+    [[0, L / 2, L, .3], [0, -L / 2, L, .3], [L / 2, 0, .3, L], [-L / 2, 0, .3, L]].forEach(([dx, dz, ww, dd], i) => { if (i === 0) { B.prism('wall', 'wall', x + dx - 4.5, z + dz, L / 2 - 2, dd, 0, 2.2, 0, 0); B.prism('wall', 'wall', x + dx + 4.5, z + dz, L / 2 - 2, dd, 0, 2.2, 0, 0); B.prism('wood', null, x + dx, z + dz, 3.4, .15, 0, 2, 0, 0); } else B.prism('wall', 'wall', x + dx, z + dz, ww, dd, 0, 2.2, 0, 0); });
+    extra.palms.push([x + 5.4, z + 5.2, .8 + r() * .3]);
+    return h + 1;
+  },
+  site(B, x, z, s, r, extra) {
+    const fl = [0, 4, 7, 10][s], built = Math.max(1, Math.floor(fl * (.3 + r() * .4))), w = 11, d = 10;
+    B.prism('concrete', 'concrete', x, z, w + 1, d + 1, 0, .6, 0, 0);
+    for (let f = 0; f <= built; f++) B.prism('concrete', 'concrete', x, z, w, d, .6 + f * 3.5, .9 + f * 3.5, 0, 0);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) B.prism('concrete', null, x - w / 2 + .3 + i * (w - .6) / 3, z - d / 2 + .3 + j * (d - .6) / 2, .45, .45, .6, .6 + built * 3.5 + (i === 0 ? 3 : 0), 0, 0);
+    for (let f = 0; f < built; f++) B.prism('fence', null, x, z + d / 2 + .25, w, .06, .9 + f * 3.5, 1.9 + f * 3.5, 0, 0);
+    const L = 15; [[0, L / 2, L, .12], [0, -L / 2, L, .12], [L / 2, 0, .12, L], [-L / 2, 0, .12, L]].forEach(([dx, dz, ww, dd]) => B.prism('fence', null, x + dx, z + dz, ww, dd, 0, 1.9, 0, 0));
+    const ch = built * 3.5 + 14 + s * 3;
+    extra.cranes.push([x - w / 2 - 1.5, z - d / 2 - 1.5, ch, r() * 6.28]);
+    return ch + 2;
+  }
+};
+
+/* ---------- برج الرافعة (متحرك) ---------- */
+function craneGroup(M, h, yaw) {
+  const g = new THREE.Group(), B = Bucket();
+  for (let y = 0; y < h; y += 2) { B.prism('crane', null, 0, 0, 1.6, 1.6, y, y + .18, 0, 0); }
+  [[-.7, -.7], [.7, -.7], [-.7, .7], [.7, .7]].forEach(([a, b]) => B.prism('crane', null, a, b, .16, .16, 0, h, 0, 0));
+  B.build(M, g);
+  const jib = new THREE.Group(), J = Bucket();
+  J.prism('crane', 'crane', -9, 0, 26, 1.1, 0, 1.2, 0, 0);
+  J.prism('crane', 'crane', 7, 0, 9, 1.2, 0, 1.2, 0, 0);
+  J.prism('concrete', 'concrete', 9.5, 0, 3, 2, -1.2, .2, 0, 0);
+  J.prism('white', 'white', .9, 0, 2, 2, -2.2, .1, 0, 0);
+  J.prism('crane', null, 0, 0, .3, .3, 1.2, 6, 0, 0);
+  J.prism('steel', null, -16, 0, .05, .05, -h * .5, 0, 0, 0);
+  J.prism('dark', 'dark', -16, 0, 1.2, 1.2, -h * .5 - .8, -h * .5, 0, 0);
+  J.at('redLight', new THREE.SphereGeometry(.35, 8, 6), 0, 6.3, 0);
+  J.build(M, jib);
+  jib.position.y = h; jib.rotation.y = yaw; g.add(jib); g.userData.jib = jib;
+  return g;
+}
+
+/* =================================================================== */
+function mount(host, data, opt) {
+  opt = opt || {};
+  const M = materials();
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.6 : 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none';
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 1, 6000);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = .08; controls.maxPolarAngle = 1.38; controls.minDistance = 25; controls.screenSpacePanning = false; controls.rotateSpeed = .6; controls.zoomSpeed = .9;
+
+  /* --- تخطيط الأحياء --- */
+  const members = data.members.slice();
+  const mi = members.findIndex(m => m.name === data.me); if (mi > 0) members.unshift(members.splice(mi, 1)[0]);
+  const LOT = 16, SW = 3.2, RW = 15, LC = 3, MAXR = 7;
+  const DC = members.length <= 4 ? 2 : 3;
+  const lvOf = pts => { let i = 0; data.levels.forEach((l, k) => { if (pts >= l.min) i = k; }); return i; };
+  const ds = members.map((m, i) => {
+    const cap = LC * MAXR - 1, list = m.b.slice(-cap), more = Math.max(0, m.b.length - cap);
+    const rows = Math.max(2, Math.ceil((list.length + 1) / LC));
+    return { m, list, more, rows, col: i % DC, row: Math.floor(i / DC), lv: lvOf(m.pts), mine: m.name === data.me };
+  });
+  const BW = LC * LOT + SW * 2;
+  const NR = Math.ceil(ds.length / DC), rowD = [];
+  ds.forEach(d => rowD[d.row] = Math.max(rowD[d.row] || 0, d.rows * LOT + SW * 2));
+  const TX = DC * BW + (DC + 1) * RW, TZ = rowD.reduce((a, b) => a + b, 0) + (NR + 1) * RW;
+  let zc = TZ / 2 - RW;
+  const rowZ = rowD.map(dd => { const z = zc - dd / 2; zc -= dd + RW; return z; });
+  ds.forEach(d => { d.x = -TX / 2 + RW + d.col * (BW + RW) + BW / 2; d.z = rowZ[d.row]; d.D = rowD[d.row]; });
+  const span = Math.max(TX, TZ);
+
+  /* --- السماء والإضاءة --- */
+  const sky = new Sky(); sky.scale.setScalar(5000); scene.add(sky);
+  const su = sky.material.uniforms; su.turbidity.value = 6; su.rayleigh.value = 1.6; su.mieCoefficient.value = .005; su.mieDirectionalG.value = .85;
+  const sun = new THREE.DirectionalLight('#ffe9c9', 3.2); sun.castShadow = true;
+  const SM = MOBILE ? 2048 : 4096; sun.shadow.mapSize.set(SM, SM); sun.shadow.bias = -.0003; sun.shadow.normalBias = .6;
+  const sc = sun.shadow.camera, ext = span * .75 + 40; sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 10; sc.far = span * 4 + 600;
+  scene.add(sun, sun.target);
+  const hemi = new THREE.HemisphereLight('#c6dcf2', '#6b5a42', .5); scene.add(hemi);
+  scene.fog = new THREE.Fog('#cfdbe3', span * 1.6, 3600);
+  const pmrem = new THREE.PMREMGenerator(renderer); let envDay = null;
+  const stars = (() => { const g = new THREE.BufferGeometry(), N = 1400, p = new Float32Array(N * 3), r = rng(3); for (let i = 0; i < N; i++) { const th = r() * 6.283, ph = Math.acos(r() * .9); p[i * 3] = Math.sin(ph) * Math.cos(th) * 3000; p[i * 3 + 1] = Math.cos(ph) * 3000; p[i * 3 + 2] = Math.sin(ph) * Math.sin(th) * 3000; } g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color: '#fff', size: 1.2, sizeAttenuation: false, fog: false })); })();
+  scene.add(stars);
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(60, 24, 16), new THREE.MeshBasicMaterial({ color: '#f3ecd6', fog: false })); moon.position.set(-1100, 1300, -2200); scene.add(moon);
+
+  /* --- الأرض والطرق --- */
+  const world = new THREE.Group(); scene.add(world);
+  const ringW = 70; // حلقة مدينة محيطة
+  const GX = TX + ringW * 2, GZ = TZ + ringW * 2;
+  M.tx.asphalt.repeat.set(GX / 18, GZ / 18);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(GX, GZ), M.asphalt); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; world.add(ground);
+  M.tx.sand.repeat.set(60, 60);
+  const desert = new THREE.Mesh(new THREE.RingGeometry(Math.max(GX, GZ) * .5, 5000, 64, 4), M.sand); desert.rotation.x = -Math.PI / 2; desert.position.y = -.05; desert.receiveShadow = true; world.add(desert);
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(GX + 400, GZ + 400), M.sand); under.rotation.x = -Math.PI / 2; under.position.y = -.1; world.add(under);
+  // جبال بعيدة (طابع المدينة المنورة)
+  (function hills() {
+    const r = rng(77), parts = [];
+    for (let i = 0; i < 26; i++) {
+      const a = r() * 6.283, d = 1400 + r() * 1600, h = 120 + r() * 380, rad = 260 + r() * 500;
+      const g = new THREE.ConeGeometry(rad, h, 9, 3); const p = g.attributes.position;
+      for (let k = 0; k < p.count; k++) { const y = p.getY(k); if (y < h / 2 - 1) { p.setX(k, p.getX(k) * (.75 + r() * .5)); p.setZ(k, p.getZ(k) * (.75 + r() * .5)); p.setY(k, y + (r() - .5) * h * .15); } }
+      g.translate(Math.cos(a) * d, h / 2 - 8, Math.sin(a) * d); parts.push(g.toNonIndexed());
+    }
+    const m = new THREE.Mesh(mergeGeometries(parts), M.hill); m.geometry.computeVertexNormals(); world.add(m);
+  })();
+
+  const B = Bucket(), extra = { palms: [], trees: [], lamps: [], cranes: [] };
+  // خطوط الطرق: رأسية وأفقية
+  const vX = [], hZ = [];
+  for (let c = 0; c <= DC; c++) vX.push(-TX / 2 + RW / 2 + c * (BW + RW));
+  vX.unshift(-TX / 2 - ringW + RW / 2); vX.push(TX / 2 + ringW - RW / 2);
+  let zz = TZ / 2 - RW / 2; hZ.push(zz); rowD.forEach(dd => { zz -= dd + RW; hZ.push(zz); });
+  hZ.unshift(TZ / 2 + ringW - RW / 2); hZ.push(-TZ / 2 - ringW + RW / 2);
+  const zMin = -GZ / 2, zMax = GZ / 2, xMin = -GX / 2, xMax = GX / 2;
+  // خطوط المسارات
+  vX.forEach(x => { for (let z = zMin + 2; z < zMax - 4; z += 9) B.prism('paint', 'paint', x, z + 2, .25, 4, .02, .04, 0, 0); });
+  hZ.forEach(z => { for (let x = xMin + 2; x < xMax - 4; x += 9) B.prism('paint', 'paint', x + 2, z, 4, .25, .02, .04, 0, 0); });
+  // معابر المشاة عند التقاطعات الداخلية
+  vX.slice(1, -1).forEach(x => hZ.slice(1, -1).forEach(z => {
+    for (let k = -3; k <= 3; k++) { B.prism('paint', 'paint', x + k * 1.6, z + RW / 2 + 1.6, .8, 3, .02, .05, 0, 0); B.prism('paint', 'paint', x + k * 1.6, z - RW / 2 - 1.6, .8, 3, .02, .05, 0, 0); B.prism('paint', 'paint', x + RW / 2 + 1.6, z + k * 1.6, 3, .8, .02, .05, 0, 0); B.prism('paint', 'paint', x - RW / 2 - 1.6, z + k * 1.6, 3, .8, .02, .05, 0, 0); }
+  }));
+
+  /* --- كتلة حيّ (رصيف + قطع) --- */
+  function block(cx, cz, w, d, lv, decor) {
+    B.prism('curb', 'pave', cx, cz, w, d, 0, .22, 0, 0, 10, 10);
+    // أعمدة إنارة على الأطراف
+    const step = 18;
+    for (let x = cx - w / 2 + 4; x <= cx + w / 2 - 4; x += step) { extra.lamps.push([x, cz + d / 2 - 1, 0]); extra.lamps.push([x, cz - d / 2 + 1, Math.PI]); }
+    for (let z = cz - d / 2 + 4 + step / 2; z <= cz + d / 2 - 4; z += step) { extra.lamps.push([cx + w / 2 - 1, z, Math.PI / 2]); extra.lamps.push([cx - w / 2 + 1, z, -Math.PI / 2]); }
+    if (decor && lv >= 1) {
+      for (let x = cx - w / 2 + 13; x <= cx + w / 2 - 6; x += 18) { extra.trees.push([x, cz + d / 2 - 1.6, 1]); extra.trees.push([x, cz - d / 2 + 1.6, 1]); }
+      for (let z = cz - d / 2 + 8; z <= cz + d / 2 - 8; z += 18) { extra.trees.push([cx + w / 2 - 1.6, z, 1]); extra.trees.push([cx - w / 2 + 1.6, z, 1]); }
+    }
+  }
+  const picks = [], beacons = [], districtHits = [];
+  ds.forEach((d, di) => {
+    const r = rng(di * 97 + 11);
+    const bx = d.x, bz = d.z, innerD = d.rows * LOT;
+    block(bx, bz, BW, d.D, d.lv, true);
+    // القطع: الصف 0 هو الأمامي
+    const lots = [];
+    for (let j = 0; j < d.rows; j++) for (let i = 0; i < LC; i++) lots.push({ i, j, x: bx - LC * LOT / 2 + LOT / 2 + i * LOT, z: bz + innerD / 2 - LOT / 2 - j * LOT });
+    const plaza = lots.find(l => l.j === 0 && l.i === 1);
+    const rest = lots.filter(l => l !== plaza).sort((a, b) => a.j - b.j || Math.abs(a.i - 1) - Math.abs(b.i - 1));
+    // الساحة + اللافتة
+    B.prism('curb', 'plaza', plaza.x, plaza.z, LOT - 1, LOT - 1, .22, .32, 0, 0, LOT - 1, LOT - 1);
+    const ttl = d.mine ? 'حيّي' : (n => { const p = String(n).trim().split(/\s+/); return p.length > 2 ? p[0] + ' ' + p[1] : n; })(d.m.name);
+    const sm = new THREE.MeshStandardMaterial({ map: signTex(ttl, LEVELS[d.lv] + ' · ' + d.m.pts + ' نقطة', d.m.away ? '💤 ' + d.m.away : d.more ? '+' + d.more + ' مبنى أقدم' : (d.list.length ? d.list.length + ' مبنى' : 'أرض جاهزة للبناء')), roughness: .8 });
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(9, 3.4, .8), [M.stone, M.stone, M.stone, M.stone, sm, M.stone]);
+    sign.position.set(plaza.x, .32 + 2.1, plaza.z + 4.5); sign.castShadow = sign.receiveShadow = true; world.add(sign);
+    B.prism('stone', 'white', plaza.x, plaza.z + 4.5, 9.6, 1.2, .32, .7, 0, 0);
+    sign.userData.district = di; districtHits.push(sign);
+    if (d.lv >= 2) {
+      B.at('stone', new THREE.CylinderGeometry(2.6, 2.9, .8, 28), plaza.x, .72, plaza.z - 2);
+      B.at('water', new THREE.CircleGeometry(2.4, 28), plaza.x, 1.1, plaza.z - 2, -Math.PI / 2);
+      B.at('stone', new THREE.CylinderGeometry(.3, .4, 2, 10), plaza.x, 1.9, plaza.z - 2);
+      extra.palms.push([plaza.x - 5.5, plaza.z - 5.5, 1]); extra.palms.push([plaza.x + 5.5, plaza.z - 5.5, 1]);
+    }
+    if (d.lv >= 3) { // معلم العاصمة
+      B.prism('stone', 'stone', plaza.x, plaza.z - 2, 2.4, 2.4, 2, 22, 0, 0, 24, 28);
+      B.at('gold', new THREE.ConeGeometry(1.8, 7, 4, 1, false, Math.PI / 4), plaza.x, 25.5, plaza.z - 2);
+      beacons.push(new THREE.Vector3(plaza.x, 29.5, plaza.z - 2));
+    }
+    // المباني
+    let maxH = 10;
+    d.list.forEach((p, k) => {
+      const lot = rest[d.list.length - 1 - k]; if (!lot) return;
+      const open = p[4] & 1, asg = (p[4] & 2) && !open;
+      const type = open ? 'site' : (TYPE_OF[p[2]] || 'house');
+      const rr = rng(p[0] * 13 + 5);
+      // أرضية القطعة
+      B.prism('curb', type === 'house' ? 'grass' : 'pave', lot.x, lot.z, LOT - 1.2, LOT - 1.2, .22, .3, 0, 0, 10, 10);
+      let h = GEN[type](B, lot.x, lot.z, p[3], rr, extra);
+      if (asg) { h *= 1; B.at('beacon', new THREE.SphereGeometry(.7, 12, 8), lot.x, h + .7, lot.z); beacons.push(new THREE.Vector3(lot.x, h + .7, lot.z)); }
+      maxH = Math.max(maxH, h);
+      picks.push({ box: new THREE.Box3(new THREE.Vector3(lot.x - 7.5, 0, lot.z - 7.5), new THREE.Vector3(lot.x + 7.5, h, lot.z + 7.5)), d: di, p, type });
+    });
+    // القطع الفارغة: عشب وأشجار
+    rest.slice(d.list.length).forEach(l => { B.prism('curb', 'grass', l.x, l.z, LOT - 1.2, LOT - 1.2, .22, .3, 0, 0, 10, 10); if (r() < .7) extra.trees.push([l.x + (r() - .5) * 8, l.z + (r() - .5) * 8, .8 + r() * .4]); });
+    d.maxH = maxH;
+    // لوحة طائرة باسم الحي
+    const lbl = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex(ttl, LEVELS[d.lv] + ' · ' + d.m.pts + ' نقطة', d.mine), depthTest: false, transparent: true }));
+    lbl.scale.set(30, 9.4, 1); lbl.position.set(bx, maxH + 14, bz + innerD / 2 - LOT * .5); lbl.renderOrder = 10; world.add(lbl); d.label = lbl;
+  });
+
+  /* --- المدينة المحيطة (للعمق) --- */
+  (function filler() {
+    const r = rng(555), kinds = ['punched', 'punched', 'glass', 'house', 'stone', 'teal'];
+    const cells = [];
+    for (let i = 0; i < vX.length - 1; i++) for (let j = 0; j < hZ.length - 1; j++) {
+      const x0 = vX[i] + RW / 2, x1 = vX[i + 1] - RW / 2, z1 = hZ[j] - RW / 2, z0 = hZ[j + 1] + RW / 2;
+      const inner = i > 0 && i < vX.length - 2 && j > 0 && j < hZ.length - 2;
+      if ((inner && ds.some(d => d.col === i - 1 && d.row === j - 1)) || x1 - x0 < 10 || z1 - z0 < 10) continue;
+      cells.push([(x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0]);
+    }
+    cells.forEach(([cx, cz, w, d]) => {
+      block(cx, cz, w, d, 1, false);
+      const nx = Math.max(1, Math.floor((w - 6) / 15)), nz = Math.max(1, Math.floor((d - 6) / 15));
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+        if (r() < .12) continue;
+        const x = cx - w / 2 + 3 + (i + .5) * (w - 6) / nx, z = cz - d / 2 + 3 + (j + .5) * (d - 6) / nz;
+        const k = kinds[Math.floor(r() * kinds.length)], fw = Math.min(12, (w - 6) / nx - 2), fd = Math.min(12, (d - 6) / nz - 2);
+        const fl = k === 'house' ? 2 : k === 'glass' || k === 'teal' ? 5 + Math.floor(r() * 7) : 2 + Math.floor(r() * 5);
+        B.prism(k, 'roof', x, z, fw, fd, .22, .22 + fl * 3.5, r() * 3, r(), 24, 28);
+        if (r() < .5) B.prism('metal', 'steel', x + (r() - .5) * fw * .4, z + (r() - .5) * fd * .4, 2, 1.6, .22 + fl * 3.5, 1.6 + fl * 3.5, 0, 0);
+      }
+    });
+  })();
+
+  /* --- أعمدة الإنارة (مدمجة) --- */
+  const poolPos = [];
+  extra.lamps.forEach(([x, z, a]) => {
+    const pole = new THREE.CylinderGeometry(.09, .14, 8, 6); B.at('steel', pole, x, 4.2, z);
+    const arm = new THREE.BoxGeometry(.12, .12, 2.2); arm.translate(0, 0, 1.1); B.at('steel', arm, x, 8.1, z, 0, a, 0);
+    const head = new THREE.BoxGeometry(.5, .18, 1); head.translate(0, 0, 2.1); B.at('lampHead', head, x, 8, z, 0, a, 0);
+    poolPos.push([x + Math.sin(a) * 2.2, z + Math.cos(a) * 2.2]);
+  });
+  B.build(M, world, { noCast: ['paint', 'curb', 'pave', 'plaza', 'grass', 'water'] });
+
+  /* --- الأشجار والنخيل (Instanced) --- */
+  function treeGeoms() {
+    const leaves = [], r = rng(9);
+    for (let i = 0; i < 190; i++) {
+      const th = r() * 6.283, ph = Math.acos(r() * 2 - 1), rad = 2.1 * Math.cbrt(.3 + r() * .7);
+      const g = new THREE.PlaneGeometry(.9, 1.2); g.translate(0, .6, 0);
+      const e = new THREE.Euler(r() * 6, r() * 6, r() * 6), m = new THREE.Matrix4().compose(new THREE.Vector3(Math.sin(ph) * Math.cos(th) * rad, 5.4 + Math.cos(ph) * rad * .85, Math.sin(ph) * Math.sin(th) * rad), new THREE.Quaternion().setFromEuler(e), new THREE.Vector3(1, 1, 1));
+      g.applyMatrix4(m); leaves.push(g.toNonIndexed());
+    }
+    const trunk = new THREE.CylinderGeometry(.14, .24, 4.6, 7); trunk.translate(0, 2.3, 0);
+    return { crown: mergeGeometries(leaves), trunk };
+  }
+  function palmGeoms() {
+    const fr = [], r = rng(4), H = 7.5;
+    for (let f = 0; f < 14; f++) {
+      const a = f / 14 * 6.283 + r() * .3, up = -.1 + r() * .9, L = 3.6 + r() * .6;
+      const g = new THREE.PlaneGeometry(L, 1.1, 8, 1); g.translate(L / 2, 0, 0);
+      const p = g.attributes.position; for (let k = 0; k < p.count; k++) { const t = p.getX(k) / L; p.setY(k, p.getY(k) + Math.sin(up) * t * L - .9 * t * t * L * .5); }
+      g.rotateX(Math.PI / 2 * (r() > .5 ? .25 : -.25)); g.rotateY(a); g.translate(0, H, 0); fr.push(g.toNonIndexed());
+    }
+    const trunk = new THREE.CylinderGeometry(.22, .34, H, 8, 4); trunk.translate(0, H / 2, 0);
+    const p = trunk.attributes.position; for (let k = 0; k < p.count; k++) { const y = p.getY(k) / H; p.setX(k, p.getX(k) + Math.sin(y * 2) * .25); }
+    trunk.computeVertexNormals();
+    return { crown: mergeGeometries(fr), trunk };
+  }
+  function instances(list, geo, matCrown, cols) {
+    if (!list.length) return;
+    const ic = new THREE.InstancedMesh(geo.crown, matCrown, list.length), it = new THREE.InstancedMesh(geo.trunk, M.bark, list.length);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), r = rng(list.length + 3), c = new THREE.Color();
+    list.forEach(([x, z, s], i) => { e.set(0, r() * 6.28, 0); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, .22, z), q, new THREE.Vector3(s, s * (.9 + r() * .2), s)); ic.setMatrixAt(i, m4); it.setMatrixAt(i, m4); if (cols) { c.set(cols[Math.floor(r() * cols.length)]); ic.setColorAt(i, c); } });
+    [ic, it].forEach(m => { m.castShadow = true; m.receiveShadow = true; world.add(m); });
+    ic.customDepthMaterial = matCrown.userData.depth;
+  }
+  instances(extra.trees, treeGeoms(), M.leaf, ['#ffffff', '#dfeecf', '#c9dcb5', '#eef6e0']);
+  instances(extra.palms, palmGeoms(), M.frond, ['#ffffff', '#e6f0d6']);
+
+  /* --- برك الضوء تحت المصابيح (ليلاً) --- */
+  const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ map: M.tx.pool, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55 }), poolPos.length);
+  { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)); poolPos.forEach(([x, z], i) => { m4.compose(new THREE.Vector3(x, .26, z), q, new THREE.Vector3(1, 1, 1)); pools.setMatrixAt(i, m4); }); }
+  pools.renderOrder = 2; world.add(pools);
+
+  /* --- الرافعات --- */
+  const cranes = extra.cranes.map(([x, z, h, yaw]) => { const g = craneGroup(M, h, yaw); g.position.set(x, .3, z); g.traverse(o => { if (o.isMesh) { o.castShadow = true; } }); world.add(g); return g; });
+
+  /* --- السيارات --- */
+  const cars = [];
+  (function traffic() {
+    const body = new THREE.BoxGeometry(1.9, 1.05, 4.4); body.translate(0, .75, 0);
+    const cab = new THREE.BoxGeometry(1.7, .75, 2.3); cab.translate(0, 1.6, -.2);
+    const carG = mergeGeometries([body.toNonIndexed(), cab.toNonIndexed()]);
+    const carM = new THREE.MeshPhysicalMaterial({ roughness: .3, metalness: .6, clearcoat: 1, clearcoatRoughness: .1, color: '#ffffff' });
+    const glass = new THREE.BoxGeometry(1.74, .6, 2.1); glass.translate(0, 1.62, -.2);
+    const head = new THREE.BoxGeometry(1.6, .22, .1); head.translate(0, .85, 2.22);
+    const tail = new THREE.BoxGeometry(1.6, .2, .1); tail.translate(0, .85, -2.22);
+    const N = MOBILE ? 70 : 130, r = rng(21);
+    const lanes = [];
+    vX.forEach(x => { lanes.push({ ax: 'z', c: x - 3.4, dir: 1 }); lanes.push({ ax: 'z', c: x + 3.4, dir: -1 }); });
+    hZ.forEach(z => { lanes.push({ ax: 'x', c: z + 3.4, dir: 1 }); lanes.push({ ax: 'x', c: z - 3.4, dir: -1 }); });
+    const cols = ['#f4f4f2', '#d9d9d6', '#1d1e20', '#9a9ea3', '#7c1a1f', '#1f3c6e', '#c9b99a', '#ffffff', '#3b3f45'];
+    const im = new THREE.InstancedMesh(carG, carM, N), ig = new THREE.InstancedMesh(glass, new THREE.MeshStandardMaterial({ color: '#141a20', roughness: .1, metalness: .8 }), N);
+    const ih = new THREE.InstancedMesh(head, new THREE.MeshStandardMaterial({ color: '#fffbe8', emissive: '#fff2c8', emissiveIntensity: 0 }), N);
+    const itl = new THREE.InstancedMesh(tail, new THREE.MeshStandardMaterial({ color: '#7a0a0a', emissive: '#ff1a10', emissiveIntensity: .4 }), N);
+    const c = new THREE.Color();
+    for (let i = 0; i < N; i++) {
+      const L = lanes[Math.floor(r() * lanes.length)];
+      const len = L.ax === 'z' ? GZ : GX;
+      cars.push({ L, t: r() * len, len, v: 7 + r() * 6 });
+      c.set(cols[Math.floor(r() * cols.length)]); im.setColorAt(i, c);
+    }
+    [im, ig, ih, itl].forEach(m => { m.castShadow = m === im; m.receiveShadow = true; m.frustumCulled = false; world.add(m); });
+    traffic.meshes = [im, ig, ih, itl]; cars.meshes = traffic.meshes; cars.head = ih.material;
+  })();
+  const m4 = new THREE.Matrix4(), qd = new THREE.Quaternion(), qy = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), vp = new THREE.Vector3();
+  function moveCars(dt) {
+    cars.forEach((k, i) => {
+      k.t = (k.t + k.v * dt * k.L.dir + k.len) % k.len;
+      const s = k.t - k.len / 2;
+      if (k.L.ax === 'z') { vp.set(k.L.c, 0, s); qy.set(0, k.L.dir > 0 ? 0 : Math.PI, 0); }
+      else { vp.set(s, 0, k.L.c); qy.set(0, k.L.dir > 0 ? Math.PI / 2 : -Math.PI / 2, 0); }
+      qd.setFromEuler(qy); m4.compose(vp, qd, one);
+      cars.meshes.forEach(m => m.setMatrixAt(i, m4));
+    });
+    cars.meshes.forEach(m => m.instanceMatrix.needsUpdate = true);
+  }
+  moveCars(0);
+
+  /* --- أقواس التعاون --- */
+  const arcs = [];
+  (function collab() {
+    const idx = {}; ds.forEach((d, i) => idx[d.m.name] = i);
+    M.tx.dash.repeat.set(8, 1);
+    (data.bridges || []).forEach(b => {
+      const A = ds[idx[b.a]], C = ds[idx[b.b]]; if (!A || !C) return;
+      const p0 = new THREE.Vector3(A.x, A.maxH + 4, A.z), p2 = new THREE.Vector3(C.x, C.maxH + 4, C.z);
+      const p1 = p0.clone().add(p2).multiplyScalar(.5); p1.y = Math.max(A.maxH, C.maxH) + 40 + p0.distanceTo(p2) * .18;
+      const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2);
+      const mat = new THREE.MeshBasicMaterial({ map: M.tx.dash.clone(), color: b.full ? '#ffd36a' : '#9fd7ff', transparent: true, opacity: .95, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+      mat.map.repeat.set(10, 1); mat.map.needsUpdate = true;
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, .6 + Math.min(1.4, b.n * .35), 8), mat);
+      tube.renderOrder = 5; world.add(tube); arcs.push(mat);
+    });
+  })();
+
+  /* --- هالات المعالم --- */
+  const glowM = new THREE.SpriteMaterial({ map: M.tx.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8 });
+  beacons.forEach(v => { const s = new THREE.Sprite(glowM); s.position.copy(v); s.scale.setScalar(7); world.add(s); });
+
+  /* --- ما بعد المعالجة (توهج ليلي) --- */
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .6, .45, .8); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  function setNight(night) {
+    const elev = night ? -8 : 50, az = 62, phi = THREE.MathUtils.degToRad(90 - elev), th = THREE.MathUtils.degToRad(az);
+    const dir = new THREE.Vector3().setFromSphericalCoords(1, phi, th); su.sunPosition.value.copy(dir);
+    sky.visible = !night; stars.visible = moon.visible = night;
+    const cx = 0, cz = 0;
+    if (night) {
+      scene.background = new THREE.Color('#070b1c'); scene.fog.color.set('#0b1126');
+      sun.color.set('#9cb0ff'); sun.intensity = .7; sun.position.set(-span * .8, span * 1.3, -span * .6);
+      hemi.color.set('#34467a'); hemi.groundColor.set('#1a1410'); hemi.intensity = .55; renderer.toneMappingExposure = 1.05; scene.environment = null;
+    } else {
+      scene.background = null; scene.fog.color.set('#cfdbe3');
+      sun.color.set('#ffe2b8'); sun.intensity = 4.2; sun.position.set(cx + dir.x * span * 2, dir.y * span * 2, cz + dir.z * span * 2);
+      hemi.color.set('#b9d0ea'); hemi.groundColor.set('#5a4a36'); hemi.intensity = .3; renderer.toneMappingExposure = .9;
+      if (!envDay) {
+        const [c, x] = cv(64, 256), g = x.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0, '#6f9cc8'); g.addColorStop(.42, '#bcd3e6'); g.addColorStop(.5, '#e9e4da'); g.addColorStop(.56, '#8a7a64'); g.addColorStop(1, '#4a3f33');
+        x.fillStyle = g; x.fillRect(0, 0, 64, 256);
+        const gt = new THREE.CanvasTexture(c); gt.colorSpace = THREE.SRGBColorSpace;
+        const es = new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), new THREE.MeshBasicMaterial({ map: gt, side: THREE.BackSide })));
+        envDay = pmrem.fromScene(es, .02);
+      }
+      scene.environment = envDay.texture;
+    }
+    NIGHT_EMIT.forEach(k => M[k].emissiveIntensity = night ? (k === 'shopglass' ? .9 : 1.05) : 0);
+    M.lampHead.emissiveIntensity = night ? 3 : 0; M.paint.emissiveIntensity = night ? .05 : 0;
+    cars.head.emissiveIntensity = night ? 3 : 0;
+    pools.visible = night; scene.userData.night = night;
+  }
+
+  /* --- الكاميرا --- */
+  function frame(which) {
+    const k = Math.max(1, Math.pow(1.2 / Math.max(.3, camera.aspect), .6));
+    const fr = (t, p) => ({ t, p: t.clone().add(p.sub(t).multiplyScalar(k)) });
+    if (which && which.m) { const t = new THREE.Vector3(which.x, which.maxH * .3, which.z); const R = Math.max(70, which.D * .9, which.maxH * 1.4); return fr(t, new THREE.Vector3(which.x + R * .55, R * .62 + which.maxH * .4, which.z + R * .95)); }
+    if (which === 'hero') { const d = ds[0]; if (d) return frame(d); }
+    const t = new THREE.Vector3(0, 0, 0); return fr(t, new THREE.Vector3(span * .35, span * .62 + 40, span * .95 + 40));
+  }
+  let fly = null;
+  function goTo(which, instant) {
+    const f = frame(which);
+    if (instant) { controls.target.copy(f.t); camera.position.copy(f.p); controls.update(); return; }
+    fly = { t0: performance.now(), d: 1400, ft: controls.target.clone(), fp: camera.position.clone(), tt: f.t, tp: f.p };
+  }
+  controls.maxDistance = span * 3 + 300;
+
+  /* --- اللمس --- */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hitV = new THREE.Vector3();
+  const selBox = new THREE.Box3Helper(new THREE.Box3(), new THREE.Color('#ffd76a')); selBox.visible = false; world.add(selBox);
+  let down = null; const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  el.addEventListener('pointerup', e => {
+    if (!down) return; const mv = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (mv > 8 || dt > 500) return;
+    const rc = el.getBoundingClientRect(); ndc.set((e.clientX - rc.left) / rc.width * 2 - 1, -(e.clientY - rc.top) / rc.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const sh = ray.intersectObjects(districtHits, false)[0];
+    let best = null, bd = Infinity;
+    picks.forEach(pk => { if (ray.ray.intersectBox(pk.box, hitV)) { const dd = hitV.distanceTo(ray.ray.origin); if (dd < bd) { bd = dd; best = pk; } } });
+    if (sh && sh.distance < bd) { const d = ds[sh.object.userData.district]; goTo(d); selBox.visible = false; opt.onDistrict && opt.onDistrict(d.m); return; }
+    if (best) { selBox.box.copy(best.box).expandByScalar(.6); selBox.visible = true; opt.onBuilding && opt.onBuilding(ds[best.d].m, best.p, best.type); }
+  });
+
+  /* --- الحلقة --- */
+  let running = true, raf = 0, last = performance.now();
+  function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); composer.setSize(w, h); bloom.resolution.set(w / 2, h / 2); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  const ro = new ResizeObserver(resize); ro.observe(host); resize();
+  goTo(opt.view === 'all' ? null : 'hero', true);
+  // تنمو المباني عند الفتح
+  const grow = { t0: performance.now(), on: opt.anim !== false };
+  world.children.forEach(o => { if (o.isMesh && o.geometry && o !== ground) o.userData.grow = true; });
+  function draw() { if (scene.userData.night) composer.render(); else renderer.render(scene, camera); }
+  function loop(now) {
+    raf = requestAnimationFrame(loop); if (!running) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+    if (fly) { const k = Math.min(1, (now - fly.t0) / fly.d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; controls.target.lerpVectors(fly.ft, fly.tt, e); camera.position.lerpVectors(fly.fp, fly.tp, e); if (k >= 1) fly = null; }
+    if (grow.on) { const k = Math.min(1, (now - grow.t0) / 1600), e = 1 - Math.pow(1 - k, 3); world.scale.y = .02 + .98 * e; if (k >= 1) { grow.on = false; world.scale.y = 1; } }
+    moveCars(dt);
+    cranes.forEach((c, i) => c.userData.jib.rotation.y += dt * (.08 + i % 3 * .03) * (i % 2 ? 1 : -1));
+    arcs.forEach(m => { m.map.offset.x -= dt * .6; });
+    glowM.opacity = .55 + Math.sin(t * 2.4) * .3;
+    controls.update(); draw();
+  }
+  setNight(!!opt.night);
+  raf = requestAnimationFrame(loop);
+  const vis = () => { running = !document.hidden; }; document.addEventListener('visibilitychange', vis);
+  const io = new IntersectionObserver(es => es.forEach(en => { running = en.isIntersecting && !document.hidden; })); io.observe(host);
+  return {
+    setNight, hero: () => goTo('hero'), home: () => { goTo(null); selBox.visible = false; },
+    goTo: name => { const d = ds.find(x => x.m.name === name); goTo(d || null); },
+    pause: v => { running = !v; },
+    snap: () => { if (fly) { controls.target.copy(fly.tt); camera.position.copy(fly.tp); fly = null; } grow.on = false; world.scale.y = 1; controls.update(); draw(); },
+    dispose() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', vis); controls.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); }); composer.dispose && composer.dispose(); renderer.dispose(); if (envDay) envDay.dispose(); pmrem.dispose(); el.remove(); }
+  };
+}
+function supported() { try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch (e) { return false; } }
+
+window.C3D = { mount, supported, NAMES, LEVELS };
+window.dispatchEvent(new Event('c3d-ready'));
 
 </script>
 </body>
