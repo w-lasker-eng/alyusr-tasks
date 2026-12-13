@@ -3234,7 +3234,7 @@ const GEN = {
     B.prism('punched', 'roof', x, z, w, d, 4.6, 4.6 + up, r(), .3);
     B.prism('brand', null, x, z, w + .2, d + .2, 4.6, 5.6, 0, 0);
     const aw = new THREE.PlaneGeometry(w * .92, 2.4); aw.rotateX(-1.1);
-    B.at('awning', aw, x, 4.3, z + d / 2 + .9);
+    B.at('awning', aw.clone(), x, 4.3, z + d / 2 + .9);
     B.at('awning', aw.clone(), x + w / 2 + .9, 4.3, z, 0, Math.PI / 2, 0);
     B.prism('white', 'white', x, z, w + .5, d + .5, 4.6 + up, 4.6 + up + .8, 0, 0);
     B.prism('metal', 'steel', x - 2, z - 2, 3, 2, 4.6 + up + .8, 4.6 + up + 2.2, 0, 0);
@@ -3357,12 +3357,13 @@ function mount(host, data, opt) {
   /* --- تخطيط الأحياء --- */
   const members = data.members.slice();
   const mi = members.findIndex(m => m.name === data.me); if (mi > 0) members.unshift(members.splice(mi, 1)[0]);
-  const LOT = 16, SW = 3.2, RW = 15, LC = 3, MAXR = 7;
+  const LOT = 16, SW = 3.2, RW = 15, LC = 4, MINR = 4, MAXR = 14;
   const DC = members.length <= 4 ? 2 : 3;
   const lvOf = pts => { let i = 0; data.levels.forEach((l, k) => { if (pts >= l.min) i = k; }); return i; };
   const ds = members.map((m, i) => {
     const cap = LC * MAXR - 1, list = m.b.slice(-cap), more = Math.max(0, m.b.length - cap);
-    const rows = Math.max(2, Math.ceil((list.length + 1) / LC));
+    // الحي يبدأ بأرض 4×4 ويتوسع صفاً كلما امتلأ (يبقى دائماً صف فارغ للبناء القادم)
+    const rows = Math.min(MAXR, Math.max(MINR, Math.ceil((list.length + 1) / LC) + 1));
     return { m, list, more, rows, col: i % DC, row: Math.floor(i / DC), lv: lvOf(m.pts), mine: m.name === data.me };
   });
   const BW = LC * LOT + SW * 2;
@@ -3446,11 +3447,12 @@ function mount(host, data, opt) {
     const lots = [];
     for (let j = 0; j < d.rows; j++) for (let i = 0; i < LC; i++) lots.push({ i, j, x: bx - LC * LOT / 2 + LOT / 2 + i * LOT, z: bz + innerD / 2 - LOT / 2 - j * LOT });
     const plaza = lots.find(l => l.j === 0 && l.i === 1);
-    const rest = lots.filter(l => l !== plaza).sort((a, b) => a.j - b.j || Math.abs(a.i - 1) - Math.abs(b.i - 1));
+    const rest = lots.filter(l => l !== plaza).sort((a, b) => a.j - b.j || Math.abs(a.i - 1.5) - Math.abs(b.i - 1.5));
+    const free = rest.length - Math.min(rest.length, d.list.length);
     // الساحة + اللافتة
     B.prism('curb', 'plaza', plaza.x, plaza.z, LOT - 1, LOT - 1, .22, .32, 0, 0, LOT - 1, LOT - 1);
     const ttl = d.mine ? 'حيّي' : (n => { const p = String(n).trim().split(/\s+/); return p.length > 2 ? p[0] + ' ' + p[1] : n; })(d.m.name);
-    const sm = new THREE.MeshStandardMaterial({ map: signTex(ttl, LEVELS[d.lv] + ' · ' + d.m.pts + ' نقطة', d.m.away ? '💤 ' + d.m.away : d.more ? '+' + d.more + ' مبنى أقدم' : (d.list.length ? d.list.length + ' مبنى' : 'أرض جاهزة للبناء')), roughness: .8 });
+    const sm = new THREE.MeshStandardMaterial({ map: signTex(ttl, LEVELS[d.lv] + ' · ' + d.m.pts + ' نقطة', d.m.away ? '💤 ' + d.m.away : d.more ? '+' + d.more + ' مبنى أقدم' : (d.list.length ? d.list.length + ' مبنى · ' + free + ' أرض متاحة' : free + ' أرض جاهزة للبناء')), roughness: .8 });
     const sign = new THREE.Mesh(new THREE.BoxGeometry(9, 3.4, .8), [M.stone, M.stone, M.stone, M.stone, sm, M.stone]);
     sign.position.set(plaza.x, .32 + 2.1, plaza.z + 4.5); sign.castShadow = sign.receiveShadow = true; world.add(sign);
     B.prism('stone', 'white', plaza.x, plaza.z + 4.5, 9.6, 1.2, .32, .7, 0, 0);
@@ -3481,7 +3483,15 @@ function mount(host, data, opt) {
       picks.push({ box: new THREE.Box3(new THREE.Vector3(lot.x - 7.5, 0, lot.z - 7.5), new THREE.Vector3(lot.x + 7.5, h, lot.z + 7.5)), d: di, p, type });
     });
     // القطع الفارغة: عشب وأشجار
-    rest.slice(d.list.length).forEach(l => { B.prism('curb', 'grass', l.x, l.z, LOT - 1.2, LOT - 1.2, .22, .3, 0, 0, 10, 10); if (r() < .7) extra.trees.push([l.x + (r() - .5) * 8, l.z + (r() - .5) * 8, .8 + r() * .4]); });
+    // الأراضي المتاحة: تربة مسوّاة بأوتاد مساحة وحبل تحديد
+    rest.slice(d.list.length).forEach((l, k) => {
+      B.prism('curb', 'sand', l.x, l.z, LOT - 1.2, LOT - 1.2, .22, .27, 0, 0, 10, 10);
+      const h = (LOT - 3) / 2;
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => { B.prism('fence', 'fence', l.x + a * h, l.z + b * h, .14, .14, .27, 1.3, 0, 0); B.prism('white', 'white', l.x + a * h, l.z + b * h, .16, .16, 1.05, 1.15, 0, 0); });
+      B.prism('white', null, l.x, l.z + h, LOT - 3, .03, 1.1, 1.13, 0, 0); B.prism('white', null, l.x, l.z - h, LOT - 3, .03, 1.1, 1.13, 0, 0);
+      B.prism('white', null, l.x + h, l.z, .03, LOT - 3, 1.1, 1.13, 0, 0); B.prism('white', null, l.x - h, l.z, .03, LOT - 3, 1.1, 1.13, 0, 0);
+      if (k % 5 === 2) extra.trees.push([l.x + (r() - .5) * 6, l.z + (r() - .5) * 6, .7 + r() * .3]);
+    });
     d.maxH = maxH;
     // لوحة طائرة باسم الحي
     const lbl = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex(ttl, LEVELS[d.lv] + ' · ' + d.m.pts + ' نقطة', d.mine), depthTest: false, transparent: true }));
