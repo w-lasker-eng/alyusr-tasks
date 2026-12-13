@@ -563,6 +563,39 @@ html[data-theme=dark] .gd-pi em{background:#3A2E12;color:#F3D27A}
 #c3Wrap .g3-load{background:linear-gradient(#9fb8cc,#d9cdb8)}
 .nav .in.n7 button{font-size:10.5px;padding:9px 1px}
 .nav .in.n7 button svg{width:19px;height:19px}
+
+/* ===== التوزيع الذكي ===== */
+.smart{border:1px solid var(--line);border-radius:16px;padding:12px;margin:6px 0 10px;background:linear-gradient(180deg,rgba(110,0,27,.04),transparent)}
+.sm-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sm-hd b{font-size:14px}
+.sm-hd span{font-size:11px;color:var(--muted)}
+.sm-row{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;margin-top:4px}
+.sm-row.top{background:var(--mint)}
+.sm-row.off{opacity:.55}
+.sm-row .av{width:36px;height:36px;flex:none}
+.sm-mid{flex:1;min-width:0}
+.sm-nm{display:flex;align-items:center;gap:6px}
+.sm-nm b{font-size:13px;color:var(--ink)}
+.sm-nm em{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--brand);border-radius:999px;padding:2px 8px}
+.sm-bar{height:5px;background:var(--bg);border-radius:5px;margin:5px 0;overflow:hidden}
+.sm-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#6E001B,#C9707F)}
+.sm-why{display:flex;flex-wrap:wrap;gap:4px}
+.sm-why span{font-size:10.5px;border-radius:999px;padding:2px 7px;background:var(--bg);color:var(--muted)}
+.sm-why span.g1{background:#E8F5EC;color:#1E7B4A}
+.sm-why span.g-1{background:#FDECEC;color:#B3261E}
+.sm-sc{font-size:20px;font-weight:800;color:var(--brand);min-width:44px;text-align:center}
+.sm-sc small{font-size:11px;font-weight:600}
+.sm-pick{border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.sm-pick.on{background:var(--brand);color:#fff}
+.sm-more{border:0;background:transparent;color:var(--brand);font-size:12px;font-weight:700;margin-top:6px;padding:4px}
+.sm-empty{font-size:12px;color:var(--muted);padding:6px 2px;line-height:1.7}
+.sm-load{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:8px 2px}
+.sm-load i{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:rot .8s linear infinite}
+@media (max-width:420px){.sm-row{flex-wrap:wrap}.sm-mid{flex-basis:calc(100% - 100px)}.sm-pick{margin-inline-start:46px}}
+html[data-theme=dark] .sm-row.top{background:#2A121A}
+html[data-theme=dark] .sm-why span.g1{background:#123222;color:#8FD9AE}
+html[data-theme=dark] .sm-why span.g-1{background:#3A1414;color:#F2A3A0}
+html[data-theme=dark] .sm-sc{color:#F3B6C2}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -826,6 +859,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       <div class="sect"><div class="card">
         <div class="cardhead"><h3>إسناد مهمة <span class="lat">Assign</span></h3><span>يصل الموظف إشعار فوري</span></div>
         <span class="lab" style="margin-top:4px">المكلّفون <span style="font-weight:400;color:var(--muted)">— اختر أكثر من شخص لمهمة جماعية</span></span>
+        <div class="smart" id="asgSmart"><div class="sm-empty">🤖 اكتب المهمة واختر تصنيفها وموعدها، وسأرشّح لك أنسب الموظفين لها.</div></div>
         <div class="picks" id="asgWho"></div>
         <div class="parts hide" id="asgParts"></div>
         <label class="lab" for="asgProject">المشروع / العميل</label>
@@ -1346,6 +1380,7 @@ function renderAdmin(m){
   m.team.forEach(function(t){
     var w = wlOf(m, t.name);
     var b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('data-n', t.name);
     b.className = 'pick' + (S.asgSel.indexOf(t.name) !== -1 ? ' on' : '') + (w && w.level === 'leave' ? ' away' : '');
     b.innerHTML = '<div class="av"></div><span class="tx"><span>' + esc(shortName(t.name)) + '</span>' +
       (w ? '<span class="lv lv-' + w.level + '">' + (w.level === 'leave' ? '🌴 ' + esc(w.label) : '● ' + esc(w.label) + (w.open ? ' · ' + w.open : '')) + '</span>' : '') + '</span>';
@@ -1354,7 +1389,7 @@ function renderAdmin(m){
       var i = S.asgSel.indexOf(t.name);
       if (i === -1){ S.asgSel.push(t.name); b.classList.add('on'); if (w && (w.level === 'max' || w.level === 'leave')) toast(w.level === 'leave' ? shortName(t.name) + ' في ' + w.label + ' حتى ' + w.leaveTo : 'تنبيه: ضغط عمل ' + shortName(t.name) + ' مرتفع جداً (' + w.score + ' نقطة)', true); }
       else { S.asgSel.splice(i, 1); b.classList.remove('on'); }
-      paintParts();
+      paintParts(); smartPaintSel();
     };
     who.appendChild(b);
   });
@@ -1372,6 +1407,7 @@ function renderAdmin(m){
     ps.appendChild(b);
   });
   if (S.dash) $('asgDue').min = S.dash.today;
+  smartAsk(true);
   // متابعة المسندة
   $('admOpenSum').textContent = m.open.length ? tasksWord(m.open.length) + ' مفتوحة' : '';
   var box = $('admAsg'); box.innerHTML = '';
@@ -1736,6 +1772,54 @@ function paintParts(){
   });
 }
 
+
+
+/* ================= التوزيع الذكي للمهام ================= */
+S.smart = { key: '', data: null, all: false, timer: 0, seq: 0 };
+function smartQuery(){ return { category: $('asgCat').value || '', project: $('asgProject').value.trim(), details: $('asgDetails').value.trim(), due: $('asgDue').value || '', priority: S.asgPri || '' }; }
+function smartAsk(now){
+  clearTimeout(S.smart.timer);
+  S.smart.timer = setTimeout(function(){
+    var q = smartQuery(), key = JSON.stringify(q);
+    if (key === S.smart.key && S.smart.data) return smartRender();
+    S.smart.key = key; var seq = ++S.smart.seq;
+    if (!S.smart.data) $('asgSmart').innerHTML = '<div class="sm-load"><i></i>أحلّل خبرات الفريق وضغط العمل…</div>';
+    else $('asgSmart').classList.add('busy');
+    call('suggestAssignees', [S.token, q], function(r){ if (seq !== S.smart.seq) return; S.smart.data = r; $('asgSmart').classList.remove('busy'); smartRender(); },
+      function(){ if (seq !== S.smart.seq) return; $('asgSmart').innerHTML = '<div class="sm-empty">تعذّر حساب الترشيحات الآن — اختر المكلّفين يدوياً.</div>'; });
+  }, now ? 0 : 650);
+}
+function smartRender(){
+  var r = S.smart.data, box = $('asgSmart'); if (!r) return;
+  var L = r.list || []; if (!L.length){ box.innerHTML = '<div class="sm-empty">لا يوجد موظفون للترشيح.</div>'; return; }
+  var b = r.basis, basis = [b.category ? '«' + esc(b.category) + '»' : '', b.project ? esc(b.project) : '', b.due ? 'حتى ' + b.due.split('-').reverse().join('/') : ''].filter(Boolean).join(' · ');
+  var shown = S.smart.all ? L : L.slice(0, 3);
+  var h = '<div class="sm-hd"><b>🤖 الأنسب لهذه المهمة</b><span>' + (basis || 'حسب الخبرة وضغط العمل') + '</span></div>';
+  shown.forEach(function(x, i){
+    var on = S.asgSel.indexOf(x.name) !== -1;
+    h += '<div class="sm-row' + (i === 0 && x.available ? ' top' : '') + (x.available ? '' : ' off') + '">' +
+      '<span class="av" data-n="' + esc(x.name) + '"></span>' +
+      '<div class="sm-mid"><div class="sm-nm"><b>' + esc(shortName(x.name)) + '</b>' + (i === 0 && x.available ? '<em>الأنسب</em>' : '') + (!x.available ? '<em style="background:#8a8a8a">غير متاح</em>' : '') + '</div>' +
+      '<div class="sm-bar"><i style="width:' + Math.max(4, x.score) + '%"></i></div>' +
+      '<div class="sm-why">' + x.why.map(function(w){ return '<span class="g' + w.g + '">' + esc(w.t) + '</span>'; }).join('') + '</div></div>' +
+      '<div class="sm-sc">' + x.score + '<small>%</small></div>' +
+      '<button type="button" class="sm-pick' + (on ? ' on' : '') + '" data-n="' + esc(x.name) + '">' + (on ? '✓ مختار' : 'اختيار') + '</button></div>';
+  });
+  if (L.length > 3) h += '<button type="button" class="sm-more" id="smMore">' + (S.smart.all ? 'عرض أفضل 3 فقط' : 'عرض الجميع (' + L.length + ')') + '</button>';
+  box.innerHTML = h; paintAvs(box);
+  Array.prototype.forEach.call(box.querySelectorAll('.sm-pick'), function(btn){
+    btn.onclick = function(){ var p = document.querySelector('#asgWho .pick[data-n="' + CSS.escape(btn.getAttribute('data-n')) + '"]'); if (p) p.click(); };
+  });
+  var mo = $('smMore'); if (mo) mo.onclick = function(){ S.smart.all = !S.smart.all; smartRender(); };
+}
+function smartPaintSel(){
+  Array.prototype.forEach.call(document.querySelectorAll('#asgSmart .sm-pick'), function(btn){
+    var on = S.asgSel.indexOf(btn.getAttribute('data-n')) !== -1; btn.classList.toggle('on', on); btn.textContent = on ? '✓ مختار' : 'اختيار';
+  });
+}
+['asgCat', 'asgDue'].forEach(function(id){ $(id).addEventListener('change', function(){ smartAsk(); }); });
+['asgProject', 'asgDetails'].forEach(function(id){ $(id).addEventListener('input', function(){ smartAsk(); }); });
+document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('#asgPri button')) smartAsk(); });
 
 /* ================= تثبيت التطبيق ================= */
 var IS_STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
