@@ -725,6 +725,37 @@ html[data-theme=dark] #login{background-image:none}
   #openList > .empty,#wallList > .empty{grid-column:1/-1}
   .gd-grid{grid-template-columns:repeat(3,1fr)}
 }
+/* ===== الحضور والانصراف ===== */
+.attc{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.attc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand)}
+.attc .ic svg{width:26px;height:26px;stroke:currentColor}
+.attc.in .ic{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.attc .tx{flex:1;min-width:0}
+.attc .tx b{display:block;font-size:15.5px;color:var(--ink)}
+.attc .tx small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.6}
+.attc .tx .clk{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ok)}
+.attc .attgo{flex:none;border:0;border-radius:14px;padding:12px 16px;min-height:46px;font:inherit;font-weight:700;font-size:14px;background:var(--brand);color:#fff;cursor:pointer;box-shadow:0 6px 16px -8px var(--brand)}
+.attc .attgo.out{background:transparent;color:var(--brand);border:1.5px solid var(--brand);box-shadow:none}
+.attc .attgo.ghost{background:transparent;color:var(--muted);border:1px dashed var(--line);box-shadow:none;font-weight:600;font-size:12.5px;padding:9px 12px;min-height:40px}
+.attc .attgo:disabled{opacity:.6}
+.attc .pulse{position:absolute;inset-inline-start:46px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:attp 2s infinite}
+@keyframes attp{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.attc.late .ic{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.attc .hist{font-size:12px;color:var(--brand);background:none;border:0;padding:0;margin-top:4px;cursor:pointer;font:inherit;font-size:12px;text-decoration:underline}
+.attl .r{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.attl .r:last-child{border:0}
+.attl .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:none}
+.attl .nm{flex:1;min-width:0}.attl .nm b{display:block;font-size:13.5px;color:var(--ink)}.attl .nm small{color:var(--muted);font-size:11.5px}
+.attl .st{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st-in{background:#E7F6EC;color:#1E7B45}.st-left{background:#EEF2F6;color:#475467}.st-absent{background:#FDE7E9;color:#B42318}.st-leave{background:#FEF3E2;color:#B54708}.st-excluded{background:transparent;color:var(--muted)}
+html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=dark] .st-left{background:#262b33;color:#C2CAD4}html[data-theme=dark] .st-absent{background:#3b1418;color:#F7A3AA}html[data-theme=dark] .st-leave{background:#3a2a12;color:#F5C27A}
+.attsum{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}.attsum span{font-size:12px;color:var(--muted)}.attsum b{color:var(--ink)}
+.atthead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.atthead button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+.attc{flex-direction:row!important;flex-wrap:nowrap}
+.attc .tx{flex:1 1 auto;min-width:0}
+.attc .tx b,.attc .tx small{white-space:normal;word-break:normal}
+.attc .attgo{width:auto!important;flex:0 0 auto;margin:0!important}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -846,6 +877,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     <!-- تسجيل -->
     <div id="tab-new">
       <div class="awaybar hide" id="awayBar"></div>
+      <div class="sect ux-col1 hide" id="attSect"><div class="card attc" id="attCard"></div><div style="text-align:center;margin-top:6px"><button type="button" class="hist" id="attHist" style="background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline">سجل حضوري</button></div></div>
       <div class="pushcard hide" id="pushCard"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         <div class="t"><b>فعّل الإشعارات</b>تصلك المهام المسندة والتعليقات فوراً على جوالك</div>
         <button type="button" id="pushYes">تفعيل</button><button type="button" class="no" id="pushNo">لاحقاً</button>
@@ -967,6 +999,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card ai">
         <div class="glow"></div>
         <div class="cardhead"><h3>الملخص الذكي لليوم <span class="lat">AI brief</span></h3><span class="spark" id="aiDate">✦ يتحدّث تلقائياً</span></div>
@@ -2061,7 +2094,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.13';
+var APP_VER = '2026.12.14';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2521,10 +2554,10 @@ function openPrefs(){
 }
 function openPrivacy(){
   sheet('ماذا يرى المدير؟', 'وضوح كامل حول بياناتك',
-    '<div class="ux-sec"><h4>يراه المدير ومن لديه صلاحية كاملة</h4><ul class="ux-list"><li>المهام التي تسجّلها: المشروع والتفاصيل والحالة والأولوية والتاريخ</li><li>المهام المسندة إليك وحالتها وموعد تسليمها</li><li>ضغط عملك (عدد مهامك المفتوحة والمتأخرة)</li><li>إجازاتك وغيابك المسجّل</li><li>التعليقات على المهام</li></ul></div>' +
+    '<div class="ux-sec"><h4>يراه المدير ومن لديه صلاحية كاملة</h4><ul class="ux-list"><li>المهام التي تسجّلها: المشروع والتفاصيل والحالة والأولوية والتاريخ</li><li>المهام المسندة إليك وحالتها وموعد تسليمها</li><li>ضغط عملك (عدد مهامك المفتوحة والمتأخرة)</li><li>إجازاتك وغيابك المسجّل</li><li>أوقات دخولك وخروجك، وهل سجّلتها من داخل المكتب (مع رابط الموقع لحظة التسجيل)</li><li>التعليقات على المهام</li></ul></div>' +
     '<div class="ux-sec"><h4>يراه كل الفريق</h4><ul class="ux-list"><li>أنشطة آخر 7 أيام في «الحائط»</li><li>حديقتك وحيّك: عدد النباتات أو المباني والنقاط (دون تفاصيل مهامك)</li></ul></div>' +
     '<div class="ux-sec"><h4>لا يراه أحد غيرك</h4><ul class="ux-list"><li>رمزك السري (محفوظ مشفّراً)</li><li>المسودات وتفضيلات العرض المحفوظة على جهازك</li><li>مشاريعك المفضلة واقتراحاتك</li></ul></div>' +
-    '<p class="ux-note">لا تتبّع البوابة موقعك ولا وقت استخدامك للتطبيق.</p>');
+    '<p class="ux-note">تقرأ البوابة موقعك مرة واحدة فقط لحظة ضغطك «تسجيل الدخول» أو «تسجيل الخروج»، ولا تتابعه في أي وقت آخر، ولا تسجّل وقت استخدامك للتطبيق.</p>');
 }
 
 /* ---------- الجولة الأولى ---------- */
@@ -2546,7 +2579,7 @@ function startTour(force){
   var done = function(){ uxLS(key, 1); uxLS('ver:' + uxMe(), APP_VER); if (ov.parentNode) ov.remove(); };
   paint(); document.body.appendChild(ov); return true;
 }
-var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
+var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
 function whatsNew(force){
   var key = 'ver:' + uxMe(); if (!force && uxLS(key) === APP_VER) return;
   uxLS(key, APP_VER);
@@ -2617,6 +2650,107 @@ function openFeedback(){
   var _lo = $('logoutBtn').onclick; $('logoutBtn').onclick = function(){ uxLS('dash', null); if (UX.undo){ clearTimeout(UX.undo.t); UX.undo.commit(); UX.undo = null; } return _lo.apply(this, arguments); };
   var fab = $('fab'); if (fab) fab.onclick = function(){ switchTab('new'); setTimeout(function(){ $('project').focus(); }, 300); };
   syncPaint();
+})();
+
+/* ================= الحضور والانصراف ================= */
+var ATT_IC = {
+  in: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
+  out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  done: '<path d="M5 12l5 5 9-10"/>'
+};
+function hm12(s){ if (!s) return ''; var p = String(s).split(':'), h = +p[0], m = p[1] || '00'; return (h % 12 || 12) + ':' + m + (h < 12 ? ' ص' : ' م'); }
+function durText(ms){ var m = Math.max(0, Math.floor(ms / 60000)); return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+function getGeo(cb){
+  if (!navigator.geolocation) return cb(null, 'unsupported');
+  var done = false, fin = function(g, e){ if (done) return; done = true; cb(g, e); };
+  setTimeout(function(){ fin(null, 'timeout'); }, 10000);
+  navigator.geolocation.getCurrentPosition(function(p){ fin({ lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }); },
+    function(e){ fin(null, e && e.code === 1 ? 'denied' : 'error'); }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 20000 });
+}
+function attPaint(){
+  var box = $('attCard'), d = S.dash; if (!box || !d) return;
+  var a = d.att, sect = box.closest('.sect');
+  if (!a || d.leave){ sect.classList.add('hide'); return; }
+  sect.classList.remove('hide');
+  var ss = a.sessions || [], last = ss[ss.length - 1];
+  clearInterval(UX.attT);
+  var html, cls = 'card attc';
+  if (a.open){
+    cls += ' in';
+    var first = ss[0], late = /^متأخر/.test(first.status);
+    html = '<span class="pulse"></span><div class="ic">' + svg(ATT_IC.in, 1.8) + '</div><div class="tx"><b>داخل المكتب</b><small>دخلت ' + esc(hm12(last.in)) + (late ? ' · ' + esc(first.status) : '') + ' · <span class="clk" id="attClk"></span></small></div>' +
+      '<button type="button" class="attgo out" id="attBtn">تسجيل الخروج</button>';
+  } else if (ss.length){
+    var tot = 0; ss.forEach(function(s){ if (s.in && s.out){ var a1 = s.in.split(':'), b1 = s.out.split(':'); tot += ((+b1[0] * 60 + +b1[1]) - (+a1[0] * 60 + +a1[1])) * 60000; } });
+    html = '<div class="ic">' + svg(ATT_IC.done, 2) + '</div><div class="tx"><b>سجّلت انصرافك</b><small>' + esc(hm12(ss[0].in)) + ' ← ' + esc(hm12(last.out)) + ' · مدة اليوم ' + durText(tot) + '</small></div>' +
+      '<button type="button" class="attgo ghost" id="attBtn">دخول مرة أخرى</button>';
+  } else {
+    var now = new Date(), st = (a.start || '17:00').split(':'), lateNow = now.getHours() * 60 + now.getMinutes() > (+st[0] * 60 + +st[1]);
+    if (lateNow) cls += ' late';
+    html = '<div class="ic">' + svg(ATT_IC.in, 1.8) + '</div><div class="tx"><b>' + (lateNow ? 'لم تسجّل حضورك بعد' : 'سجّل حضورك عند وصولك') + '</b><small>بداية الدوام ' + esc(hm12(a.start)) + ' · نهايته ' + esc(hm12(a.end)) + '</small></div>' +
+      '<button type="button" class="attgo" id="attBtn">تسجيل الدخول</button>';
+  }
+  box.className = cls; box.innerHTML = html;
+  if (a.open){
+    var t0 = ss[ss.length - 1].inTs || Date.now(), tick = function(){ var c = $('attClk'); if (c) c.textContent = 'منذ ' + durText(Date.now() - t0) + ' ساعة'; };
+    tick(); UX.attT = setInterval(tick, 30000);
+  }
+  $('attBtn').onclick = function(){ attDo(a.open ? 'out' : 'in', this); };
+}
+function attDo(kind, btn){
+  if (!navigator.onLine) return toast('تسجيل الحضور يحتاج اتصالاً بالإنترنت', true);
+  btn.disabled = true; var txt = btn.textContent; btn.textContent = 'جاري تحديد الموقع…';
+  getGeo(function(geo, err){
+    btn.textContent = 'جاري التسجيل…';
+    call('attendance', [S.token, kind, geo], function(res){
+      S.dash.att = res.att; attPaint(); haptic([10, 40, 10]);
+      var msg = kind === 'in' ? 'سُجّل دخولك ' : 'سُجّل خروجك ';
+      toast(msg + '· ' + res.loc + (err === 'denied' ? ' — فعّل إذن الموقع لتسجيل أدق' : ''));
+    }, function(m){ btn.disabled = false; btn.textContent = txt; toast(m, true); });
+  });
+}
+function attHistory(){
+  call('getAttendance', [S.token], function(r){
+    var rows = (r.mine || []);
+    sheet('سجل حضوري', 'آخر 14 يوم دوام', rows.length ? '<div class="attl">' + rows.map(function(x){
+      return '<div class="r"><div class="nm"><b>' + esc(relDate(x.date)) + '</b><small>' + esc(hm12(x.in)) + (x.out ? ' ← ' + esc(hm12(x.out)) : ' · لم يُسجَّل خروج') + '</small></div><span class="st ' + (/^متأخر/.test(x.status) ? 'st-absent' : 'st-in') + '">' + esc(x.status || '') + '</span></div>';
+    }).join('') + '</div>' : '<div class="ux-note">لا يوجد سجل حضور بعد.</div>');
+  });
+}
+/* لوحة المدير */
+var ATT_ST = { in: ['في المكتب', 'st-in'], left: ['انصرف', 'st-left'], absent: ['لم يحضر', 'st-absent'], leave: ['إجازة', 'st-leave'], excluded: ['مستثنى', 'st-excluded'] };
+function loadAttAdmin(){
+  var box = $('attAdm'); if (!box) return;
+  call('getAttendance', [S.token], function(r){
+    if (!r.team) return;
+    var c = { in: 0, left: 0, absent: 0, leave: 0 }; r.team.forEach(function(t){ c[t.state] = (c[t.state] || 0) + 1; });
+    var startM = (function(s){ s = String(s || '17:00').split(':'); return +s[0] * 60 + +s[1]; })(r.start), nowD = new Date(), before = nowD.getHours() * 60 + nowD.getMinutes() < startM;
+    box.innerHTML = '<div class="attsum"><span>في المكتب <b>' + c.in + '</b></span><span>· انصرف <b>' + c.left + '</b></span><span>· ' + (before ? 'لم يصل بعد' : 'لم يحضر') + ' <b>' + c.absent + '</b></span><span>· إجازة <b>' + c.leave + '</b></span></div>' +
+      (r.officeSet ? '' : '<div class="ux-note" style="margin-bottom:8px">📍 لم يُحدَّد موقع المكتب بعد — اضغط «تحديد موقع المكتب» وأنت داخل المكتب ليظهر في الإكسيل هل سجّل المهندس من المكتب أو من خارجه.</div>') +
+      '<div class="attl">' + r.team.map(function(t){
+        var s = ATT_ST[t.state] || ['', ''], lab = t.state === 'absent' && before ? 'لم يصل بعد' : t.state === 'leave' ? (t.status || 'إجازة') : s[0];
+        return '<div class="r"><div class="av" data-n="' + esc(t.name) + '"></div><div class="nm"><b>' + esc(t.name) + '</b><small>' + (t.in ? 'دخول ' + esc(t.in) + (t.out ? ' · خروج ' + esc(t.out) : '') + (/^متأخر/.test(t.status) ? ' · ' + esc(t.status) : '') : '—') + '</small></div><span class="st ' + s[1] + '">' + esc(lab) + '</span></div>';
+      }).join('') + '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.av'), function(el){ avatar(el, el.dataset.n); });
+  }, function(){ box.innerHTML = '<div class="ux-note">تعذّر تحميل الحضور.</div>'; });
+}
+function setOfficeHere(btn){
+  btn.disabled = true; btn.textContent = 'جاري تحديد الموقع…';
+  getGeo(function(geo, err){
+    if (!geo){ btn.disabled = false; btn.textContent = '📍 تحديد موقع المكتب'; return toast(err === 'denied' ? 'اسمح للتطبيق باستخدام الموقع ثم حاول مجدداً' : 'تعذّر تحديد الموقع — حاول مجدداً', true); }
+    call('setOfficeLocation', [S.token, geo], function(){ btn.disabled = false; btn.textContent = '📍 تحديث موقع المكتب'; toast('حُفظ موقع المكتب (دقة ±' + Math.round(geo.acc) + ' م)'); loadAttAdmin(); },
+      function(m){ btn.disabled = false; btn.textContent = '📍 تحديد موقع المكتب'; toast(m, true); });
+  });
+}
+(function(){
+  var _ra = renderAll;
+  renderAll = function(d, first){ _ra(d, first); try { attPaint(); } catch (e) {} };
+  var _la = loadAdmin;
+  loadAdmin = function(){ _la(); loadAttAdmin(); };
+  if (typeof NOTIF_TYPES !== 'undefined') NOTIF_TYPES.unshift(['attend', 'تذكير الحضور والانصراف']);
+  var h = $('attHist'); if (h) h.onclick = attHistory;
+  var o = $('attOffice'); if (o) o.onclick = function(){ setOfficeHere(o); };
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && S.dash) attPaint(); });
 })();
 
 buildPad();
