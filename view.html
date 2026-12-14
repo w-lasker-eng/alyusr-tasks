@@ -78,11 +78,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .clock b{font-family:Montserrat,sans-serif;font-weight:600;font-size:3.4em;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .sc .clock b i{font-style:normal;font-size:.45em;color:var(--rose);margin-right:.2em}
 .sc .clock div{font-size:.95em;color:rgba(255,255,255,.75);margin-top:.35em}
-.sc .kp{display:grid;grid-template-columns:repeat(5,1fr);gap:1em}
+.sc .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:1em}
 .sc .k{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:1.2em;padding:1em 1.2em;position:relative;overflow:hidden}
 .sc .k b{display:block;font-size:2.6em;line-height:1.1;font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;font-weight:600}
 .sc .k span{color:rgba(255,255,255,.7);font-size:.95em}
 .sc .k.hl{background:linear-gradient(135deg,var(--brand2),var(--brand));border-color:transparent}
+.sc .k.hl2{background:linear-gradient(135deg,rgba(61,220,132,.22),rgba(61,220,132,.06));border-color:rgba(61,220,132,.3)}
 .sc .k .mini{position:absolute;left:1em;top:50%;transform:translateY(-50%);width:4.2em;height:4.2em}
 .sc .k .mini svg{width:100%;height:100%;transform:rotate(-90deg)}
 .sc .k .mini circle{fill:none;stroke-width:5}
@@ -115,6 +116,14 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .tm.away .av{opacity:.75;outline:2px dashed #7FB2E8;outline-offset:2px}
 .sc .tm .av i{position:absolute;bottom:-.3em;left:-.3em;background:#3DDC84;color:#063;font-style:normal;font-size:.68em;min-width:1.6em;height:1.6em;border-radius:999px;display:grid;place-items:center;font-weight:700}
 .sc .tm small{font-size:.78em;color:rgba(255,255,255,.8)}
+.sc .tm.left .av{opacity:.6;border-color:rgba(255,255,255,.35)}
+.sc .tm.late .av{border-color:#FFB347;box-shadow:0 0 1.2em rgba(255,179,71,.35)}
+.sc .tm.absent .av{opacity:.3;filter:grayscale(.9)}
+.sc .tm .at{display:block;font-size:.92em;font-weight:600;margin-top:.25em;font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;letter-spacing:.01em}
+.sc .tm .at.in{color:#7EE2A8}.sc .tm .at.left{color:rgba(255,255,255,.55)}.sc .tm .at.late{color:#FFD08A}.sc .tm .at.no{color:#F49AA6}.sc .tm .at.wait{color:rgba(255,255,255,.4)}
+.sc .fi.att{background:rgba(61,220,132,.06);border-color:rgba(61,220,132,.18)}
+.sc .fi.att.out{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
+.sc .fi.att p{color:rgba(255,255,255,.75)}
 .sc .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em}
 .sc .week{display:flex;align-items:flex-end;gap:.5em;height:6.5em}
 .sc .wk{flex:1;text-align:center;font-size:.7em;color:rgba(255,255,255,.6);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
@@ -234,6 +243,7 @@ function renderClient(d){
 
 /* ================= شاشة المكتب ================= */
 var SEEN = {}, FIRST = true, OFFSET = 0, LAST_OK = Date.now();
+function hm(s){ if (!s) return ''; var p = String(s).split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' ص' : ' م'); }
 function renderScreen(d){
   if (d.error){ $('root').innerHTML = '<div class="err tri"><div>' + LOGO + '<h2>شاشة المكتب</h2><p>' + esc(d.error) + '</p></div></div>'; return; }
   LAST_OK = Date.now();
@@ -245,10 +255,26 @@ function renderScreen(d){
     '<div class="k"><b>' + d.todayDone + '</b><span>مكتملة اليوم</span></div>' +
     '<div class="k"><b>' + d.month.total + '</b><span>مهام ' + esc(d.month.label) + '</span></div>' +
     '<div class="k"><b>' + pct + '%</b><span>نسبة الإنجاز الشهرية</span><div class="mini"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,.12)"/><circle cx="24" cy="24" r="20" stroke="#C9707F" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pct / 100)) + '"/></svg></div></div>' +
-    '<div class="k"><b>' + d.openAssigned + '</b><span>مهام مسندة مفتوحة</span></div>';
+    '<div class="k"><b>' + d.openAssigned + '</b><span>مهام مسندة مفتوحة</span></div>' +
+    '<div class="k hl2"><b>' + d.team.filter(function(t){ return t.att === 'in'; }).length + '<small style="font-size:.5em;opacity:.6"> / ' + d.team.filter(function(t){ return !t.away; }).length + '</small></b><span>في المكتب الآن</span></div>';
   // البث المباشر
   var feed = $('feed');
-  if (!d.feed.length) feed.innerHTML = '<div class="empty"><div>صباح الإنجاز ☀️<br>ستظهر هنا مهام الفريق لحظة تسجيلها</div></div>';
+  var items = d.feed.map(function(f){ return { k: 't', ts: f.ts || 0, f: f }; }).concat((d.attEvents || []).map(function(e){ return { k: 'a', ts: e.ts, e: e }; }))
+    .sort(function(a, b){ return b.ts - a.ts; }).slice(0, 14);
+  if (items.some(function(x){ return x.k === 'a'; })){
+    feed.innerHTML = items.map(function(x){
+      if (x.k === 'a'){
+        var e = x.e, key = 'a:' + e.name + e.kind + e.ts, isNew = !FIRST && !SEEN[key]; SEEN[key] = 1;
+        return '<div class="fi att' + (e.kind === 'out' ? ' out' : '') + (isNew ? ' new' : '') + '">' + avatar(e.name) + '<div class="bd"><div class="hd"><b>' + esc(e.name) + '</b><span>' + esc(e.time) + '</span></div>' +
+          '<p>' + (e.kind === 'in' ? '🟢 سجّل حضوره في المكتب' : '👋 سجّل انصرافه') + '</p></div>' + (e.kind === 'in' ? '<span class="sb ' + (/^متأخر/.test(e.status || '') ? 'go' : 'ok') + '">' + esc(/^متأخر/.test(e.status || '') ? 'متأخر' : 'حضور') + '</span>' : '<span class="sb" style="background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)">انصراف</span>') + '</div>';
+      }
+      var f = x.f, key2 = f.row + ':' + f.details.slice(0, 20), isNew2 = !FIRST && !SEEN[key2]; SEEN[key2] = 1;
+      var ok = f.status === 'مكتمل';
+      return '<div class="fi' + (isNew2 ? ' new' : '') + '">' + avatar(f.name) + '<div class="bd"><div class="hd"><b>' + esc(f.name) + '</b><span>' + esc(f.time) + '</span></div>' +
+        '<div class="pj">' + esc(f.project) + (f.category ? ' · ' + esc(f.category) : '') + '</div><p>' + esc(f.details) + '</p></div>' +
+        '<span class="sb ' + (ok ? 'ok' : 'go') + '">' + esc(f.status) + '</span></div>';
+    }).join('');
+  } else if (!d.feed.length) feed.innerHTML = '<div class="empty"><div>صباح الإنجاز ☀️<br>ستظهر هنا مهام الفريق لحظة تسجيلها</div></div>';
   else feed.innerHTML = d.feed.map(function(f){
     var key = f.row + ':' + f.details.slice(0, 20), isNew = !FIRST && !SEEN[key]; SEEN[key] = 1;
     var ok = f.status === 'مكتمل';
@@ -258,10 +284,17 @@ function renderScreen(d){
   FIRST = false;
   $('feedSum').textContent = d.todayTotal ? d.todayTotal + ' اليوم' : '';
   // الفريق
-  var on = 0;
-  $('team').innerHTML = d.team.map(function(t){ if (t.today) on++;
-    return '<div class="tm ' + (t.away ? 'away' : t.today ? 'on' : 'off') + '">' + avatar(t.name).replace('</div>', (t.away ? '<i style="background:#7FB2E8">🌴</i>' : t.today ? '<i>' + t.today + '</i>' : '') + '</div>') + '<small>' + esc(shortName(t.name)) + (t.away ? '<br>إجازة' : '') + '</small></div>'; }).join('');
-  $('teamSum').textContent = on + ' / ' + d.team.length + ' سجّلوا';
+  var inN = 0, hasAtt = d.team.some(function(t){ return t.att; }), nowM = (function(){ var n = new Date(Date.now() + OFFSET); return n.getHours() * 60 + n.getMinutes(); })(),
+      stM = (function(s){ s = String(s || '17:00').split(':'); return +s[0] * 60 + +(s[1] || 0); })(d.attStart);
+  $('team').innerHTML = d.team.map(function(t){
+    var st = t.att || 'none', cls, line = '';
+    if (st === 'in') inN++;
+    if (t.away){ cls = 'away'; line = '<span class="at wait">إجازة</span>'; }
+    else if (st === 'in'){ cls = t.late ? 'on late' : 'on'; line = '<span class="at ' + (t.late ? 'late' : 'in') + '">● ' + hm(t.inT) + '</span>'; }
+    else if (st === 'left'){ cls = 'left'; line = '<span class="at left">انصرف ' + hm(t.outT) + '</span>'; }
+    else { cls = hasAtt && nowM >= stM ? 'absent' : 'off'; line = '<span class="at ' + (nowM >= stM ? 'no' : 'wait') + '">' + (nowM >= stM ? 'لم يحضر' : 'لم يصل') + '</span>'; }
+    return '<div class="tm ' + cls + '">' + avatar(t.name).replace('</div>', (t.away ? '<i style="background:#7FB2E8">🌴</i>' : t.today ? '<i>' + t.today + '</i>' : '') + '</div>') + '<small>' + esc(shortName(t.name)) + line + '</small></div>'; }).join('');
+  $('teamSum').textContent = inN + ' / ' + d.team.length + ' في المكتب';
   // الأسبوع
   var mx = Math.max.apply(null, d.week.map(function(w){ return w.count; }).concat([1]));
   $('week').innerHTML = d.week.map(function(w){ return '<div class="wk' + (w.today ? ' t' : '') + '"><b>' + (w.count || '') + '</b><i style="height:' + (w.count / mx * 70) + '%"></i>' + esc(w.day.replace('ال', '')) + '</div>'; }).join('');
@@ -281,7 +314,7 @@ function buildScreen(){
     '<div class="clock"><b id="clk"></b><div id="dt"></div></div></div>' +
     '<div class="kp" id="kp"></div>' +
     '<div class="grid"><div class="pane"><h3><span>نشاط الفريق اليوم <span class="live"><i></i>مباشر</span></span><span id="feedSum" class="lat"></span></h3><div class="feed" id="feed"></div></div>' +
-    '<div class="side"><div class="pane"><h3>الفريق اليوم <span class="lat" id="teamSum"></span></h3><div class="team" id="team"></div></div>' +
+    '<div class="side"><div class="pane"><h3>الحضور اليوم <span class="lat" id="teamSum"></span></h3><div class="team" id="team"></div></div>' +
     '<div class="row2"><div class="pane"><h3>آخر 7 أيام <span class="lat">Week</span></h3><div class="week" id="week"></div></div><div class="pane"><h3>نجم الشهر <span class="lat">Star</span></h3><div class="star" id="star"></div></div></div>' +
     '<div class="pane"><h3 id="asgTitle"></h3><div class="ls" id="asg"></div></div></div></div>' +
     '<div class="ticker"><span>تُحدَّث تلقائياً كل دقيقة من بوابة المهام</span><span class="lat">نبني بيُسر · Building with ease</span></div>' +
