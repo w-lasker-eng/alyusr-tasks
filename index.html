@@ -776,6 +776,18 @@ html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=da
 .anl .it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
 .anl .it .t{flex:1;color:var(--ink)}.anl .it .t small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .anl .it button{border:1px solid var(--line);background:none;color:var(--red);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+/* ===== التحكم في شاشة المكتب ===== */
+.scm .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.scm .modes button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px}
+.scm .modes button span{font-size:20px}
+.scm .modes button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--card));color:var(--brand)}
+.scm .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:13.5px;color:var(--ink)}
+.scm input,.scm select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:13.5px}
+.scm input{flex:1;min-width:0}
+.scm .now{font-size:12.5px;color:var(--muted);margin:-2px 0 10px}
+.scm .now b{color:var(--ink)}
+.scm .wk{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:13px;color:var(--muted)}
+.scm .wk a{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1020,6 +1032,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card"><div class="cardhead"><h3>شاشة المكتب <span class="lat">Office screen</span></h3></div><div id="scmBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>إعلان للمكتب <span class="lat">Announcement</span></h3></div><p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">يظهر على شاشة المكتب وفي أعلى التطبيق عند كل الفريق</p><div id="annAdm"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card ai">
@@ -2116,7 +2129,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.15';
+var APP_VER = '2026.12.15.2';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2601,11 +2614,11 @@ function startTour(force){
   var done = function(){ uxLS(key, 1); uxLS('ver:' + uxMe(), APP_VER); if (ov.parentNode) ov.remove(); };
   paint(); document.body.appendChild(ov); return true;
 }
-var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
+var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'شاشة المكتب: وضع الاستقبال للزوار، وصفحة «أعمالنا»، وساعات تشغيل تلقائية', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
 function whatsNew(force){
   var key = 'ver:' + uxMe(); if (!force && uxLS(key) === APP_VER) return;
   uxLS(key, APP_VER);
-  sheet('ما الجديد', 'تحديث ' + APP_VER.split('.').reverse().join('/'), '<ul class="ux-list">' + NEWS.map(function(n){ return '<li>' + n + '</li>'; }).join('') + '</ul><button type="button" class="ux-btn" onclick="this.closest(\'.sheet\').remove()">رائع</button>');
+  sheet('ما الجديد', 'تحديث ' + APP_VER.split('.').slice(0, 3).reverse().join('/'), '<ul class="ux-list">' + NEWS.map(function(n){ return '<li>' + n + '</li>'; }).join('') + '</ul><button type="button" class="ux-btn" onclick="this.closest(\'.sheet\').remove()">رائع</button>');
 }
 function afterLogin(){ if (!startTour(false)) setTimeout(function(){ whatsNew(false); }, 600); }
 
@@ -2822,6 +2835,34 @@ function annAdminPaint(list){
   loadAdmin = function(){ _la(); annAdminPaint(); };
   if (typeof NOTIF_TYPES !== 'undefined') NOTIF_TYPES.unshift(['ann', 'إعلانات الإدارة']);
 })();
+
+/* ================= التحكم في شاشة المكتب ================= */
+var SCM_NAMES = { normal: 'الوضع العادي', reception: 'وضع الاستقبال', works: 'أعمالنا' };
+function scmPaint(st){
+  var box = $('scmBox'); if (!box) return;
+  var m = (st.mode && st.mode.mode) || 'normal', sel = m;
+  var until = st.mode && st.mode.until ? new Date(st.mode.until) : null;
+  box.innerHTML = '<div class="scm"><div class="now">الشاشة الآن: <b>' + SCM_NAMES[m] + '</b>' + (until && m !== 'normal' ? ' · تعود للوضع العادي ' + until.getHours() % 12 + ':' + ('0' + until.getMinutes()).slice(-2) + (until.getHours() < 12 ? ' ص' : ' م') : '') + '</div>' +
+    '<div class="modes">' + [['normal', '🖥️'], ['reception', '🤝'], ['works', '🏗️']].map(function(x){ return '<button type="button" data-m="' + x[0] + '" class="' + (x[0] === m ? 'on' : '') + '"><span>' + x[1] + '</span>' + SCM_NAMES[x[0]] + '</button>'; }).join('') + '</div>' +
+    '<div id="scmOpts"><div class="opt"><span style="white-space:nowrap">اسم الضيف</span><input id="scmGuest" placeholder="اختياري — مثل: م. خالد الحربي" maxlength="80" value="' + esc((st.mode && st.mode.guest) || '') + '"></div>' +
+    '<div class="opt"><span>العودة للوضع العادي تلقائياً بعد</span><select id="scmHrs"><option value="1">ساعة</option><option value="2">ساعتين</option><option value="3" selected>3 ساعات</option><option value="6">6 ساعات</option></select></div></div>' +
+    '<button type="button" class="ux-btn" id="scmGo">تطبيق على الشاشة</button>' +
+    '<div class="wk"><span>🏗️ ' + st.works + ' صورة في «أعمالنا» · الشاشة تعمل ' + esc(st.hours.on) + '–' + esc(st.hours.off) + '</span><a href="' + esc(st.folderUrl) + '" target="_blank" rel="noopener">مجلد الصور ↗</a></div></div>';
+  var opts = box.querySelector('#scmOpts');
+  var paintOpts = function(){ opts.style.display = sel === 'normal' ? 'none' : ''; box.querySelector('#scmGuest').parentNode.style.display = sel === 'reception' ? '' : 'none'; };
+  paintOpts();
+  Array.prototype.forEach.call(box.querySelectorAll('.modes button'), function(b){
+    b.onclick = function(){ sel = b.dataset.m; Array.prototype.forEach.call(box.querySelectorAll('.modes button'), function(x){ x.classList.toggle('on', x === b); }); paintOpts(); };
+  });
+  box.querySelector('#scmGo').onclick = function(){
+    var btn = this; btn.disabled = true; btn.textContent = 'جاري التطبيق…';
+    call('setScreenMode', [S.token, { mode: sel, guest: box.querySelector('#scmGuest').value, hours: +box.querySelector('#scmHrs').value }], function(r){
+      scmPaint(r); haptic(); toast('تتحوّل الشاشة إلى «' + SCM_NAMES[sel] + '» خلال ثوانٍ');
+    }, function(e){ btn.disabled = false; btn.textContent = 'تطبيق على الشاشة'; toast(e, true); });
+  };
+}
+function loadScm(){ var b = $('scmBox'); if (!b) return; call('getScreenState', [S.token], scmPaint, function(){ b.innerHTML = '<div class="ux-note">تعذّر تحميل حالة الشاشة.</div>'; }); }
+(function(){ var _la = loadAdmin; loadAdmin = function(){ _la(); loadScm(); }; })();
 
 buildPad();
 S.token = lsGet();

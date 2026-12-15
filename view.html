@@ -192,6 +192,48 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .annfx .box h2{margin:.3em 0 .2em;font-size:1.2em;color:var(--rose);font-weight:600}
 .sc .annfx .box p{margin:0;font-size:2.2em;font-weight:700;line-height:1.5}
 @keyframes fxin{from{opacity:0;transform:scale(1.04)}to{opacity:1}}
+/* ===== أوضاع الشاشة ===== */
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:none;overflow:hidden;color:#fff}
+.ov.on{display:block;-webkit-animation:pgin 1.2s ease both;animation:pgin 1.2s ease both}
+/* خارج الدوام */
+#ovSleep{background:#050002}
+#ovSleep .wrap{position:absolute;text-align:center;opacity:.55;-webkit-transition:top 3s ease,left 3s ease;transition:top 3s ease,left 3s ease;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+#ovSleep .logo{height:3.4em;color:#fff;margin:0 auto 1.2em;display:block}
+#ovSleep b{display:block;font-family:Montserrat,sans-serif;font-weight:300;font-size:5.5em;letter-spacing:.04em;line-height:1}
+#ovSleep small{display:block;margin-top:.8em;font-size:1em;color:rgba(255,255,255,.6)}
+/* الاستقبال */
+#ovRecep{background:#2B000B}
+#ovRecep .bg,#ovWorks .bg{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-position:center;opacity:0;-webkit-transition:opacity 2s ease;transition:opacity 2s ease}
+#ovRecep .bg.on{opacity:.32;-webkit-animation:kb 18s ease-out both;animation:kb 18s ease-out both}
+#ovRecep .shade{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(1200px 800px at 50% 40%,rgba(110,0,27,.35),rgba(20,0,6,.92))}
+#ovRecep .ct{position:absolute;top:0;right:0;bottom:0;left:0;display:-webkit-box;display:flex;-webkit-box-orient:vertical;flex-direction:column;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;text-align:center;padding:4em}
+#ovRecep .logo{height:6.5em;color:#fff;margin-bottom:2.4em}
+#ovRecep h1{margin:0;font-size:3.3em;font-weight:700;line-height:1.35;max-width:24em}
+#ovRecep .gs{margin-top:1.1em;font-size:1.8em;color:#F2C6CE}
+#ovRecep .gs b{color:#fff}
+#ovRecep .ln{width:6em;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#C9707F,transparent);margin:2.2em auto}
+#ovRecep .rtm{font-family:Montserrat,sans-serif;font-size:2.4em;font-weight:500;letter-spacing:.04em}
+#ovRecep .rdt{color:rgba(255,255,255,.7);margin-top:.4em;font-size:1.05em}
+#ovRecep .ft{position:absolute;bottom:2.2em;right:0;left:0;text-align:center;font-size:.95em;color:rgba(255,255,255,.55);letter-spacing:.18em}
+/* أعمالنا */
+#ovWorks{background:#000}
+#ovWorks .bg.on{opacity:1;-webkit-animation:kb 11s ease-out both;animation:kb 11s ease-out both}
+@-webkit-keyframes kb{from{-webkit-transform:scale(1.12)}to{-webkit-transform:scale(1)}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+#ovWorks .grad{position:absolute;right:0;bottom:0;left:0;height:45%;background:linear-gradient(0deg,rgba(20,0,6,.92),rgba(20,0,6,0))}
+#ovWorks .top{position:absolute;top:2em;right:2.4em;left:2.4em;display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:center;align-items:center}
+#ovWorks .top .logo{height:3em;color:#fff;-webkit-filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+#ovWorks .top span{font-size:1.1em;background:rgba(0,0,0,.35);padding:.4em 1em;border-radius:2em;letter-spacing:.08em}
+#ovWorks .cap{position:absolute;right:2.4em;left:2.4em;bottom:2.4em}
+#ovWorks .cap small{display:block;color:#F2C6CE;font-size:1em;letter-spacing:.2em;margin-bottom:.5em}
+#ovWorks .cap h2{margin:0;font-size:3.4em;font-weight:700;line-height:1.2}
+#ovWorks .bar3{display:-webkit-box;display:flex;direction:rtl;margin-top:1.3em}
+#ovWorks .bar3 i{height:4px;-webkit-box-flex:1;flex:1;margin-left:.4em;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+#ovWorks .bar3 i.on:after{content:'';position:absolute;top:0;bottom:0;right:0;background:#fff;-webkit-animation:fill 9s linear both;animation:fill 9s linear both}
+#ovWorks .bar3 i.done{background:rgba(255,255,255,.75)}
+@-webkit-keyframes fill{from{width:0}to{width:100%}}
+@keyframes fill{from{width:0}to{width:100%}}
+#ovWorks .empty3{position:absolute;top:50%;right:0;left:0;-webkit-transform:translateY(-50%);transform:translateY(-50%);text-align:center;font-size:1.5em;color:rgba(255,255,255,.7);line-height:1.8}
 .sc .ticker{display:flex;justify-content:space-between;align-items:center;font-size:.85em;color:rgba(255,255,255,.55)}
 .sc .ticker .lat{font-size:.7em;color:var(--rose)}
 .sc .fs{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#fff;color:var(--brand);border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:700;cursor:pointer;z-index:5;box-shadow:0 .6em 2em rgba(0,0,0,.35)}
@@ -351,6 +393,67 @@ function renderAnn(d){
     $('sc').appendChild(fx); setTimeout(function(){ if (fx.parentNode) fx.remove(); }, 15000);
   });
 }
+var IMG = {}, IMG_Q = {}, SMODE = 'normal', WI = -1, WT = null, RI = -1, RT = null, BGL = { w: 0, r: 0 };
+function minOf(s){ var p = String(s || '').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function screenNow(){ return new Date(Date.now() + OFFSET); }
+function inHours(){
+  var h = (DATA && DATA.hours) || { on: '16:30', off: '22:00' }, n = screenNow(), m = n.getHours() * 60 + n.getMinutes();
+  var a = minOf(h.on), b = minOf(h.off);
+  return a <= b ? (m >= a && m < b) : (m >= a || m < b);
+}
+function loadImg(id, cb){
+  if (IMG[id]) return cb(IMG[id]);
+  if (IMG_Q[id]){ IMG_Q[id].push(cb); return; }
+  IMG_Q[id] = [cb];
+  google.script.run.withSuccessHandler(function(r){ IMG[id] = r.data; var q = IMG_Q[id]; delete IMG_Q[id]; q.forEach(function(f){ f(r.data); }); })
+    .withFailureHandler(function(){ delete IMG_Q[id]; }).getWorkImage(EXTRA.key, id);
+}
+function showBg(pfx, url){
+  var k = pfx === 'w' ? 'w' : 'r', cur = BGL[k], nx = 1 - cur, a = $(pfx + 'bg' + nx), b = $(pfx + 'bg' + cur);
+  a.style.backgroundImage = 'url("' + url + '")'; a.classList.remove('on'); void a.offsetWidth; a.classList.add('on'); b.classList.remove('on'); BGL[k] = nx;
+}
+function worksNext(){
+  var W = (DATA && DATA.works) || [];
+  if (!W.length){ $('wEmpty').classList.remove('hide'); $('wEmpty').innerHTML = 'لا توجد صور بعد<br><small>أضف صور المشاريع في مجلد «أعمال اليسر — شاشة المكتب» على Drive</small>'; $('wCap').textContent = ''; return; }
+  $('wEmpty').classList.add('hide');
+  WI = (WI + 1) % W.length; var w = W[WI];
+  loadImg(w.id, function(u){
+    if (SMODE !== 'works') return;
+    showBg('w', u); $('wCap').textContent = w.name;
+    $('wBar').innerHTML = W.map(function(_, i){ return '<i class="' + (i === WI ? 'on' : i < WI ? 'done' : '') + '"></i>'; }).join('');
+    loadImg(W[(WI + 1) % W.length].id, function(){});
+  });
+}
+function recepNext(){
+  var W = (DATA && DATA.works) || []; if (!W.length) return;
+  RI = (RI + 1) % W.length; loadImg(W[RI].id, function(u){ if (SMODE === 'reception') showBg('r', u); });
+}
+function applyMode(){
+  if (!$('sc')) return;
+  var m = (DATA && DATA.mode && DATA.mode.mode) || 'normal';
+  var eff = m !== 'normal' ? m : (inHours() ? 'normal' : 'sleep');
+  ['Sleep', 'Recep', 'Works'].forEach(function(k){ $('ov' + k).classList.toggle('on', (k === 'Sleep' && eff === 'sleep') || (k === 'Recep' && eff === 'reception') || (k === 'Works' && eff === 'works')); });
+  if (eff === SMODE) return;
+  SMODE = eff; clearInterval(WT); clearInterval(RT); WT = RT = null;
+  if (eff === 'works'){ WI = -1; worksNext(); WT = setInterval(worksNext, 9000); }
+  if (eff === 'reception'){ RI = -1; recepNext(); RT = setInterval(recepNext, 15000); }
+}
+function paintRecep(){
+  if (SMODE !== 'reception') return;
+  var md = DATA.mode || {};
+  $('rWel').textContent = DATA.welcome || 'أهلاً وسهلاً بكم';
+  $('rGuest').innerHTML = md.guest ? 'نرحب بضيفنا الكريم <b>' + esc(md.guest) + '</b>' : '';
+}
+function paintSleep(){
+  if (SMODE !== 'sleep') return;
+  var n = screenNow(), h = n.getHours();
+  $('slpT').textContent = (h % 12 || 12) + ':' + ('0' + n.getMinutes()).slice(-2);
+  if (!paintSleep.t || Date.now() - paintSleep.t > 60000){ paintSleep.t = Date.now(); var w = $('slpW'); w.style.top = (30 + Math.random() * 40) + '%'; w.style.left = (25 + Math.random() * 50) + '%'; }
+}
+function pollMode(){
+  if (!window.google || !google.script || !EXTRA.key) return;
+  google.script.run.withSuccessHandler(function(m){ var old = JSON.stringify(DATA.mode || {}); DATA.mode = m; if (JSON.stringify(m) !== old){ SMODE = ''; applyMode(); paintRecep(); } }).withFailureHandler(function(){}).getScreenMode(EXTRA.key);
+}
 function hm(s){ if (!s) return ''; var p = String(s).split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' ص' : ' م'); }
 function renderScreen(d){
   if (d.error){ $('root').innerHTML = '<div class="err tri"><div>' + LOGO + '<h2>شاشة المكتب</h2><p>' + esc(d.error) + '</p></div></div>'; return; }
@@ -389,7 +492,8 @@ function renderScreen(d){
     return '<div class="fi' + (isNew ? ' new' : '') + '">' + avatar(f.name) + '<div class="bd"><div class="hd"><b>' + esc(f.name) + '</b><span>' + esc(f.time) + '</span></div>' +
       '<div class="pj">' + esc(f.project) + (f.category ? ' · ' + esc(f.category) : '') + '</div><p>' + esc(f.details) + '</p></div>' +
       '<span class="sb ' + (ok ? 'ok' : 'go') + '">' + esc(f.status) + '</span></div>'; }).join('');
-  try { renderPages(d); renderAnn(d); } catch (e) {}
+  DATA = d;
+  try { renderPages(d); renderAnn(d); applyMode(); paintRecep(); } catch (e) {}
   FIRST = false;
   $('feedSum').textContent = d.todayTotal ? d.todayTotal + ' اليوم' : '';
   // الفريق
@@ -429,9 +533,13 @@ function buildScreen(){
     '</div></div>' +
     '<div class="pg" id="pg1"></div><div class="pg" id="pg2"></div></div>' +
     '<div class="ticker"><div class="dots" id="dots"></div><span class="lat">نبني بيُسر · Building with ease</span></div>' +
+    '<div class="ov" id="ovSleep"><div class="wrap" id="slpW">' + LOGO + '<b id="slpT"></b><small>خارج ساعات الدوام</small></div></div>' +
+    '<div class="ov" id="ovRecep"><div class="bg" id="rbg0"></div><div class="bg" id="rbg1"></div><div class="shade"></div><div class="ct">' + LOGO + '<h1 id="rWel"></h1><div class="gs" id="rGuest"></div><div class="ln"></div><div class="rtm" id="rTm"></div><div class="rdt" id="rDt"></div></div><div class="ft">نبني بيُسر · BUILDING WITH EASE</div></div>' +
+    '<div class="ov" id="ovWorks"><div class="bg" id="wbg0"></div><div class="bg" id="wbg1"></div><div class="grad"></div><div class="top">' + LOGO + '<span>أعمالنا · OUR WORK</span></div><div class="cap"><small>من مشاريع اليسر</small><h2 id="wCap"></h2><div class="bar3" id="wBar"></div></div><div class="empty3 hide" id="wEmpty"></div></div>' +
     '<button class="fs" id="fs">ملء الشاشة ⛶</button><div class="stale hide" id="stale">انقطع الاتصال — جارٍ إعادة المحاولة</div></div>';
   $('fs').onclick = function(){ var el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el); this.classList.add('hide'); };
   setTimeout(function(){ var b = $('fs'); if (b) b.classList.add('hide'); }, 20000);
+  setInterval(pollMode, 15000);
   tick(); setInterval(tick, 1000);
 }
 var HIJRI = (function(){ try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day:'numeric', month:'long', year:'numeric' }); } catch(e){ return null; } })();
@@ -442,6 +550,8 @@ function tick(){
   $('clk').innerHTML = h12 + ':' + ('0' + m).slice(-2) + '<i>' + (h < 12 ? 'ص' : 'م') + '</i>';
   $('dt').textContent = GREG.format(n) + (HIJRI ? ' · ' + HIJRI.format(n) : '');
   $('stale').classList.toggle('hide', Date.now() - LAST_OK < 4 * 60000);
+  applyMode(); paintSleep();
+  if (SMODE === 'reception'){ $('rTm').textContent = h12 + ':' + ('0' + m).slice(-2) + (h < 12 ? ' ص' : ' م'); $('rDt').textContent = $('dt').textContent; paintRecep(); }
 }
 function poll(){
   if (!window.google || !google.script) return;
