@@ -756,6 +756,26 @@ html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=da
 .attc .tx{flex:1 1 auto;min-width:0}
 .attc .tx b,.attc .tx small{white-space:normal;word-break:normal}
 .attc .attgo{width:auto!important;flex:0 0 auto;margin:0!important}
+/* ===== الإعلانات ===== */
+#annBar:empty{display:none}
+#annBar{display:flex;flex-direction:column;gap:8px;margin:14px 14px 0}
+.annb{display:flex;align-items:flex-start;gap:10px;border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--brand) 9%,var(--card));border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);animation:annIn .5s ease}
+.annb.important{background:color-mix(in srgb,#F59E0B 12%,var(--card));border-color:color-mix(in srgb,#F59E0B 40%,transparent)}
+.annb.celebrate{background:color-mix(in srgb,var(--ok) 12%,var(--card));border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.annb .ic{font-size:20px;line-height:1.3}
+.annb .tx{flex:1;min-width:0;font-size:14px;color:var(--ink);line-height:1.65;font-weight:600}
+.annb .tx small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.annb .x{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px;min-height:auto}
+@keyframes annIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.anf textarea{width:100%;min-height:78px;resize:vertical}
+.anf .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.anf .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.anf .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.anf .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 12px;font-size:13.5px;color:var(--ink)}
+.anf select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 10px;font:inherit}
+.anl .it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.anl .it .t{flex:1;color:var(--ink)}.anl .it .t small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.anl .it button{border:1px solid var(--line);background:none;color:var(--red);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -875,6 +895,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     </div>
 
     <!-- تسجيل -->
+    <div id="annBar"></div>
     <div id="tab-new">
       <div class="awaybar hide" id="awayBar"></div>
       <div class="sect ux-col1 hide" id="attSect"><div class="card attc" id="attCard"></div><div style="text-align:center;margin-top:6px"><button type="button" class="hist" id="attHist" style="background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline">سجل حضوري</button></div></div>
@@ -999,6 +1020,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card"><div class="cardhead"><h3>إعلان للمكتب <span class="lat">Announcement</span></h3></div><p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">يظهر على شاشة المكتب وفي أعلى التطبيق عند كل الفريق</p><div id="annAdm"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card ai">
         <div class="glow"></div>
@@ -2094,7 +2116,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.14';
+var APP_VER = '2026.12.15';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2579,7 +2601,7 @@ function startTour(force){
   var done = function(){ uxLS(key, 1); uxLS('ver:' + uxMe(), APP_VER); if (ov.parentNode) ov.remove(); };
   paint(); document.body.appendChild(ov); return true;
 }
-var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
+var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
 function whatsNew(force){
   var key = 'ver:' + uxMe(); if (!force && uxLS(key) === APP_VER) return;
   uxLS(key, APP_VER);
@@ -2751,6 +2773,54 @@ function setOfficeHere(btn){
   var h = $('attHist'); if (h) h.onclick = attHistory;
   var o = $('attOffice'); if (o) o.onclick = function(){ setOfficeHere(o); };
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && S.dash) attPaint(); });
+})();
+
+/* ================= إعلانات المكتب ================= */
+var ANN_IC2 = { info: '📢', important: '⚠️', celebrate: '🎉' }, ANN_LV = { info: 'عام', important: 'مهم', celebrate: 'تهنئة' };
+function annUntil(a){ var d = new Date(a.until), t = new Date(); return d.toDateString() === t.toDateString() ? 'حتى نهاية اليوم' : 'حتى ' + d.getDate() + '/' + (d.getMonth() + 1); }
+function annPaint(){
+  var box = $('annBar'), d = S.dash; if (!box || !d) return;
+  var hid = uxLS('annHide') || {}, list = (d.ann || []).filter(function(a){ return !hid[a.id]; });
+  box.innerHTML = '';
+  list.forEach(function(a){
+    var el = document.createElement('div'); el.className = 'annb ' + a.level;
+    el.innerHTML = '<span class="ic">' + (ANN_IC2[a.level] || '📢') + '</span><div class="tx"></div><button type="button" class="x" aria-label="إخفاء الإعلان">×</button>';
+    el.querySelector('.tx').textContent = a.text;
+    var sm = document.createElement('small'); sm.textContent = a.by + ' · ' + annUntil(a); el.querySelector('.tx').appendChild(sm);
+    el.querySelector('.x').onclick = function(){ var h = uxLS('annHide') || {}; h[a.id] = 1; uxLS('annHide', h); el.remove(); };
+    box.appendChild(el);
+  });
+}
+function annAdminPaint(list){
+  var box = $('annAdm'); if (!box) return;
+  var L = list || (S.dash && S.dash.ann) || [];
+  var lv = 'info';
+  box.innerHTML = '<div class="anf"><textarea class="field" id="anText" maxlength="220" placeholder="مثال: اجتماع الفريق غداً الساعة 6 مساءً في قاعة الاجتماعات"></textarea>' +
+    '<div class="row" id="anLv">' + Object.keys(ANN_LV).map(function(k){ return '<button type="button" class="chip' + (k === lv ? ' on' : '') + '" data-v="' + k + '">' + ANN_IC2[k] + ' ' + ANN_LV[k] + '</button>'; }).join('') + '</div>' +
+    '<div class="opt"><span>مدة الظهور</span><select id="anSpan"><option value="today">حتى نهاية اليوم</option><option value="1">يوم واحد</option><option value="3">3 أيام</option><option value="7">أسبوع</option></select></div>' +
+    '<div class="opt"><span>إشعار على جوالات الفريق</span><button type="button" class="ux-sw on" id="anPush" role="switch" aria-checked="true"></button></div>' +
+    '<button type="button" class="ux-btn" id="anSend">نشر الإعلان</button></div>' +
+    (L.length ? '<div class="anl" style="margin-top:12px">' + L.map(function(a){ return '<div class="it"><span>' + (ANN_IC2[a.level] || '📢') + '</span><div class="t">' + esc(a.text) + '<small>' + esc(annUntil(a)) + '</small></div><button type="button" data-id="' + esc(a.id) + '">إيقاف</button></div>'; }).join('') + '</div>' : '');
+  Array.prototype.forEach.call(box.querySelectorAll('#anLv .chip'), function(b){ b.onclick = function(){ lv = b.dataset.v; Array.prototype.forEach.call(box.querySelectorAll('#anLv .chip'), function(x){ x.classList.toggle('on', x === b); }); }; });
+  var sw = box.querySelector('#anPush'); sw.onclick = function(){ sw.classList.toggle('on'); sw.setAttribute('aria-checked', sw.classList.contains('on')); };
+  box.querySelector('#anSend').onclick = function(){
+    var text = box.querySelector('#anText').value.trim(); if (!text){ box.querySelector('#anText').focus(); return toast('اكتب نص الإعلان', true); }
+    var sp = box.querySelector('#anSpan').value, btn = this; btn.disabled = true; btn.textContent = 'جاري النشر…';
+    call('postAnnouncement', [S.token, { text: text, level: lv, span: sp === 'today' ? 'today' : '', days: +sp || 1, push: sw.classList.contains('on') }], function(r){
+      S.dash.ann = r.ann; annPaint(); annAdminPaint(r.ann); haptic();
+      toast('نُشر الإعلان على شاشة المكتب' + (r.sent ? ' وأُرسل إشعار إلى ' + r.sent + ' من الفريق' : ''));
+    }, function(m){ btn.disabled = false; btn.textContent = 'نشر الإعلان'; toast(m, true); });
+  };
+  Array.prototype.forEach.call(box.querySelectorAll('.anl button'), function(b){
+    b.onclick = function(){ b.disabled = true; call('deleteAnnouncement', [S.token, b.dataset.id], function(r){ S.dash.ann = r.ann; annPaint(); annAdminPaint(r.ann); toast('أُوقف الإعلان'); }); };
+  });
+}
+(function(){
+  var _ra = renderAll;
+  renderAll = function(d, first){ _ra(d, first); try { annPaint(); } catch (e) {} };
+  var _la = loadAdmin;
+  loadAdmin = function(){ _la(); annAdminPaint(); };
+  if (typeof NOTIF_TYPES !== 'undefined') NOTIF_TYPES.unshift(['ann', 'إعلانات الإدارة']);
 })();
 
 buildPad();

@@ -68,7 +68,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.prog{flex-direction:column;text-align:center}.cl h1{font-size:23px}.steps div{font-size:9px}}
 
 /* ================= شاشة المكتب ================= */
-.sc{height:100vh;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#8A1530 0,transparent 60%),linear-gradient(160deg,#2B000B,#4A0012 45%,#2B000B);color:#fff;font-size:clamp(12px,1.05vw,22px);display:grid;grid-template-rows:auto auto 1fr auto;gap:1.1em;padding:1.6em 2em}
+.sc{height:100vh;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#8A1530 0,transparent 60%),linear-gradient(160deg,#2B000B,#4A0012 45%,#2B000B);color:#fff;font-size:clamp(12px,1.05vw,22px);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:1.1em;padding:1.6em 2em}
 .sc .bar{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .sc .brand{display:flex;align-items:center;gap:1.1em}
 .sc .brand .logo{height:3.2em;color:#fff}
@@ -139,6 +139,57 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .li:last-child{border-bottom:0}
 .sc .li span{color:rgba(255,255,255,.6);white-space:nowrap;font-size:.92em}
 .sc .li .late{color:#FF9B8F;font-weight:700}
+.sc .pages{position:relative;min-height:0}
+.sc .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(1.2em);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s .9s}
+.sc .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.sc .pg.grid{display:grid}
+.sc .dots{display:flex;gap:.5em;align-items:center}
+.sc .dots i{width:.55em;height:.55em;border-radius:1em;background:rgba(255,255,255,.25);transition:all .5s}
+.sc .dots i.on{width:2.2em;background:var(--rose)}
+.sc .dots b{font-weight:600;font-size:.95em;color:rgba(255,255,255,.75);margin-inline-start:.5em}
+/* صفحة المشاريع */
+.sc .pjg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1.1em;height:100%}
+.sc .pjc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:1.4em;padding:1.2em 1.3em;display:flex;flex-direction:column;gap:.7em;min-height:0;overflow:hidden;position:relative}
+.sc .pjc:first-child{background:linear-gradient(150deg,rgba(201,112,127,.28),rgba(255,255,255,.05));border-color:rgba(201,112,127,.4)}
+.sc .pjc h4{margin:0;font-size:1.25em;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc .pjc .rk{position:absolute;left:1em;top:.9em;font-family:Montserrat,sans-serif;font-weight:700;font-size:1.6em;color:rgba(255,255,255,.14)}
+.sc .pjc .nums{display:flex;gap:1.2em;color:rgba(255,255,255,.7);font-size:.9em}
+.sc .pjc .nums b{display:block;color:#fff;font-size:1.7em;font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;font-weight:600;line-height:1.1}
+.sc .pjc .bar2{height:.6em;border-radius:1em;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto}
+.sc .pjc .bar2 i{display:block;height:100%;border-radius:1em;background:linear-gradient(90deg,#3DDC84,#9BF0C0)}
+.sc .pjc .ft{display:flex;justify-content:space-between;align-items:center;font-size:.82em;color:rgba(255,255,255,.6)}
+.sc .pjc .ppl{display:flex}.sc .pjc .ppl .av{width:2.1em;height:2.1em;font-size:.78em;margin-inline-start:-.5em;border:2px solid #4A0012}
+.sc .pjc .ppl .av:first-child{margin-inline-start:0}
+.sc .pjc .op{background:rgba(255,179,71,.18);color:#FFD08A;border-radius:1em;padding:.2em .7em;font-weight:600}
+/* صفحة المواعيد */
+.sc .dlw{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;height:100%;min-height:0}
+.sc .dl{display:flex;flex-direction:column;gap:.7em;overflow:hidden}
+.sc .dli{display:flex;align-items:center;gap:1em;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:1.1em;padding:.8em 1em}
+.sc .dli .dd{width:4.4em;flex:none;text-align:center;border-radius:.9em;padding:.45em 0;background:rgba(255,255,255,.08)}
+.sc .dli .dd b{display:block;font-family:Montserrat,'IBM Plex Sans Arabic',sans-serif;font-size:1.7em;line-height:1}
+.sc .dli .dd small{font-size:.72em;color:rgba(255,255,255,.7)}
+.sc .dli.late .dd{background:rgba(255,107,107,.22);color:#FF9B8F}
+.sc .dli.soon .dd{background:rgba(255,179,71,.2);color:#FFD08A}
+.sc .dli.ok .dd{background:rgba(61,220,132,.14);color:#9BF0C0}
+.sc .dli .bd{flex:1;min-width:0}.sc .dli .bd b{display:block;font-size:1.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .dli .bd p{margin:.2em 0 0;color:rgba(255,255,255,.65);font-size:.88em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .dli .av{width:2.6em;height:2.6em;font-size:.9em;flex:none}
+.sc .empty2{height:100%;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.6);font-size:1.2em}
+/* الإعلانات */
+.sc .ann{display:flex;align-items:center;gap:1em;border-radius:1.2em;padding:.8em 1.3em;background:linear-gradient(90deg,rgba(201,112,127,.35),rgba(201,112,127,.12));border:1px solid rgba(201,112,127,.45);overflow:hidden}
+.sc .ann.important{background:linear-gradient(90deg,rgba(255,179,71,.32),rgba(255,179,71,.08));border-color:rgba(255,179,71,.55)}
+.sc .ann.celebrate{background:linear-gradient(90deg,rgba(61,220,132,.28),rgba(61,220,132,.06));border-color:rgba(61,220,132,.45)}
+.sc .ann .ic{font-size:1.8em;flex:none;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+.sc .ann .tx{flex:1;min-width:0;font-size:1.3em;font-weight:600;line-height:1.5}
+.sc .ann .tx small{display:block;font-size:.6em;font-weight:400;color:rgba(255,255,255,.65)}
+.sc .ann .more{flex:none;font-size:.8em;color:rgba(255,255,255,.7)}
+.sc .annfx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,0,6,.82);backdrop-filter:blur(8px);animation:fxin .6s ease}
+.sc .annfx .box{max-width:70vw;text-align:center;padding:2.5em 3em;border-radius:2em;background:linear-gradient(150deg,#8A1530,#4A0012);border:1px solid rgba(255,255,255,.15);box-shadow:0 2em 6em rgba(0,0,0,.5)}
+.sc .annfx .box .ic{font-size:4em}
+.sc .annfx .box h2{margin:.3em 0 .2em;font-size:1.2em;color:var(--rose);font-weight:600}
+.sc .annfx .box p{margin:0;font-size:2.2em;font-weight:700;line-height:1.5}
+@keyframes fxin{from{opacity:0;transform:scale(1.04)}to{opacity:1}}
 .sc .ticker{display:flex;justify-content:space-between;align-items:center;font-size:.85em;color:rgba(255,255,255,.55)}
 .sc .ticker .lat{font-size:.7em;color:var(--rose)}
 .sc .fs{position:fixed;top:1em;left:50%;transform:translateX(-50%);background:#fff;color:var(--brand);border:0;border-radius:999px;padding:.6em 1.4em;font:inherit;font-weight:700;cursor:pointer;z-index:5;box-shadow:0 .6em 2em rgba(0,0,0,.35)}
@@ -243,6 +294,61 @@ function renderClient(d){
 
 /* ================= شاشة المكتب ================= */
 var SEEN = {}, FIRST = true, OFFSET = 0, LAST_OK = Date.now();
+var PAGE = 0, PAGES = [0], PT = null, ANN_SEEN = {};
+var PAGE_NAMES = ['الرئيسية', 'مشاريع الشهر', 'مواعيد التسليم'];
+function daysTxt(n){ return n === 0 ? 'اليوم' : n === 1 ? 'غداً' : n === 2 ? 'بعد يومين' : n <= 10 ? 'بعد ' + n + ' أيام' : 'بعد ' + n + ' يوماً'; }
+function renderPages(d){
+  // المشاريع
+  var pj = d.projects || [];
+  $('pg1').innerHTML = pj.length ? '<div class="pjg">' + pj.map(function(p, i){
+    return '<div class="pjc"><span class="rk">' + (i + 1) + '</span><h4>' + esc(p.name) + '</h4>' +
+      '<div class="nums"><div><b>' + p.total + '</b>مهمة هذا الشهر</div><div><b>' + p.pct + '%</b>مكتملة</div></div>' +
+      '<div class="bar2"><i style="width:' + Math.max(3, p.pct) + '%"></i></div>' +
+      '<div class="ft"><div class="ppl">' + p.people.map(function(n){ return avatar(n); }).join('') + '</div>' +
+      (p.open ? '<span class="op">' + p.open + ' مسندة مفتوحة</span>' : '<span>آخر نشاط ' + dmy(p.last) + '</span>') + '</div></div>';
+  }).join('') + '</div>' : '<div class="empty2">لا توجد مشاريع مسجّلة هذا الشهر بعد</div>';
+  // المواعيد
+  var dl = d.deadlines || [];
+  var item = function(a){
+    var c = a.overdue ? 'late' : a.daysLeft <= 2 ? 'soon' : 'ok';
+    return '<div class="dli ' + c + '"><div class="dd">' + (a.overdue ? '<b>!</b><small>متأخرة</small>' : a.daysLeft === 0 ? '<b style="font-size:1.15em;line-height:1.5">اليوم</b>' : a.daysLeft === 1 ? '<b style="font-size:1.15em;line-height:1.5">غداً</b>' : '<b>' + a.daysLeft + '</b><small>أيام</small>') + '</div>' +
+      '<div class="bd"><b>' + esc(a.project || a.title) + '</b><p>' + esc(a.title || '') + ' · ' + (a.overdue ? 'كان موعدها ' + dmy(a.due) : daysTxt(a.daysLeft) + ' · ' + dmy(a.due)) + '</p></div>' + avatar(a.to) + '</div>';
+  };
+  var half = Math.ceil(dl.length / 2);
+  $('pg2').innerHTML = dl.length ? '<div class="dlw"><div class="pane"><h3>' + (dl.some(function(a){ return a.overdue; }) ? 'متأخرة وعاجلة' : 'الأقرب موعداً') + ' <span class="lat">Deadlines</span></h3><div class="dl">' + dl.slice(0, half).map(item).join('') + '</div></div>' +
+    '<div class="pane"><h3>التالي <span class="lat">' + dl.length + ' مهمة مسندة</span></h3><div class="dl">' + dl.slice(half).map(item).join('') + '</div></div></div>'
+    : '<div class="empty2">لا توجد مواعيد تسليم خلال الأسبوعين القادمين ✓</div>';
+  PAGES = [0]; if (pj.length) PAGES.push(1); if (dl.length) PAGES.push(2);
+  if (PAGES.indexOf(PAGE) === -1) showPage(0);
+  paintDots();
+  var sec = d.rotate === undefined ? 30 : d.rotate;
+  if (PT){ clearInterval(PT); PT = null; }
+  if (sec > 0 && PAGES.length > 1) PT = setInterval(function(){ var i = PAGES.indexOf(PAGE); showPage(PAGES[(i + 1) % PAGES.length]); }, Math.max(10, sec) * 1000);
+}
+function showPage(n){
+  PAGE = n;
+  [0, 1, 2].forEach(function(i){ var el = $('pg' + i); if (el) el.classList.toggle('on', i === n); });
+  paintDots();
+}
+function paintDots(){
+  var el = $('dots'); if (!el) return;
+  el.innerHTML = PAGES.length > 1 ? PAGES.map(function(i){ return '<i class="' + (i === PAGE ? 'on' : '') + '"></i>'; }).join('') + '<b>' + PAGE_NAMES[PAGE] + '</b>' : '<span>تُحدَّث تلقائياً كل دقيقة من بوابة المهام</span>';
+}
+var ANN_IC = { info: '📢', important: '⚠️', celebrate: '🎉' };
+function renderAnn(d){
+  var el = $('ann'), list = d.ann || [];
+  if (!list.length){ el.classList.add('hide'); return; }
+  var a = list[0];
+  el.className = 'ann ' + a.level;
+  el.innerHTML = '<span class="ic">' + (ANN_IC[a.level] || '📢') + '</span><div class="tx">' + esc(a.text) + '<small>' + esc(a.by) + '</small></div>' + (list.length > 1 ? '<span class="more">+' + (list.length - 1) + ' إعلان</span>' : '');
+  list.forEach(function(x){
+    if (ANN_SEEN[x.id]) return; ANN_SEEN[x.id] = 1;
+    if (FIRST) return;
+    var fx = document.createElement('div'); fx.className = 'annfx';
+    fx.innerHTML = '<div class="box"><div class="ic">' + (ANN_IC[x.level] || '📢') + '</div><h2>إعلان جديد من الإدارة</h2><p>' + esc(x.text) + '</p></div>';
+    $('sc').appendChild(fx); setTimeout(function(){ if (fx.parentNode) fx.remove(); }, 15000);
+  });
+}
 function hm(s){ if (!s) return ''; var p = String(s).split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' ص' : ' م'); }
 function renderScreen(d){
   if (d.error){ $('root').innerHTML = '<div class="err tri"><div>' + LOGO + '<h2>شاشة المكتب</h2><p>' + esc(d.error) + '</p></div></div>'; return; }
@@ -281,6 +387,7 @@ function renderScreen(d){
     return '<div class="fi' + (isNew ? ' new' : '') + '">' + avatar(f.name) + '<div class="bd"><div class="hd"><b>' + esc(f.name) + '</b><span>' + esc(f.time) + '</span></div>' +
       '<div class="pj">' + esc(f.project) + (f.category ? ' · ' + esc(f.category) : '') + '</div><p>' + esc(f.details) + '</p></div>' +
       '<span class="sb ' + (ok ? 'ok' : 'go') + '">' + esc(f.status) + '</span></div>'; }).join('');
+  try { renderPages(d); renderAnn(d); } catch (e) {}
   FIRST = false;
   $('feedSum').textContent = d.todayTotal ? d.todayTotal + ' اليوم' : '';
   // الفريق
@@ -312,12 +419,14 @@ function buildScreen(){
   $('root').innerHTML = '<div class="sc tri" id="sc">' +
     '<div class="bar"><div class="brand">' + LOGO + '<span class="sep"></span><div><b>' + esc(DATA.office || 'مكتب اليسر') + '</b><span class="lat">Office live board</span></div></div>' +
     '<div class="clock"><b id="clk"></b><div id="dt"></div></div></div>' +
+    '<div class="ann hide" id="ann"></div>' +
     '<div class="kp" id="kp"></div>' +
-    '<div class="grid"><div class="pane"><h3><span>نشاط الفريق اليوم <span class="live"><i></i>مباشر</span></span><span id="feedSum" class="lat"></span></h3><div class="feed" id="feed"></div></div>' +
+    '<div class="pages" id="pages"><div class="pg grid on" id="pg0"><div class="pane"><h3><span>نشاط الفريق اليوم <span class="live"><i></i>مباشر</span></span><span id="feedSum" class="lat"></span></h3><div class="feed" id="feed"></div></div>' +
     '<div class="side"><div class="pane"><h3>الحضور اليوم <span class="lat" id="teamSum"></span></h3><div class="team" id="team"></div></div>' +
     '<div class="row2"><div class="pane"><h3>آخر 7 أيام <span class="lat">Week</span></h3><div class="week" id="week"></div></div><div class="pane"><h3>نجم الشهر <span class="lat">Star</span></h3><div class="star" id="star"></div></div></div>' +
     '<div class="pane"><h3 id="asgTitle"></h3><div class="ls" id="asg"></div></div></div></div>' +
-    '<div class="ticker"><span>تُحدَّث تلقائياً كل دقيقة من بوابة المهام</span><span class="lat">نبني بيُسر · Building with ease</span></div>' +
+    '<div class="pg" id="pg1"></div><div class="pg" id="pg2"></div></div>' +
+    '<div class="ticker"><div class="dots" id="dots"></div><span class="lat">نبني بيُسر · Building with ease</span></div>' +
     '<button class="fs" id="fs">ملء الشاشة ⛶</button><div class="stale hide" id="stale">انقطع الاتصال — جارٍ إعادة المحاولة</div></div>';
   $('fs').onclick = function(){ var el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el); this.classList.add('hide'); };
   setTimeout(function(){ var b = $('fs'); if (b) b.classList.add('hide'); }, 20000);
