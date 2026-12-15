@@ -394,7 +394,7 @@ function renderAnn(d){
   });
 }
 var IMG = {}, IMG_Q = {}, SMODE = 'normal', WI = -1, WT = null, RI = -1, RT = null, BGL = { w: 0, r: 0 };
-function minOf(s){ var p = String(s || '').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function minOf(s){ var m = /(\d{1,2}):(\d{2})/.exec(String(s || '')); return m ? (+m[1]) * 60 + (+m[2]) : 0; }
 function screenNow(){ return new Date(Date.now() + OFFSET); }
 function inHours(){
   var h = (DATA && DATA.hours) || { on: '16:30', off: '22:00' }, n = screenNow(), m = n.getHours() * 60 + n.getMinutes();
