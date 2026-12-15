@@ -107,7 +107,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .sb{font-size:.72em;border-radius:999px;padding:.15em .7em;font-weight:600;white-space:nowrap}
 .sc .sb.ok{background:rgba(61,220,132,.16);color:#7EE2A8}.sc .sb.go{background:rgba(255,190,90,.16);color:#FFD08A}
 .sc .empty{flex:1;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.5);font-size:1.05em;line-height:1.8}
-.sc .side{display:grid;grid-template-rows:auto auto 1fr;gap:1.1em;min-height:0}
+.sc .side{display:grid;grid-template-rows:auto 1fr;gap:1.1em;min-height:0}
 .sc .team{display:flex;justify-content:space-between;gap:.5em}
 .sc .tm{text-align:center;flex:1}
 .sc .tm .av{width:3.4em;height:3.4em;margin:0 auto .4em;font-size:1.05em;position:relative;border:2px solid transparent}
@@ -124,8 +124,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .fi.att{background:rgba(61,220,132,.06);border-color:rgba(61,220,132,.18)}
 .sc .fi.att.out{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
 .sc .fi.att p{color:rgba(255,255,255,.75)}
-.sc .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em}
-.sc .week{display:flex;align-items:flex-end;gap:.5em;height:6.5em}
+.sc .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;min-height:0}
+.sc .week{display:flex;align-items:flex-end;gap:.5em;height:auto;flex:1;min-height:6.5em}
 .sc .wk{flex:1;text-align:center;font-size:.7em;color:rgba(255,255,255,.6);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .sc .wk i{display:block;border-radius:.4em .4em .15em .15em;background:rgba(201,112,127,.55);margin-bottom:.4em;min-height:.25em;transition:height 1s}
 .sc .wk.t i{background:linear-gradient(var(--rose),#fff)}.sc .wk.t{color:#fff;font-weight:700}
@@ -139,10 +139,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .li:last-child{border-bottom:0}
 .sc .li span{color:rgba(255,255,255,.6);white-space:nowrap;font-size:.92em}
 .sc .li .late{color:#FF9B8F;font-weight:700}
-.sc .pages{position:relative;min-height:0}
-.sc .pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(1.2em);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s .9s}
-.sc .pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.sc .pg.grid{display:grid}
+.sc .pages{position:relative;min-height:0;height:100%;overflow:hidden}
+.sc .pg{display:none;height:100%;min-height:0;overflow:hidden}
+.sc .pg.on{display:block;-webkit-animation:pgin .8s ease both;animation:pgin .8s ease both}
+.sc .pg.grid.on{display:grid;display:-ms-grid}
+@-webkit-keyframes pgin{from{opacity:0;-webkit-transform:translateY(1em)}to{opacity:1;-webkit-transform:none}}
+@keyframes pgin{from{opacity:0;transform:translateY(1em)}to{opacity:1;transform:none}}
 .sc .dots{display:flex;gap:.5em;align-items:center}
 .sc .dots i{width:.55em;height:.55em;border-radius:1em;background:rgba(255,255,255,.25);transition:all .5s}
 .sc .dots i.on{width:2.2em;background:var(--rose)}
@@ -412,8 +414,8 @@ function renderScreen(d){
   var ls = d.assigned.map(function(a){
     var due = !a.due ? 'بدون موعد' : a.overdue ? '<span class="late">متأخرة</span>' : a.daysLeft === 0 ? 'اليوم' : a.daysLeft === 1 ? 'غداً' : dmy(a.due);
     return '<div class="li"><div><b>' + esc(shortName(a.to)) + '</b> · ' + esc(a.project) + '</div><span>' + due + '</span></div>'; });
-  $('asg').innerHTML = ls.length ? ls.join('') : d.month.projects.map(function(p){ return '<div class="li"><div>' + esc(p.name) + '</div><span>' + p.total + ' · ' + p.done + ' مكتملة</span></div>'; }).join('');
-  $('asgTitle').innerHTML = ls.length ? 'المهام المسندة <span class="lat">Due</span>' : 'أبرز مشاريع الشهر <span class="lat">Projects</span>';
+  if ($('asg')) $('asg').innerHTML = ls.length ? ls.join('') : d.month.projects.map(function(p){ return '<div class="li"><div>' + esc(p.name) + '</div><span>' + p.total + ' · ' + p.done + ' مكتملة</span></div>'; }).join('');
+  if ($('asgTitle')) $('asgTitle').innerHTML = ls.length ? 'المهام المسندة <span class="lat">Due</span>' : 'أبرز مشاريع الشهر <span class="lat">Projects</span>';
 }
 function buildScreen(){
   $('root').innerHTML = '<div class="sc tri" id="sc">' +
@@ -424,7 +426,7 @@ function buildScreen(){
     '<div class="pages" id="pages"><div class="pg grid on" id="pg0"><div class="pane"><h3><span>نشاط الفريق اليوم <span class="live"><i></i>مباشر</span></span><span id="feedSum" class="lat"></span></h3><div class="feed" id="feed"></div></div>' +
     '<div class="side"><div class="pane"><h3>الحضور اليوم <span class="lat" id="teamSum"></span></h3><div class="team" id="team"></div></div>' +
     '<div class="row2"><div class="pane"><h3>آخر 7 أيام <span class="lat">Week</span></h3><div class="week" id="week"></div></div><div class="pane"><h3>نجم الشهر <span class="lat">Star</span></h3><div class="star" id="star"></div></div></div>' +
-    '<div class="pane"><h3 id="asgTitle"></h3><div class="ls" id="asg"></div></div></div></div>' +
+    '</div></div>' +
     '<div class="pg" id="pg1"></div><div class="pg" id="pg2"></div></div>' +
     '<div class="ticker"><div class="dots" id="dots"></div><span class="lat">نبني بيُسر · Building with ease</span></div>' +
     '<button class="fs" id="fs">ملء الشاشة ⛶</button><div class="stale hide" id="stale">انقطع الاتصال — جارٍ إعادة المحاولة</div></div>';
