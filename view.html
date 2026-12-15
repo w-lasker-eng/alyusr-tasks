@@ -320,7 +320,7 @@ function renderPages(d){
   $('pg2').innerHTML = dl.length ? '<div class="dlw"><div class="pane"><h3>' + (dl.some(function(a){ return a.overdue; }) ? 'متأخرة وعاجلة' : 'الأقرب موعداً') + ' <span class="lat">Deadlines</span></h3><div class="dl">' + dl.slice(0, half).map(item).join('') + '</div></div>' +
     '<div class="pane"><h3>التالي <span class="lat">' + dl.length + ' مهمة مسندة</span></h3><div class="dl">' + dl.slice(half).map(item).join('') + '</div></div></div>'
     : '<div class="empty2">لا توجد مواعيد تسليم خلال الأسبوعين القادمين ✓</div>';
-  PAGES = [0]; if (pj.length) PAGES.push(1); if (dl.length) PAGES.push(2);
+  PAGES = [0]; if (pj.length) PAGES.push(1); // صفحة مواعيد التسليم أُلغيت بطلب الإدارة
   if (PAGES.indexOf(PAGE) === -1) showPage(0);
   paintDots();
   var sec = d.rotate === undefined ? 30 : d.rotate;
