@@ -857,6 +857,81 @@ html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=da
 .jd-row .nm{flex:1;min-width:0}.jd-row .nm b{display:block;font-size:13.5px;color:var(--ink)}.jd-row .nm small{color:var(--muted);font-size:11.5px}
 .jd-row input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 8px;font:inherit;font-size:13px}
 #anvBar:empty{display:none!important}
+
+/* ===== قسم المالية ===== */
+.fnhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fnhead h3{margin:0;flex:1;min-width:140px}
+.fnrole{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--mint);color:var(--brand)}
+.fnlink{font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.fntabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin:12px 0 2px;scrollbar-width:none}
+.fntabs::-webkit-scrollbar{display:none}
+.fntabs button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;position:relative}
+.fntabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fntabs button i{font-style:normal;font-size:10.5px;background:var(--red);color:#fff;border-radius:999px;padding:1px 6px;margin-inline-start:5px}
+.fnkpi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.fnkpi{grid-template-columns:repeat(3,1fr)}}
+.fnkpi .k{background:var(--bg);border-radius:16px;padding:12px 14px;border:1px solid var(--line);text-align:start;font:inherit;color:var(--ink);cursor:pointer}
+.fnkpi .k b{display:block;font-size:19px;font-weight:800;letter-spacing:-.3px;direction:ltr;text-align:right}
+.fnkpi .k span{font-size:12px;color:var(--muted)}
+.fnkpi .k small{display:block;font-size:11.5px;margin-top:2px;color:var(--red);font-weight:600}
+.fnkpi .k.warn{border-color:#F2C4C9;background:#FFF5F6}
+html[data-theme=dark] .fnkpi .k.warn{background:#2a1216;border-color:#5a2028}
+.fnbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.fnbar .field{flex:1;min-width:150px;padding:9px 12px;border-radius:12px}
+.fnbar .add{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px}
+.fnbar .ghost{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:600;font-size:12.5px}
+.fnchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+.fnchips::-webkit-scrollbar{display:none}
+.fnchips button{flex:none;border:0;background:var(--bg);color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}
+.fnchips button.on{background:var(--mint);color:var(--brand)}
+.fnl{display:flex;flex-direction:column;gap:8px}
+.fnr{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card);text-align:start;width:100%;font:inherit;color:var(--ink)}
+button.fnr{cursor:pointer}
+.fnr .m{flex:1;min-width:0}
+.fnr .m b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fnr .m small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.55}
+.fnr .v{text-align:left;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.fnr .v b{font-size:14px;direction:ltr;white-space:nowrap}
+.fnr .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fnr .acts button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+.fnr .acts .ok{border-color:#1E8E57;color:#1E8E57}.fnr .acts .no{border-color:#B42318;color:#B42318}.fnr .acts .pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.fb{font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.fb-g{background:#E7F6EC;color:#1E7B45}.fb-a{background:#FEF3E2;color:#B54708}.fb-r{background:#FDE7E9;color:#B42318}.fb-b{background:#EAF2FB;color:#2F6FB3}.fb-n{background:#EEF2F6;color:#475467}.fb-p{background:var(--mint);color:var(--brand)}
+html[data-theme=dark] .fb-g{background:#123524;color:#7BE0A4}html[data-theme=dark] .fb-a{background:#3a2a10;color:#F5C26B}html[data-theme=dark] .fb-r{background:#3b1418;color:#F7A3AA}html[data-theme=dark] .fb-b{background:#13263a;color:#8DBDF0}html[data-theme=dark] .fb-n{background:#262b33;color:#C2CAD4}
+.fnempty{text-align:center;color:var(--muted);font-size:13px;padding:22px 10px;border:1.5px dashed var(--line);border-radius:14px}
+.fnsec{font-size:13px;font-weight:800;margin:16px 0 8px;color:var(--ink)}
+.fnf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fnf label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.fnf label.w{grid-column:1/-1}
+.fnf .field{padding:10px 12px;border-radius:12px;font-size:14px}
+.fnf textarea.field{min-height:64px}
+.fntot{grid-column:1/-1;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between}
+.fntot b{direction:ltr}
+.fnbtns{display:flex;gap:8px;margin-top:14px}
+.fnbtns .btn{padding:11px}
+.fnhint{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.7;margin:-2px 0 0}
+.fnrep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fnrep div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.fnrep b{display:block;font-size:16px;direction:ltr}.fnrep span{font-size:11.5px;color:var(--muted)}
+.fnbars .r{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:6px 0}
+.fnbars .r span{width:96px;flex:none;color:var(--muted)}
+.fnbars .r i{height:10px;border-radius:6px;background:linear-gradient(90deg,#C9707F,#6E001B);display:block;min-width:3px}
+.fnbars .r b{direction:ltr;font-size:12px;margin-inline-start:auto}
+.fntbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.fntbl th,.fntbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.fntbl td.n{direction:ltr;text-align:left;white-space:nowrap}
+.fnwrap{overflow-x:auto}
+/* بطاقة المهندس: العروض الفنية */
+.ofc{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.ofc .t{display:flex;gap:8px;align-items:flex-start}
+.ofc .t .m{flex:1;min-width:0}.ofc .t b{font-size:14px;display:block}.ofc .t small{font-size:12px;color:var(--muted)}
+.ofc .sts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.ofc .sts button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600}
+.ofc .sts button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ofc .field{padding:9px 12px;border-radius:12px;font-size:13px;margin-top:6px}
+.ofc .sv{margin-top:8px;border:0;background:var(--brand);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12.5px}
+
+.nav .in.n8 button{font-size:10px;padding:9px 0}.nav .in.n8 button svg{width:18px;height:18px}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1033,6 +1108,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- مهامي -->
     <div id="tab-open" class="hide">
+      <div class="sect hide" id="ofSect"><div class="card"><div class="cardhead"><h3>عروض فنية مسندة إليك <span class="lat">Proposals</span></h3><span id="ofCount"></span></div><p class="ux-note" style="margin:-4px 0 10px">أنت مسؤول عن الجزء الفني فقط — حدّث حالته وأرفق الملف، وتصل المحاسبة إشعاراً عند الجاهزية.</p><div id="ofList"></div></div></div>
       <div class="sect hide" id="asgSect"><div class="card"><div class="cardhead"><h3>مهام مسندة إليك <span class="lat">Assigned</span></h3><span id="asgCount"></span></div><div id="asgList"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>مهامك المفتوحة <span class="lat">Open</span></h3><span>حدّث حالتها بلمسة</span></div><div id="openList"></div></div></div>
     </div>
@@ -1101,6 +1177,13 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     </div>
 
     <!-- الإدارة (للمدير فقط) -->
+    <div id="tab-fin" class="hide">
+      <div class="sect"><div class="card">
+        <div class="fnhead"><h3>المالية <span class="lat">Finance</span></h3><span class="fnrole" id="fnRole"></span><a class="fnlink" id="fnFile" href="#" target="_blank" rel="noopener">📂 ملف المالية</a></div>
+        <div class="fntabs" id="fnTabs"><button type="button" data-v="sum">الملخص</button><button type="button" data-v="inv">الفواتير</button><button type="button" data-v="pay">المدفوعات</button><button type="button" data-v="iae">تدقيق الإيسته</button><button type="button" data-v="off">العروض</button><button type="button" data-v="rep">التقارير</button></div>
+        <div id="fnBody"><div class="skel"><i></i><i></i><i></i></div></div>
+      </div></div>
+    </div>
     <div id="tab-admin" class="hide">
       <div class="sect"><div class="card"><div class="cardhead"><h3>تواريخ الانضمام لليسر <span class="lat">Join dates</span></h3></div><div id="jdBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>يسر · Gemini <span class="lat">AI</span></h3></div><div id="gmBox"><div class="skel"><i></i></div></div></div></div>
@@ -1206,6 +1289,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     <button data-tab="garden"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c-4 0-6-2.5-6-6 3.5 0 6 2 6 6z"/><path d="M12 13c4 0 6-2.5 6-6-3.5 0-6 2-6 6z"/><circle cx="12" cy="6" r="2.5"/><path d="M7 21h10"/></svg>الحديقة</button>
     <button data-tab="city"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4l6 3v14"/><path d="M16 21v-9l4 2v7"/><path d="M13 9v.01M13 12v.01M13 15v.01"/></svg>الحي</button>
     <button data-tab="admin" class="hide" id="navAdmin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg>الإدارة</button>
+    <button data-tab="fin" class="hide" id="navFin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/><path d="M7 6V4.5h10V6"/></svg>المالية</button>
   </div></nav>
 </section>
 
@@ -2201,7 +2285,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.16.4';
+var APP_VER = '2026.12.16.5';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2595,7 +2679,7 @@ function openShortcuts(){
 }
 
 /* ---------- صفحة «تفضيلاتي» ---------- */
-var NOTIF_TYPES = [['assign', 'مهمة مسندة لي'], ['remind', 'تذكير من المدير'], ['due', 'اقتراب موعد التسليم'], ['late', 'مهمة متأخرة'], ['comment', 'تعليق جديد'], ['done', 'إنجاز مهمة أسندتها', 1], ['summary', 'الملخص اليومي', 1], ['leave', 'الإجازات'], ['clash', 'تعارض إجازة مع موعد', 1], ['feedback', 'ملاحظات الفريق', 1]];
+var NOTIF_TYPES = [['assign', 'مهمة مسندة لي'], ['remind', 'تذكير من المدير'], ['due', 'اقتراب موعد التسليم'], ['late', 'مهمة متأخرة'], ['comment', 'تعليق جديد'], ['done', 'إنجاز مهمة أسندتها', 1], ['summary', 'الملخص اليومي', 1], ['leave', 'الإجازات'], ['clash', 'تعارض إجازة مع موعد', 1], ['feedback', 'ملاحظات الفريق', 1], ['fin', 'المالية والعروض']];
 function openPrefs(){
   var p = prefs(), d = S.dash || {}, mgr = !!d.isManager;
   var seg = function(k, opts){ return '<div class="ux-seg" data-k="' + k + '">' + opts.map(function(o){ return '<button type="button" data-v="' + o[0] + '" class="' + (String(p[k]) === String(o[0]) ? 'on' : '') + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
@@ -3104,6 +3188,341 @@ function loadJd(){ var b = $('jdBox'); if (!b) return; call('getJoinDates', [S.t
 (function(){
   var _ra = renderAll; renderAll = function(d, first){ _ra(d, first); try { anvPaint(); } catch (e) {} };
   var _la = loadAdmin; loadAdmin = function(){ _la(); loadJd(); };
+})();
+
+
+/* ================= قسم المالية ================= */
+var FN = { d: null, view: 'sum', f: {}, busy: false };
+var FN_ROLE = { accountant: 'المحاسبة', manager: 'الإدارة', auditor: 'المدقق' };
+function fnMoney(n){ n = Number(n) || 0; return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ر.س'; }
+function fnDate(s){ if (!s) return '—'; var p = String(s).split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) + '/' + p[0] : s; }
+function fnToday(){ var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+function fnBadge(s){
+  var c = { 'مدفوعة': 'g', 'معتمد': 'g', 'مطابق': 'b', 'فائز': 'g', 'مكتمل': 'g', 'مدفوعة جزئياً': 'b', 'صادرة': 'p', 'مُرسل': 'b', 'جاهز للمراجعة': 'b',
+    'متأخرة': 'r', 'مرفوض': 'r', 'خاسر': 'r', 'بانتظار الاعتماد': 'a', 'بانتظار التدقيق': 'a', 'عليه ملاحظة': 'a', 'مراجعة': 'a', 'قيد الإعداد': 'a',
+    'مسودة': 'n', 'ملغاة': 'n', 'ملغى': 'n', 'لم يبدأ': 'n' }[s] || 'n';
+  return '<span class="fb fb-' + c + '">' + esc(s || '—') + '</span>';
+}
+function fnOpts(list, cur){ return list.map(function(x){ return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
+function fnDl(id, list){ return '<datalist id="' + id + '">' + (list || []).map(function(x){ return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; }
+function fnUniq(arr){ var o = {}, out = []; arr.forEach(function(x){ x = String(x || '').trim(); if (x && !o[x]){ o[x] = 1; out.push(x); } }); return out; }
+function fnClients(){ var d = FN.d || {}; return fnUniq([].concat((d.invoices || []).map(function(i){ return i.client; }), (d.offers || []).map(function(o){ return o.client; }), (d.payments || []).filter(function(p){ return p.kind === 'مقبوض'; }).map(function(p){ return p.party; }))); }
+function fnProjects(){ return fnUniq([].concat((S.dash && S.dash.projects) || [], ((FN.d || {}).invoices || []).map(function(i){ return i.project; }))); }
+
+function fnLoad(silent){
+  var box = $('fnBody'); if (!box) return;
+  if (!silent && !FN.d) box.innerHTML = '<div class="skel"><i></i><i></i><i></i></div>';
+  call('getFinance', [S.token], function(d){ FN.d = d; fnPaint(); }, function(m){ box.innerHTML = '<div class="fnempty">' + esc(m) + '</div>'; });
+}
+function fnSet(d){ FN.d = d; fnPaint(); }
+function fnPaint(){
+  var d = FN.d; if (!d) return;
+  $('fnRole').textContent = FN_ROLE[d.role] || '';
+  $('fnFile').href = d.fileUrl;
+  var cnt = { sum: 0, inv: d.sum.overdue, pay: d.canApprove ? d.sum.pendingAppr : 0, iae: d.canAudit ? d.sum.iaePending + (d.canFinal ? d.sum.iaeToApprove : 0) : 0, off: d.sum.offersSoon, rep: 0 };
+  Array.prototype.forEach.call(document.querySelectorAll('#fnTabs button'), function(b){
+    b.classList.toggle('on', b.dataset.v === FN.view);
+    var n = cnt[b.dataset.v]; b.innerHTML = b.dataset.l + (n ? '<i>' + n + '</i>' : ''); if (b.dataset.v === FN.view){ var tb = $('fnTabs'); tb.scrollLeft = b.offsetLeft - tb.clientWidth + b.offsetWidth + 20 < 0 ? b.offsetLeft - 20 : tb.scrollLeft; try { b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {} }
+  });
+  ({ sum: fnSum, inv: fnInv, pay: fnPay, iae: fnIae, off: fnOff, rep: fnRep })[FN.view]();
+}
+function fnGo(v){ FN.view = v; FN.f = {}; fnPaint(); }
+
+/* ---------- الملخص ---------- */
+function fnSum(){
+  var d = FN.d, s = d.sum, h = '';
+  h += '<div class="fnkpi">' +
+    '<button class="k" type="button" onclick="fnGo(\'inv\')"><b>' + fnMoney(s.outstanding) + '</b><span>مستحقات لم تُحصَّل</span></button>' +
+    '<button class="k' + (s.overdue ? ' warn' : '') + '" type="button" onclick="FN.view=\'inv\';FN.f={st:\'متأخرة\'};fnPaint()"><b>' + s.overdue + '</b><span>فواتير متأخرة</span>' + (s.overdue ? '<small>' + fnMoney(s.overdueAmt) + '</small>' : '') + '</button>' +
+    '<button class="k" type="button" onclick="FN.view=\'pay\';FN.f={k:\'مقبوض\'};fnPaint()"><b>' + fnMoney(s.inMonth) + '</b><span>مقبوضات هذا الشهر</span></button>' +
+    '<button class="k" type="button" onclick="FN.view=\'pay\';FN.f={k:\'مصروف\'};fnPaint()"><b>' + fnMoney(s.outMonth) + '</b><span>مصروفات هذا الشهر</span></button>' +
+    '<button class="k' + (s.offersSoon ? ' warn' : '') + '" type="button" onclick="fnGo(\'off\')"><b>' + s.offersOpen + '</b><span>عروض قيد الإعداد</span>' + (s.offersSoon ? '<small>' + s.offersSoon + ' تسليمها خلال 3 أيام</small>' : '') + '</button>' +
+    '<button class="k' + (s.iaePending ? ' warn' : '') + '" type="button" onclick="fnGo(\'iae\')"><b>' + s.iaePending + '</b><span>بنود إيسته بانتظار التدقيق</span></button>' +
+  '</div>';
+  var todo = [];
+  if (d.canApprove) d.payments.filter(function(p){ return p.appr === 'بانتظار الاعتماد'; }).forEach(function(p){ todo.push(fnPayRow(p)); });
+  if (d.canFinal) d.iaeste.filter(function(x){ return x.status === 'مطابق'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
+  if (d.canAudit && !d.canFinal) d.iaeste.filter(function(x){ return x.status === 'بانتظار التدقيق'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
+  if (d.role === 'accountant') d.iaeste.filter(function(x){ return x.status === 'عليه ملاحظة' || x.status === 'مرفوض'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
+  d.invoices.filter(function(i){ return i.status === 'متأخرة'; }).slice(0, 5).forEach(function(i){ todo.push(fnInvRow(i)); });
+  d.offers.filter(function(o){ return (o.stage === 'قيد الإعداد' || o.stage === 'مراجعة') && o.daysLeft != null && o.daysLeft <= 3; }).forEach(function(o){ todo.push(fnOffRow(o)); });
+  h += '<div class="fnsec">يحتاج انتباهك</div>' + (todo.length ? '<div class="fnl">' + todo.join('') + '</div>' : '<div class="fnempty">لا شيء معلّق الآن ✓</div>');
+  h += '<div class="fnsec">إضافة سريعة</div><div class="fnbar">' +
+    '<button class="ghost" type="button" onclick="fnInvForm()">🧾 فاتورة</button><button class="ghost" type="button" onclick="fnPayForm({kind:\'مقبوض\'})">⬇️ تحصيل</button>' +
+    '<button class="ghost" type="button" onclick="fnPayForm({kind:\'مصروف\'})">⬆️ مصروف</button><button class="ghost" type="button" onclick="fnIaeForm()">🎓 بند إيسته</button>' +
+    '<button class="ghost" type="button" onclick="fnOffForm()">📐 عرض</button></div>';
+  if (d.canFinal) h += '<p class="ux-note">حدّ الاعتماد: مصروفات المحاسبة فوق <b>' + fnMoney(d.limit) + '</b> تحتاج اعتمادك. <a href="#" onclick="fnLimit();return false">تغيير</a></p>';
+  else if (d.role === 'accountant') h += '<p class="ux-note">المصروف فوق ' + fnMoney(d.limit) + ' يُرسَل للمدير للاعتماد تلقائياً.</p>';
+  $('fnBody').innerHTML = h;
+}
+function fnLimit(){
+  var ov = sheet('حدّ اعتماد المصروفات', 'أي مصروف تسجّله المحاسبة فوق هذا المبلغ ينتظر اعتماد المدير أو المدقق.',
+    '<div class="fnf"><label class="w">المبلغ (ر.س)<input class="field" id="fnLim" type="number" min="0" value="' + FN.d.limit + '"></label></div><div class="fnbtns"><button class="btn pri" id="fnLimS" type="button">حفظ</button></div>');
+  ov.querySelector('#fnLimS').onclick = function(){ fnSave('setFinLimit', [S.token, ov.querySelector('#fnLim').value], ov, 'تم تحديث الحد'); };
+}
+function fnSave(fn, args, ov, msg, btn){
+  if (FN.busy) return; FN.busy = true;
+  var b = btn || (ov && ov.querySelector('.btn.pri')); if (b){ b.disabled = true; b.dataset.t = b.textContent; b.textContent = 'جاري الحفظ…'; }
+  call(fn, args, function(d){ FN.busy = false; if (ov) ov.close(); fnSet(d); toast(msg || 'تم الحفظ ✓'); },
+    function(m){ FN.busy = false; if (b){ b.disabled = false; b.textContent = b.dataset.t; } toast(m, true); });
+}
+function fnFilterBar(chips, key, ph, addHtml){
+  var f = FN.f;
+  return '<div class="fnbar"><input class="field" type="search" id="fnQ" placeholder="' + ph + '" value="' + esc(f.q || '') + '">' + addHtml + '</div>' +
+    '<div class="fnchips">' + chips.map(function(c){ return '<button type="button" class="' + ((f[key] || '') === c[0] ? 'on' : '') + '" onclick="FN.f.' + key + '=\'' + c[0] + '\';fnPaint()">' + c[1] + '</button>'; }).join('') + '</div><div class="fnl" id="fnList"></div>';
+}
+function fnBindQ(render){ var q = $('fnQ'); if (q) q.oninput = function(){ FN.f.q = q.value; render(); }; render(); }
+function fnMatch(o, fields){ var q = (FN.f.q || '').trim(); if (!q) return true; return fields.some(function(k){ return String(o[k] || '').indexOf(q) !== -1; }); }
+
+/* ---------- الفواتير ---------- */
+function fnInvRow(i){
+  return '<button class="fnr" type="button" onclick="fnInvForm(\'' + i.id + '\')"><div class="m"><b>' + esc(i.client) + (i.project ? ' · ' + esc(i.project) : '') + '</b><small>' + esc(i.no) + ' · ' + fnDate(i.date) +
+    (i.due ? ' · الاستحقاق ' + fnDate(i.due) : '') + (i.paid > 0 && i.remaining > 0 ? ' · المتبقي ' + fnMoney(i.remaining) : '') + '</small></div><div class="v"><b>' + fnMoney(i.total) + '</b>' + fnBadge(i.status) + '</div></button>';
+}
+function fnInv(){
+  var chips = [['', 'الكل'], ['صادرة', 'صادرة'], ['متأخرة', 'متأخرة'], ['مدفوعة جزئياً', 'جزئياً'], ['مدفوعة', 'مدفوعة'], ['مسودة', 'مسودة'], ['ملغاة', 'ملغاة']];
+  $('fnBody').innerHTML = fnFilterBar(chips, 'st', 'ابحث بالعميل أو المشروع أو الرقم', '<button class="add" type="button" onclick="fnInvForm()">+ فاتورة</button>');
+  fnBindQ(function(){
+    var ls = FN.d.invoices.filter(function(i){ return (!FN.f.st || i.status === FN.f.st) && fnMatch(i, ['client', 'project', 'no', 'desc']); });
+    var tot = ls.reduce(function(a, i){ return a + (i.status === 'ملغاة' ? 0 : i.remaining); }, 0);
+    $('fnList').innerHTML = ls.length ? '<p class="ux-note" style="margin:0 0 2px">' + ls.length + ' فاتورة · المتبقي ' + fnMoney(tot) + '</p>' + ls.map(fnInvRow).join('') : '<div class="fnempty">لا توجد فواتير' + (FN.f.st || FN.f.q ? ' مطابقة' : ' بعد — أضف أول فاتورة') + '</div>';
+  });
+}
+function fnInvForm(id){
+  var i = id ? FN.d.invoices.filter(function(x){ return x.id === id; })[0] : null;
+  i = i || { date: fnToday(), vatPct: 15, manual: 'صادرة' };
+  var ov = sheet(id ? 'فاتورة ' + i.no : 'فاتورة جديدة', id ? 'أنشأتها ' + esc(i.by || '') + (i.edited ? ' · آخر تعديل ' + esc(i.edited) : '') : 'الرقم يُولَّد تلقائياً. الفاتورة الإلكترونية الرسمية تصدر من برنامج المحاسبة — هنا للمتابعة.',
+    '<div class="fnf">' +
+    '<label class="w">العميل<input class="field" id="fi_client" list="fnDlC" value="' + esc(i.client || '') + '" autocomplete="off">' + fnDl('fnDlC', fnClients()) + '</label>' +
+    '<label>المشروع<input class="field" id="fi_project" list="fnDlP" value="' + esc(i.project || '') + '" autocomplete="off">' + fnDl('fnDlP', fnProjects()) + '</label>' +
+    '<label>رقم الفاتورة<input class="field" id="fi_no" value="' + esc(i.no || '') + '" placeholder="تلقائي"></label>' +
+    '<label class="w">الوصف<input class="field" id="fi_desc" value="' + esc(i.desc || '') + '" placeholder="مثال: الدفعة الثانية — التصميم المعماري"></label>' +
+    '<label>المبلغ قبل الضريبة<input class="field" id="fi_net" type="number" step="0.01" min="0" inputmode="decimal" value="' + (i.net || '') + '"></label>' +
+    '<label>الضريبة %<input class="field" id="fi_vat" type="number" step="0.01" min="0" value="' + (i.vatPct != null ? i.vatPct : 15) + '"></label>' +
+    '<div class="fntot"><span>الإجمالي شامل الضريبة</span><b id="fi_tot">—</b></div>' +
+    '<label>تاريخ الإصدار<input class="field" id="fi_date" type="date" value="' + esc(i.date || '') + '"></label>' +
+    '<label>تاريخ الاستحقاق<input class="field" id="fi_due" type="date" value="' + esc(i.due || '') + '"></label>' +
+    '<label>الحالة<select class="field" id="fi_manual">' + fnOpts(['صادرة', 'مسودة', 'ملغاة'], i.manual || 'صادرة') + '</select></label>' +
+    '<label>رابط ملف الفاتورة<input class="field" id="fi_link" type="url" dir="ltr" value="' + esc(i.link || '') + '" placeholder="https://drive.google.com/…"></label>' +
+    '<label class="w">ملاحظات<textarea class="field" id="fi_notes">' + esc(i.notes || '') + '</textarea></label>' +
+    (id ? '<p class="fnhint">المدفوع ' + fnMoney(i.paid) + ' · المتبقي ' + fnMoney(i.remaining) + ' — حالة «مدفوعة/متأخرة» تُحسب تلقائياً من التحصيلات وتاريخ الاستحقاق.</p>' : '') +
+    '</div><div class="fnbtns"><button class="btn pri" type="button" id="fi_save">حفظ</button>' + (id && i.remaining > 0 && i.status !== 'ملغاة' ? '<button class="btn sec" type="button" id="fi_pay">⬇️ تسجيل تحصيل</button>' : '') + '</div>');
+  var q = function(k){ return ov.querySelector('#fi_' + k); };
+  var tot = function(){ var n = +q('net').value || 0, p = +q('vat').value || 0; q('tot').textContent = fnMoney(Math.round(n * (100 + p)) / 100); };
+  q('net').oninput = tot; q('vat').oninput = tot; tot();
+  q('save').onclick = function(){
+    fnSave('saveInvoice', [S.token, { id: id || '', client: q('client').value, project: q('project').value, no: q('no').value, desc: q('desc').value, net: q('net').value, vatPct: q('vat').value,
+      date: q('date').value, due: q('due').value, manual: q('manual').value, link: q('link').value, notes: q('notes').value }], ov, id ? 'تم تحديث الفاتورة ✓' : 'أُضيفت الفاتورة ✓');
+  };
+  if (q('pay')) q('pay').onclick = function(){ ov.close(); fnPayForm({ kind: 'مقبوض', party: i.client, project: i.project, inv: i.no, amount: i.remaining }); };
+}
+
+/* ---------- المدفوعات ---------- */
+function fnPayRow(p){
+  var d = FN.d, pend = p.appr === 'بانتظار الاعتماد';
+  return '<div class="fnr"><div class="m" onclick="fnPayForm(\'' + p.id + '\')" style="cursor:pointer"><b>' + (p.kind === 'مقبوض' ? '⬇️ ' : '⬆️ ') + esc(p.party) + '</b><small>' + esc(p.cat || '') + ' · ' + fnDate(p.date) + ' · ' + esc(p.method || '') +
+    (p.inv ? ' · ' + esc(p.inv) : '') + (p.project ? ' · ' + esc(p.project) : '') + (pend ? ' · سجّلتها ' + esc(p.by) : '') + '</small>' +
+    (pend && d.canApprove ? '<div class="acts"><button class="ok" type="button" onclick="event.stopPropagation();fnAppr(\'' + p.id + '\',1,this)">✓ اعتماد</button><button class="no" type="button" onclick="event.stopPropagation();fnAppr(\'' + p.id + '\',0,this)">رفض</button></div>' : '') +
+    '</div><div class="v"><b style="color:' + (p.kind === 'مقبوض' ? 'var(--ok)' : 'var(--ink)') + '">' + (p.kind === 'مقبوض' ? '+' : '−') + fnMoney(p.amount) + '</b>' + (p.kind === 'مصروف' || p.appr !== 'معتمد' ? fnBadge(p.appr) : '') + '</div></div>';
+}
+function fnAppr(id, ok, btn){ fnSave('approvePayment', [S.token, id, !!ok], null, ok ? 'اعتُمد المصروف ✓' : 'رُفض المصروف', btn); }
+function fnPay(){
+  var chips = [['', 'الكل'], ['مقبوض', 'المقبوضات'], ['مصروف', 'المصروفات'], ['بانتظار الاعتماد', 'بانتظار الاعتماد']];
+  $('fnBody').innerHTML = fnFilterBar(chips, 'k', 'ابحث بالطرف أو المشروع أو المرجع', '<button class="add" type="button" onclick="fnPayForm({kind:\'مقبوض\'})">+ تحصيل</button><button class="add" type="button" onclick="fnPayForm({kind:\'مصروف\'})">+ مصروف</button>');
+  fnBindQ(function(){
+    var k = FN.f.k || '';
+    var ls = FN.d.payments.filter(function(p){ return (!k || p.kind === k || p.appr === k) && fnMatch(p, ['party', 'project', 'ref', 'inv', 'cat', 'notes']); });
+    var tin = 0, tout = 0; ls.forEach(function(p){ if (p.appr === 'مرفوض' || p.appr === 'بانتظار الاعتماد') return; if (p.kind === 'مقبوض') tin += p.amount; else tout += p.amount; });
+    $('fnList').innerHTML = ls.length ? '<p class="ux-note" style="margin:0 0 2px">مقبوض ' + fnMoney(tin) + ' · مصروف ' + fnMoney(tout) + '</p>' + ls.map(fnPayRow).join('') : '<div class="fnempty">لا توجد حركات' + (k || FN.f.q ? ' مطابقة' : ' بعد') + '</div>';
+  });
+}
+function fnPayForm(x){
+  var d = FN.d, p = typeof x === 'string' ? d.payments.filter(function(y){ return y.id === x; })[0] : null, id = p ? p.id : '';
+  p = p || Object.assign({ date: fnToday(), method: 'تحويل بنكي' }, x || {});
+  var inc = p.kind === 'مقبوض';
+  var openInv = d.invoices.filter(function(i){ return (i.remaining > 0 && i.status !== 'ملغاة' && i.status !== 'مسودة') || i.no === p.inv; });
+  var locked = id && p.appr === 'معتمد' && p.kind === 'مصروف' && d.role === 'accountant' && p.amount > d.limit;
+  var ov = sheet(id ? (inc ? 'تحصيل' : 'مصروف') + ' — ' + esc(p.party) : inc ? 'تسجيل تحصيل من عميل' : 'تسجيل مصروف',
+    id ? 'سجّلها ' + esc(p.by || '') + (p.apprBy ? ' · الاعتماد: ' + esc(p.apprBy) : '') + (p.edited ? ' · آخر تعديل ' + esc(p.edited) : '') : (inc ? 'اربطه بالفاتورة لتتحدث حالتها تلقائياً.' : (d.role === 'accountant' ? 'المصروف فوق ' + fnMoney(d.limit) + ' يُرسَل للمدير للاعتماد.' : '')),
+    '<div class="fnf">' +
+    '<label>النوع<select class="field" id="fp_kind">' + fnOpts(['مقبوض', 'مصروف'], p.kind || 'مصروف') + '</select></label>' +
+    '<label>التاريخ<input class="field" id="fp_date" type="date" value="' + esc(p.date || '') + '"></label>' +
+    '<label class="w"><span id="fp_pl">' + (inc ? 'العميل' : 'الجهة المستفيدة') + '</span><input class="field" id="fp_party" list="fnDlC2" value="' + esc(p.party || '') + '" autocomplete="off">' + fnDl('fnDlC2', fnClients()) + '</label>' +
+    '<label class="w" id="fp_invw"' + (inc ? '' : ' style="display:none"') + '>الفاتورة المرتبطة<select class="field" id="fp_inv"><option value="">— بدون —</option>' +
+      openInv.map(function(i){ return '<option value="' + esc(i.no) + '"' + (i.no === p.inv ? ' selected' : '') + '>' + esc(i.no + ' · ' + i.client + ' · متبقٍ ' + fnMoney(i.remaining)) + '</option>'; }).join('') + '</select></label>' +
+    '<label>المبلغ (ر.س)<input class="field" id="fp_amount" type="number" step="0.01" min="0" inputmode="decimal" value="' + (p.amount || '') + '"></label>' +
+    '<label>التصنيف<select class="field" id="fp_cat">' + fnOpts(d.lists.cats, p.cat || (inc ? 'تحصيل من عميل' : 'أخرى')) + '</select></label>' +
+    '<label>طريقة الدفع<select class="field" id="fp_method">' + fnOpts(d.lists.methods, p.method) + '</select></label>' +
+    '<label>المرجع / رقم الحوالة<input class="field" id="fp_ref" value="' + esc(p.ref || '') + '"></label>' +
+    '<label>المشروع<input class="field" id="fp_project" list="fnDlP2" value="' + esc(p.project || '') + '" autocomplete="off">' + fnDl('fnDlP2', fnProjects()) + '</label>' +
+    '<label>رابط الإيصال<input class="field" id="fp_link" type="url" dir="ltr" value="' + esc(p.link || '') + '" placeholder="https://…"></label>' +
+    '<label class="w">ملاحظات<textarea class="field" id="fp_notes">' + esc(p.notes || '') + '</textarea></label>' +
+    (locked ? '<p class="fnhint">⛔ هذا المصروف معتمد — تعديله يحتاج المدير.</p>' : '') +
+    '</div><div class="fnbtns"><button class="btn pri" type="button"' + (locked ? ' disabled' : '') + '>حفظ</button></div>');
+  var q = function(k){ return ov.querySelector('#fp_' + k); };
+  q('kind').onchange = function(){ var i = q('kind').value === 'مقبوض'; q('invw').style.display = i ? '' : 'none'; q('pl').textContent = i ? 'العميل' : 'الجهة المستفيدة'; if (i) q('cat').value = 'تحصيل من عميل'; else if (q('cat').value === 'تحصيل من عميل') q('cat').value = 'أخرى'; };
+  q('inv').onchange = function(){ var i = openInv.filter(function(x){ return x.no === q('inv').value; })[0]; if (i){ if (!q('party').value) q('party').value = i.client; if (!q('project').value) q('project').value = i.project || ''; if (!q('amount').value) q('amount').value = i.remaining; } };
+  ov.querySelector('.btn.pri').onclick = function(){
+    fnSave('savePayment', [S.token, { id: id, kind: q('kind').value, date: q('date').value, party: q('party').value, inv: q('inv').value, amount: q('amount').value, cat: q('cat').value,
+      method: q('method').value, ref: q('ref').value, project: q('project').value, link: q('link').value, notes: q('notes').value }], ov);
+  };
+}
+
+/* ---------- تدقيق الإيسته ---------- */
+function fnIaeRow(x){
+  var d = FN.d, acts = '';
+  if (d.canAudit && (x.status === 'بانتظار التدقيق' || x.status === 'عليه ملاحظة' || x.status === 'مرفوض'))
+    acts += '<button class="ok" type="button" onclick="fnAudit(\'' + x.id + '\',\'مطابق\',this)">✓ مطابق</button><button type="button" onclick="fnAuditNote(\'' + x.id + '\',\'عليه ملاحظة\')">📝 ملاحظة</button><button class="no" type="button" onclick="fnAuditNote(\'' + x.id + '\',\'مرفوض\')">رفض</button>';
+  if (d.canFinal && x.status === 'مطابق') acts += '<button class="pri" type="button" onclick="fnAudit(\'' + x.id + '\',\'معتمد\',this)">اعتماد نهائي</button>';
+  return '<div class="fnr"><div class="m"><b>' + esc(x.trainee) + ' · ' + esc(x.item) + '</b><small>' + fnDate(x.date) + (x.org ? ' · ' + esc(x.org) : '') + (x.doc ? ' · مستند ' + esc(x.doc) : '') +
+    (x.auditBy ? ' · دقّقه ' + esc(x.auditBy) : '') + (x.apprBy ? ' · اعتمده ' + esc(x.apprBy) : '') + '</small>' +
+    (x.note ? '<small style="color:var(--amber);font-weight:600">📝 ' + esc(x.note) + '</small>' : '') + (acts ? '<div class="acts">' + acts + '</div>' : '') +
+    '</div><div class="v"><b>' + fnMoney(x.amount) + '</b>' + fnBadge(x.status) + (x.status !== 'معتمد' && (d.role === 'accountant' || d.canFinal) ? '<a href="#" style="font-size:11.5px;color:var(--brand)" onclick="fnIaeForm(\'' + x.id + '\');return false">تعديل</a>' : '') + '</div></div>';
+}
+function fnAudit(id, st, btn){ fnSave('auditIaeste', [S.token, id, st, null], null, st === 'معتمد' ? 'اعتُمد البند ✓' : 'تم التدقيق ✓', btn); }
+function fnAuditNote(id, st){
+  var x = FN.d.iaeste.filter(function(y){ return y.id === id; })[0];
+  var ov = sheet(st === 'مرفوض' ? 'رفض البند' : 'ملاحظة على البند', esc(x.trainee + ' · ' + x.item + ' · ' + fnMoney(x.amount)),
+    '<div class="fnf"><label class="w">الملاحظة (تصل للمحاسبة)<textarea class="field" id="fa_n">' + esc(x.note || '') + '</textarea></label></div><div class="fnbtns"><button class="btn pri" type="button">' + (st === 'مرفوض' ? 'رفض' : 'إرسال الملاحظة') + '</button></div>');
+  ov.querySelector('.btn.pri').onclick = function(){ var n = ov.querySelector('#fa_n').value.trim(); if (!n) return toast('اكتب الملاحظة', true); fnSave('auditIaeste', [S.token, id, st, n], ov, 'أُرسلت ✓'); };
+}
+function fnIae(){
+  var chips = [['', 'الكل']].concat(FN.d.lists.iaeSt.map(function(s){ return [s, s]; }));
+  $('fnBody').innerHTML = fnFilterBar(chips, 'st', 'ابحث بالمتدرب أو الجهة أو المستند', '<button class="add" type="button" onclick="fnIaeForm()">+ بند</button><button class="ghost" type="button" onclick="fnIaeImport()">📋 لصق من Excel</button>') +
+    '<p class="ux-note">المسار: المحاسبة تُدخل البنود ← المدقق يراجعها (مطابق / ملاحظة / رفض) ← المدير يعتمدها نهائياً.</p>';
+  fnBindQ(function(){
+    var ls = FN.d.iaeste.filter(function(x){ return (!FN.f.st || x.status === FN.f.st) && fnMatch(x, ['trainee', 'org', 'doc', 'item', 'note']); });
+    var tot = ls.reduce(function(a, x){ return a + (x.status === 'مرفوض' ? 0 : x.amount); }, 0);
+    $('fnList').innerHTML = ls.length ? '<p class="ux-note" style="margin:0 0 2px">' + ls.length + ' بند · ' + fnMoney(tot) + '</p>' + ls.map(fnIaeRow).join('') : '<div class="fnempty">لا توجد بنود' + (FN.f.st || FN.f.q ? ' مطابقة' : ' بعد — أضفها أو الصقها من ملف الإيسته') + '</div>';
+  });
+}
+function fnIaeForm(id){
+  var d = FN.d, x = id ? d.iaeste.filter(function(y){ return y.id === id; })[0] : { date: fnToday() };
+  var ov = sheet(id ? 'تعديل بند إيسته' : 'بند جديد — برنامج الإيسته', id ? 'التعديل يعيد البند إلى «بانتظار التدقيق».' : 'يُرسَل للمدقق للمراجعة.',
+    '<div class="fnf">' +
+    '<label class="w">اسم المتدرب<input class="field" id="fe_trainee" list="fnDlT" value="' + esc(x.trainee || '') + '" autocomplete="off">' + fnDl('fnDlT', fnUniq(d.iaeste.map(function(y){ return y.trainee; }))) + '</label>' +
+    '<label>الجهة / الدولة<input class="field" id="fe_org" value="' + esc(x.org || '') + '"></label>' +
+    '<label>البند<select class="field" id="fe_item">' + fnOpts(d.lists.iaeItems, x.item) + '</select></label>' +
+    '<label>المبلغ (ر.س)<input class="field" id="fe_amount" type="number" step="0.01" min="0" inputmode="decimal" value="' + (x.amount || '') + '"></label>' +
+    '<label>التاريخ<input class="field" id="fe_date" type="date" value="' + esc(x.date || '') + '"></label>' +
+    '<label class="w">رقم المستند / المرجع في البرنامج<input class="field" id="fe_doc" value="' + esc(x.doc || '') + '"></label>' +
+    '</div><div class="fnbtns"><button class="btn pri" type="button">حفظ</button></div>');
+  var q = function(k){ return ov.querySelector('#fe_' + k); };
+  ov.querySelector('.btn.pri').onclick = function(){ fnSave('saveIaeste', [S.token, { id: id || '', trainee: q('trainee').value, org: q('org').value, item: q('item').value, amount: q('amount').value, date: q('date').value, doc: q('doc').value }], ov); };
+}
+function fnIaeImport(){
+  var ov = sheet('لصق بنود من Excel', 'انسخ الأعمدة من ملف الإيسته بهذا الترتيب: التاريخ · المتدرب · الجهة · البند · المبلغ · رقم المستند — ثم الصقها هنا.',
+    '<div class="fnf"><label class="w">الصق هنا<textarea class="field" id="fx_t" style="min-height:160px;direction:rtl" placeholder="2026-12-01	Anna Müller	Germany	مخصص شهري	3000	DOC-118"></textarea></label><p class="fnhint" id="fx_info"></p></div><div class="fnbtns"><button class="btn pri" type="button">استيراد</button></div>');
+  var t = ov.querySelector('#fx_t'), rows = [];
+  t.oninput = function(){ rows = t.value.split(/\r?\n/).map(function(l){ return l.split('\t'); }).filter(function(r){ return r.length >= 5 && r[1].trim(); }); ov.querySelector('#fx_info').textContent = rows.length ? 'سيُستورد ' + rows.length + ' بند' : ''; };
+  ov.querySelector('.btn.pri').onclick = function(){ if (!rows.length) return toast('لم أجد أسطراً بالترتيب المطلوب', true); fnSave('importIaeste', [S.token, rows], ov, 'استُوردت البنود ✓'); };
+}
+
+/* ---------- العروض الفنية والمالية ---------- */
+function fnOffRow(o){
+  var dl = o.daysLeft == null ? '' : o.daysLeft < 0 ? '<span style="color:var(--red)">متأخر ' + (-o.daysLeft) + ' يوم</span>' : o.daysLeft === 0 ? '<span style="color:var(--red)">التسليم اليوم</span>' : 'باقي ' + o.daysLeft + ' يوم';
+  return '<button class="fnr" type="button" onclick="fnOffForm(\'' + o.id + '\')"><div class="m"><b>' + esc(o.client) + ' — ' + esc(o.subject) + '</b><small>' + esc(o.no) + ' · ' + esc(o.type) +
+    (o.eng ? ' · 👷 ' + esc(o.eng) : '') + (o.due ? ' · ' + fnDate(o.due) + ' · ' + dl : '') + '</small><small>فني: ' + esc(o.tech || '—') + ' · مالي: ' + esc(o.finSt || '—') + '</small></div>' +
+    '<div class="v">' + (o.value ? '<b>' + fnMoney(o.value) + '</b>' : '') + fnBadge(o.stage) + '</div></button>';
+}
+function fnOff(){
+  var chips = [['', 'الكل']].concat(FN.d.lists.offSt.map(function(s){ return [s, s]; }));
+  $('fnBody').innerHTML = fnFilterBar(chips, 'st', 'ابحث بالعميل أو الموضوع أو المهندس', '<button class="add" type="button" onclick="fnOffForm()">+ عرض</button>');
+  fnBindQ(function(){
+    var ls = FN.d.offers.filter(function(o){ return (!FN.f.st || o.stage === FN.f.st) && fnMatch(o, ['client', 'subject', 'no', 'eng']); });
+    var won = FN.d.offers.filter(function(o){ return o.stage === 'فائز'; }).length, closed = won + FN.d.offers.filter(function(o){ return o.stage === 'خاسر'; }).length;
+    $('fnList').innerHTML = (closed ? '<p class="ux-note" style="margin:0 0 2px">نسبة الفوز ' + Math.round(won / closed * 100) + '% (' + won + ' من ' + closed + ')</p>' : '') +
+      (ls.length ? ls.map(fnOffRow).join('') : '<div class="fnempty">لا توجد عروض' + (FN.f.st || FN.f.q ? ' مطابقة' : ' بعد') + '</div>');
+  });
+}
+function fnOffForm(id){
+  var d = FN.d, o = id ? d.offers.filter(function(y){ return y.id === id; })[0] : { date: fnToday(), type: 'فني ومالي', stage: 'قيد الإعداد', tech: 'لم يبدأ', finSt: 'لم يبدأ' };
+  var ov = sheet(id ? 'العرض ' + o.no : 'عرض جديد', id ? 'أنشأه ' + esc(o.by || '') + (o.edited ? ' · آخر تعديل ' + esc(o.edited) : '') : 'المهندس المسؤول يرى الجزء الفني فقط من «مهامي» — بلا أي أرقام مالية.',
+    '<div class="fnf">' +
+    '<label>العميل<input class="field" id="fo_client" list="fnDlC3" value="' + esc(o.client || '') + '" autocomplete="off">' + fnDl('fnDlC3', fnClients()) + '</label>' +
+    '<label>النوع<select class="field" id="fo_type">' + fnOpts(d.lists.offTypes, o.type) + '</select></label>' +
+    '<label class="w">موضوع العرض<input class="field" id="fo_subject" value="' + esc(o.subject || '') + '" placeholder="مثال: تصميم وإشراف — فيلا سكنية"></label>' +
+    '<label>التاريخ<input class="field" id="fo_date" type="date" value="' + esc(o.date || '') + '"></label>' +
+    '<label>آخر موعد للتسليم<input class="field" id="fo_due" type="date" value="' + esc(o.due || '') + '"></label>' +
+    '<label>المهندس المسؤول<select class="field" id="fo_eng"><option value="">— بدون —</option>' + d.engineers.map(function(n){ return '<option' + (n === o.eng ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' +
+    '<label>المرحلة<select class="field" id="fo_stage">' + fnOpts(d.lists.offSt, o.stage) + '</select></label>' +
+    '<div class="fnsec" style="grid-column:1/-1;margin:6px 0 0">الجزء الفني</div>' +
+    '<label>الحالة<select class="field" id="fo_tech">' + fnOpts(d.lists.techSt, o.tech) + '</select></label>' +
+    '<label>رابط الملف الفني<input class="field" id="fo_techLink" type="url" dir="ltr" value="' + esc(o.techLink || '') + '"></label>' +
+    '<label class="w">ملاحظات فنية<textarea class="field" id="fo_techNotes">' + esc(o.techNotes || '') + '</textarea></label>' +
+    '<div class="fnsec" style="grid-column:1/-1;margin:6px 0 0">الجزء المالي</div>' +
+    '<label>الحالة<select class="field" id="fo_finSt">' + fnOpts(d.lists.techSt, o.finSt) + '</select></label>' +
+    '<label>القيمة (ر.س)<input class="field" id="fo_value" type="number" step="0.01" min="0" value="' + (o.value || '') + '"></label>' +
+    '<label class="w">رابط الملف المالي<input class="field" id="fo_finLink" type="url" dir="ltr" value="' + esc(o.finLink || '') + '"></label>' +
+    '<label class="w">ملاحظات<textarea class="field" id="fo_notes">' + esc(o.notes || '') + '</textarea></label>' +
+    '</div><div class="fnbtns"><button class="btn pri" type="button">حفظ</button>' + (id && o.stage === 'فائز' ? '<button class="btn sec" type="button" id="fo_inv">🧾 فاتورة الدفعة الأولى</button>' : '') + '</div>');
+  var q = function(k){ return ov.querySelector('#fo_' + k); };
+  ov.querySelector('.btn.pri').onclick = function(){
+    var v = {}; ['client', 'type', 'subject', 'date', 'due', 'eng', 'stage', 'tech', 'techLink', 'techNotes', 'finSt', 'value', 'finLink', 'notes'].forEach(function(k){ v[k] = q(k).value; }); v.id = id || '';
+    fnSave('saveOffer', [S.token, v], ov, id ? 'تم تحديث العرض ✓' : 'أُضيف العرض' + (v.eng ? ' وأُبلغ ' + v.eng : '') + ' ✓');
+  };
+  if (q('inv')) q('inv').onclick = function(){ ov.close(); fnInvForm(); setTimeout(function(){ var c = document.getElementById('fi_client'), p = document.getElementById('fi_project'), ds = document.getElementById('fi_desc');
+    if (c) c.value = o.client; if (p) p.value = o.subject; if (ds) ds.value = 'الدفعة الأولى — ' + o.subject + ' (' + o.no + ')'; }, 50); };
+}
+
+/* ---------- التقارير ---------- */
+function fnRep(){
+  var m = FN.f.m || fnToday().slice(0, 7);
+  $('fnBody').innerHTML = '<div class="fnbar"><input class="field" type="month" id="fnM" value="' + m + '" style="max-width:190px"><button class="ghost" type="button" id="fnCsv">⬇️ تنزيل CSV</button></div><div id="fnRepB"><div class="skel"><i></i><i></i></div></div>';
+  $('fnM').onchange = function(){ FN.f.m = $('fnM').value; fnRep(); };
+  call('getFinReport', [S.token, m], function(r){
+    FN.rep = r;
+    var mx = Math.max.apply(null, r.cats.map(function(c){ return c.amount; }).concat([1])), ag = r.aging, amx = Math.max(ag['0-30'], ag['31-60'], ag['61-90'], ag['90+'], 1);
+    $('fnRepB').innerHTML =
+      '<div class="fnrep"><div><b style="color:var(--ok)">' + fnMoney(r.tin) + '</b><span>المقبوضات</span></div><div><b>' + fnMoney(r.tout) + '</b><span>المصروفات</span></div><div><b style="color:' + (r.net < 0 ? 'var(--red)' : 'var(--brand)') + '">' + fnMoney(r.net) + '</b><span>الصافي</span></div>' +
+      '<div><b>' + fnMoney(r.issued) + '</b><span>فواتير صادرة</span></div><div><b>' + fnMoney(r.iaeste.amount) + '</b><span>الإيسته (' + r.iaeste.count + ' بند)</span></div><div><b>' + r.offers.won + ' / ' + (r.offers.won + r.offers.lost) + '</b><span>عروض فائزة</span></div></div>' +
+      '<div class="fnsec">المصروفات حسب التصنيف</div><div class="fnbars">' + (r.cats.length ? r.cats.map(function(c){ return '<div class="r"><span>' + esc(c.cat) + '</span><i style="width:' + (c.amount / mx * 55) + '%"></i><b>' + fnMoney(c.amount) + '</b></div>'; }).join('') : '<div class="fnempty">لا مصروفات في هذا الشهر</div>') + '</div>' +
+      '<div class="fnsec">أعمار الديون (المتبقي حسب أيام التأخير)</div><div class="fnbars">' + ['0-30', '31-60', '61-90', '90+'].map(function(k){ return '<div class="r"><span>' + k + ' يوم</span><i style="width:' + (ag[k] / amx * 55) + '%"></i><b>' + fnMoney(ag[k]) + '</b></div>'; }).join('') + '</div>' +
+      '<div class="fnsec">ملخص المشاريع</div>' + (r.projects.length ? '<div class="fnwrap"><table class="fntbl"><tr><th>المشروع</th><th>مفوتر</th><th>محصّل</th><th>مصروف</th></tr>' + r.projects.map(function(p){ return '<tr><td>' + esc(p.name) + '</td><td class="n">' + fnMoney(p.invoiced) + '</td><td class="n">' + fnMoney(p.collected) + '</td><td class="n">' + fnMoney(p.spent) + '</td></tr>'; }).join('') + '</table></div>' : '<div class="fnempty">لا بيانات بعد</div>');
+  }, function(e){ $('fnRepB').innerHTML = '<div class="fnempty">' + esc(e) + '</div>'; });
+  $('fnCsv').onclick = function(){
+    var r = FN.rep; if (!r) return;
+    var L = [['تقرير مالية اليسر', r.month], [], ['المقبوضات', r.tin], ['المصروفات', r.tout], ['الصافي', r.net], ['فواتير صادرة', r.issued], [], ['التصنيف', 'المبلغ']].concat(r.cats.map(function(c){ return [c.cat, c.amount]; }))
+      .concat([[], ['أعمار الديون', 'المبلغ']], ['0-30', '31-60', '61-90', '90+'].map(function(k){ return [k + ' يوم', r.aging[k]]; }), [[], ['المشروع', 'مفوتر', 'محصّل', 'مصروف']], r.projects.map(function(p){ return [p.name, p.invoiced, p.collected, p.spent]; }));
+    var csv = '\ufeff' + L.map(function(row){ return row.map(function(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'مالية-اليسر-' + r.month + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  };
+}
+
+/* ---------- بطاقة المهندس: العروض الفنية المسندة إليه ---------- */
+var OF_ST = ['لم يبدأ', 'قيد الإعداد', 'جاهز للمراجعة', 'مكتمل'];
+function ofPaint(){
+  var d = S.dash || {}, ls = d.offers || [], sect = $('ofSect'); if (!sect) return;
+  sect.classList.toggle('hide', !ls.length); if (!ls.length) return;
+  $('ofCount').textContent = ls.length + ' عرض';
+  $('ofList').innerHTML = ls.map(function(o){
+    var dl = o.daysLeft == null ? '' : o.daysLeft < 0 ? ' · <b style="color:var(--red)">متأخر ' + (-o.daysLeft) + ' يوم</b>' : o.daysLeft === 0 ? ' · <b style="color:var(--red)">التسليم اليوم</b>' : ' · باقي ' + o.daysLeft + ' يوم';
+    var closed = o.stage === 'فائز';
+    return '<div class="ofc" data-id="' + esc(o.id) + '"><div class="t"><div class="m"><b>' + esc(o.client) + ' — ' + esc(o.subject) + '</b><small>' + esc(o.no) + (o.due ? ' · التسليم ' + fnDate(o.due) + dl : '') + '</small></div>' + fnBadge(o.stage) + '</div>' +
+      (closed ? '<p class="ux-note">🏆 فاز العرض — شكراً لجهدك في الجزء الفني.</p>' :
+      '<div class="sts">' + OF_ST.map(function(s){ return '<button type="button" data-s="' + s + '" class="' + (s === o.tech ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>' +
+      '<input class="field" data-k="techLink" type="url" dir="ltr" placeholder="رابط الملف الفني (Drive)" value="' + esc(o.techLink || '') + '">' +
+      '<textarea class="field" data-k="techNotes" placeholder="ملاحظات للمحاسبة عن الجزء الفني" style="min-height:56px">' + esc(o.techNotes || '') + '</textarea>' +
+      '<button class="sv" type="button">حفظ الجزء الفني</button>') + '</div>';
+  }).join('');
+  Array.prototype.forEach.call($('ofList').querySelectorAll('.ofc'), function(c){
+    var st = null;
+    Array.prototype.forEach.call(c.querySelectorAll('.sts button'), function(b){ b.onclick = function(){ st = b.dataset.s; Array.prototype.forEach.call(c.querySelectorAll('.sts button'), function(x){ x.classList.toggle('on', x === b); }); }; });
+    var sv = c.querySelector('.sv'); if (!sv) return;
+    sv.onclick = function(){
+      sv.disabled = true; sv.textContent = 'جاري الحفظ…';
+      var t = { techLink: c.querySelector('[data-k=techLink]').value, techNotes: c.querySelector('[data-k=techNotes]').value }; if (st) t.tech = st;
+      call('updateOfferTech', [S.token, c.dataset.id, t], function(ls){ S.dash.offers = ls; ofPaint(); toast(st === 'جاهز للمراجعة' || st === 'مكتمل' ? 'حُفظ وأُبلغت المحاسبة ✓' : 'تم الحفظ ✓'); },
+        function(m){ sv.disabled = false; sv.textContent = 'حفظ الجزء الفني'; toast(m, true); });
+    };
+  });
+}
+
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#fnTabs button'), function(b){ b.dataset.l = b.textContent; b.onclick = function(){ fnGo(b.dataset.v); }; });
+  var _ra = renderAll; renderAll = function(d, first){ _ra(d, first); try { $('navFin').classList.toggle('hide', !d.isFin); var nin = document.querySelector('.nav .in'), nn = document.querySelectorAll('.nav button:not(.hide)').length; nin.style.setProperty('--n', nn); nin.classList.toggle('n7', nn >= 7); nin.classList.toggle('n8', nn >= 8); ofPaint(); } catch (e) {} };
+  var _st = switchTab; switchTab = function(t){ if (t === 'fin' && !(S.dash && S.dash.isFin)) t = 'new'; $('tab-fin').classList.toggle('hide', t !== 'fin'); _st(t === 'fin' ? '__none' : t); if (t === 'fin'){ $('tab-fin').classList.remove('hide');
+    Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === 'fin'); }); fnLoad(); } };
 })();
 
 buildPad();
