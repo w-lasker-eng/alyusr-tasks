@@ -1082,7 +1082,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
-      <div class="sect"><div class="card"><div class="cardhead"><h3>المساعد الذكي · Gemini <span class="lat">AI</span></h3></div><div id="gmBox"><div class="skel"><i></i></div></div></div></div>
+      <div class="sect"><div class="card"><div class="cardhead"><h3>يسر · Gemini <span class="lat">AI</span></h3></div><div id="gmBox"><div class="skel"><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>شاشة المكتب <span class="lat">Office screen</span></h3></div><div id="scmBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>إعلان للمكتب <span class="lat">Announcement</span></h3></div><p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">يظهر على شاشة المكتب وفي أعلى التطبيق عند كل الفريق</p><div id="annAdm"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
@@ -2180,7 +2180,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.16';
+var APP_VER = '2026.12.16.2';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2569,7 +2569,7 @@ function sheet(title, sub, html){
 }
 function openShortcuts(){
   sheet('اختصارات لوحة المفاتيح', 'للعمل الأسرع من الكمبيوتر',
-    [['N', 'مهمة جديدة'], ['K', 'المساعد الذكي'], ['Ctrl + Enter', 'تسجيل المهمة'], ['1 … 7', 'التنقل بين التبويبات بالترتيب'], ['Esc', 'إغلاق النافذة أو القائمة'], ['?', 'عرض هذه القائمة']]
+    [['N', 'مهمة جديدة'], ['K', 'يسر — المساعد الذكي'], ['Ctrl + Enter', 'تسجيل المهمة'], ['1 … 7', 'التنقل بين التبويبات بالترتيب'], ['Esc', 'إغلاق النافذة أو القائمة'], ['?', 'عرض هذه القائمة']]
       .map(function(k){ return '<div class="ux-row"><span>' + k[1] + '</span><span>' + k[0].split(' ').map(function(x){ return x === '+' || x === '…' ? x : '<span class="ux-kbd">' + x + '</span>'; }).join(' ') + '</span></div>'; }).join(''));
 }
 
@@ -2665,7 +2665,7 @@ function startTour(force){
   var done = function(){ uxLS(key, 1); uxLS('ver:' + uxMe(), APP_VER); if (ov.parentNode) ov.remove(); };
   paint(); document.body.appendChild(ov); return true;
 }
-var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', '✨ المساعد الذكي: اسأل بالعربي عن مهامك ومواعيدك وحضورك (زر «اسأل» في الأعلى أو حرف K)', 'شاشة المكتب: وضع الاستقبال للزوار، وصفحة «أعمالنا»، وساعات تشغيل تلقائية', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
+var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', '✨ «يسر» مساعدك الذكي: اسأله بالعربي عن مهامك ومواعيدك وحضورك (زر «يسر» في الأعلى أو حرف K)', 'شاشة المكتب: وضع الاستقبال للزوار، وصفحة «أعمالنا»، وساعات تشغيل تلقائية', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
 function whatsNew(force){
   var key = 'ver:' + uxMe(); if (!force && uxLS(key) === APP_VER) return;
   uxLS(key, APP_VER);
@@ -2965,10 +2965,10 @@ function openAssistant(){
   AS.hist = asLoad();
   var full = !!(S.dash && S.dash.isManager);
   var ov = document.createElement('div'); ov.className = 'as-ov'; ov.id = 'asOv';
-  ov.innerHTML = '<div class="as-pn" role="dialog" aria-label="المساعد الذكي"><div class="as-hd"><div class="ic">' + AS_IC + '</div><div><b>المساعد الذكي</b><small>' + (full ? 'صلاحية كاملة · كل بيانات المكتب' : 'يجيب من بياناتك وما يراه الفريق') + '</small></div><span class="sp"></span>' +
+  ov.innerHTML = '<div class="as-pn" role="dialog" aria-label="يسر — المساعد الذكي"><div class="as-hd"><div class="ic">' + AS_IC + '</div><div><b>يسر</b><small>' + (full ? 'مساعد اليسر الذكي · صلاحية كاملة' : 'مساعد اليسر الذكي · من بياناتك وما يراه الفريق') + '</small></div><span class="sp"></span>' +
     '<button type="button" id="asClr" title="محادثة جديدة" aria-label="محادثة جديدة">جديدة</button><button type="button" id="asX" aria-label="إغلاق">×</button></div>' +
     '<div class="as-bd" id="asBd"></div><div class="as-ch" id="asCh"></div><div class="as-note">يجيب من بيانات البوابة مباشرة وبنفس صلاحياتك — لا تخرج البيانات من حساب المكتب</div>' +
-    '<form class="as-in" id="asF"><input id="asIn" autocomplete="off" enterkeyhint="send" placeholder="اسأل مثلاً: ما مواعيد التسليم القريبة؟" maxlength="300"><button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form></div>';
+    '<form class="as-in" id="asF"><input id="asIn" autocomplete="off" enterkeyhint="send" placeholder="اسأل يسر… مثلاً: ما مواعيد التسليم القريبة؟" maxlength="300"><button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form></div>';
   document.body.appendChild(ov); document.body.style.overflow = 'hidden';
   ov.onclick = function(e){ if (e.target === ov) asClose(); };
   ov.querySelector('#asX').onclick = asClose;
@@ -2981,16 +2981,16 @@ function openAssistant(){
 }
 function asWelcome(){
   var full = !!(S.dash && S.dash.isManager), name = (S.dash && S.dash.name) || '';
-  var m = { who: 'a', text: 'أهلاً ' + name.split(' ').slice(0, 2).join(' ') + ' 👋 أنا مساعد البوابة. اسألني بالعربي عن ' + (full ? 'أي شيء في المكتب: مهام الفريق، والحضور، والضغط، والمشاريع، والمواعيد.' : 'مهامك، ومواعيد تسليمك، وحضورك، والمشاريع، والإجازات.') };
+  var m = { who: 'a', text: 'أهلاً ' + name.split(' ').slice(0, 2).join(' ') + ' 👋 أنا يسر، مساعدك في بوابة اليسر. اسألني بالعربي عن ' + (full ? 'أي شيء في المكتب: مهام الفريق، والحضور، والضغط، والمشاريع، والمواعيد.' : 'مهامك، ومواعيد تسليمك، وحضورك، والمشاريع، والإجازات.') };
   document.getElementById('asBd').appendChild(asMsg(m));
   asChips(full ? ['ملخص اليوم', 'من في المكتب الآن', 'ضغط الفريق', 'المهام المتأخرة', 'أكثر المشاريع نشاطاً هذا الشهر', 'ماذا تستطيع؟']
                : ['مهامي المفتوحة', 'مواعيد التسليم القريبة', 'ماذا أنجزت هذا الأسبوع', 'حضوري هذا الشهر', 'من في إجازة اليوم', 'ماذا تستطيع؟']);
 }
 (function(){
   var pill = $('syncPill');
-  if (pill){ var b = document.createElement('button'); b.type = 'button'; b.className = 'asbtn'; b.id = 'asTop'; b.setAttribute('aria-label', 'المساعد الذكي'); b.innerHTML = AS_IC + '<span>اسأل</span>'; b.onclick = openAssistant; pill.parentNode.insertBefore(b, pill); }
+  if (pill){ var b = document.createElement('button'); b.type = 'button'; b.className = 'asbtn'; b.id = 'asTop'; b.setAttribute('aria-label', 'يسر — المساعد الذكي'); b.innerHTML = AS_IC + '<span>يسر</span>'; b.onclick = openAssistant; pill.parentNode.insertBefore(b, pill); }
   var menu = $('menu'), first = menu && menu.querySelector('#prefsBtn');
-  if (menu){ var m = document.createElement('button'); m.type = 'button'; m.id = 'asMenu'; m.textContent = '✨ المساعد الذكي'; m.onclick = openAssistant; menu.insertBefore(m, first || menu.firstChild); }
+  if (menu){ var m = document.createElement('button'); m.type = 'button'; m.id = 'asMenu'; m.textContent = '✨ يسر — المساعد الذكي'; m.onclick = openAssistant; menu.insertBefore(m, first || menu.firstChild); }
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && document.getElementById('asOv')){ e.stopImmediatePropagation(); asClose(); return; }
     var typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
@@ -3026,7 +3026,7 @@ function loadGm(){ var b = $('gmBox'); if (!b) return; call('getGeminiState', [S
   var _la = loadAdmin; loadAdmin = function(){ _la(); loadGm(); };
   // شارة «عبر Gemini» وملاحظة الخصوصية في المحادثة
   var _mk = asMsg;
-  asMsg = function(m){ var el = _mk(m); if (m.via === 'gemini'){ var v = document.createElement('span'); v.className = 'as-via'; v.textContent = '✨ فُهم السؤال عبر Gemini'; el.appendChild(v); } return el; };
+  asMsg = function(m){ var el = _mk(m); if (m.via === 'gemini'){ var v = document.createElement('span'); v.className = 'as-via'; v.textContent = '✨ فهمه يسر عبر Gemini'; el.appendChild(v); } return el; };
   var _ask = asAsk;
 })();
 
