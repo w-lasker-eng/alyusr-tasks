@@ -827,6 +827,17 @@ html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=da
 .as-in button svg{width:20px;height:20px;fill:#fff;transform:scaleX(-1)}
 .as-note{font-size:11px;color:var(--muted);text-align:center;padding:0 14px 4px}
 @media(max-width:440px){.asbtn span{display:none}.asbtn{padding:0 9px}}
+/* ===== إعداد Gemini ===== */
+.gmx .st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:-2px 0 10px}
+.gmx .st i{width:9px;height:9px;border-radius:50%;background:var(--muted)}.gmx .st.on i{background:var(--ok)}
+.gmx .st b{color:var(--ink)}
+.gmx .row{display:flex;gap:8px}.gmx .row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;direction:ltr}
+.gmx .row button{border:0;background:var(--brand);color:#fff;border-radius:10px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+.gmx .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;font-size:13.5px;color:var(--ink)}
+.gmx .warn{margin-top:10px;font-size:12px;line-height:1.75;color:var(--muted);background:color-mix(in srgb,#F59E0B 9%,var(--card));border:1px solid color-mix(in srgb,#F59E0B 30%,transparent);border-radius:12px;padding:9px 11px}
+.gmx .warn b{color:var(--ink)}
+.gmx a{color:var(--brand);font-weight:600}
+.as-via{display:inline-block;margin-top:6px;font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1071,6 +1082,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
 
     <!-- الإدارة (للمدير فقط) -->
     <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card"><div class="cardhead"><h3>المساعد الذكي · Gemini <span class="lat">AI</span></h3></div><div id="gmBox"><div class="skel"><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>شاشة المكتب <span class="lat">Office screen</span></h3></div><div id="scmBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>إعلان للمكتب <span class="lat">Announcement</span></h3></div><p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">يظهر على شاشة المكتب وفي أعلى التطبيق عند كل الفريق</p><div id="annAdm"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
@@ -2941,7 +2953,8 @@ function asAsk(text){
   AS.busy = true;
   call('askAssistant', [S.token, text], function(r){
     AS.busy = false; ty.remove();
-    var m = { who: 'a', text: r.text, items: r.items || [], tab: r.tab || '' };
+    var m = { who: 'a', text: r.text, items: r.items || [], tab: r.tab || '', via: r.via || '' };
+    var nt = document.querySelector('#asOv .as-note'); if (nt) nt.textContent = r.gemini ? 'الأسئلة التي لا يفهمها المساعد تُرسَل نصاً بلا أسماء إلى Gemini — لا تكتب معلومات سرية' : 'يجيب من بيانات البوابة مباشرة وبنفس صلاحياتك — لا تخرج البيانات من حساب المكتب';
     AS.hist.push(m); asSave(); bd.appendChild(asMsg(m)); asChips(r.chips); asScroll(); haptic(6);
   }, function(e){ AS.busy = false; ty.remove(); var m = { who: 'a', text: 'تعذّر الحصول على إجابة: ' + e }; bd.appendChild(asMsg(m)); asScroll(); });
 }
@@ -2983,6 +2996,38 @@ function asWelcome(){
     var typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
     if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.code === 'KeyK' && !$('app').classList.contains('hide')){ e.preventDefault(); openAssistant(); }
   }, true);
+})();
+
+/* ================= إعداد Gemini للمساعد ================= */
+function gmPaint(st){
+  var box = $('gmBox'); if (!box) return;
+  box.innerHTML = '<div class="gmx"><div class="st' + (st.on ? ' on' : '') + '"><i></i><span>' + (st.set ? (st.on ? 'مفعّل' : 'متوقف') + ' · <b>' + esc(st.model) + '</b> · ' + st.today + ' سؤال اليوم' : 'غير مفعّل — المساعد يعمل محلياً فقط') + '</span></div>' +
+    '<div class="row"><input id="gmKey" type="password" autocomplete="off" spellcheck="false" placeholder="' + (st.set ? esc(st.masked) : 'الصق مفتاح Gemini API هنا') + '"><button type="button" id="gmSave">' + (st.set ? 'تغيير' : 'حفظ') + '</button></div>' +
+    (st.set ? '<div class="opt"><span>استخدام Gemini للأسئلة التي لا يفهمها المساعد</span><button type="button" class="ux-sw' + (st.on ? ' on' : '') + '" id="gmOn" role="switch" aria-checked="' + st.on + '"></button></div>' +
+      '<div class="opt"><span></span><button type="button" class="ux-btn ghost" id="gmDel" style="width:auto;margin:0;padding:7px 12px;font-size:12.5px">حذف المفتاح</button></div>' : '') +
+    '<div class="warn"><b>ما الذي يُرسَل إلى Google؟</b> نص السؤال فقط، بعد استبدال أسماء الفريق والمشاريع برموز. ولا تُرسَل أي مهام أو حضور أو مواقع، فالإجابة تُحسب داخل حساب المكتب وبنفس الصلاحيات.<br>' +
+    '<b>تنبيه النسخة المجانية:</b> تستخدم Google نصوص الأسئلة لتحسين منتجاتها، وقد يطّلع عليها مراجعون. لذا نبّه الفريق ألا يكتبوا معلومات سرية في السؤال.<br>' +
+    'المفتاح من <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio ↗</a></div></div>';
+  box.querySelector('#gmSave').onclick = function(){
+    var k = box.querySelector('#gmKey').value.trim(); if (!k){ box.querySelector('#gmKey').focus(); return toast('الصق المفتاح أولاً', true); }
+    var b = this; b.disabled = true; b.textContent = 'جاري التحقق…';
+    call('setGeminiKey', [S.token, k], function(r){ gmPaint(r); toast('فُعّل Gemini · النموذج ' + r.model); haptic(); }, function(e){ b.disabled = false; b.textContent = 'حفظ'; toast(e, true); });
+  };
+  var on = box.querySelector('#gmOn');
+  if (on) on.onclick = function(){ var v = !on.classList.contains('on'); call('setGeminiOn', [S.token, v], function(r){ gmPaint(r); toast(v ? 'فُعّل Gemini' : 'أُوقف Gemini — المساعد يعمل محلياً فقط'); }); };
+  var del = box.querySelector('#gmDel');
+  if (del) del.onclick = function(){
+    if (!del.dataset.sure){ del.dataset.sure = 1; del.textContent = 'تأكيد الحذف؟'; del.style.color = 'var(--red)'; return; }
+    call('setGeminiKey', [S.token, ''], function(r){ gmPaint(r); toast('حُذف المفتاح'); });
+  };
+}
+function loadGm(){ var b = $('gmBox'); if (!b) return; call('getGeminiState', [S.token], gmPaint, function(){ b.innerHTML = '<div class="ux-note">تعذّر التحميل.</div>'; }); }
+(function(){
+  var _la = loadAdmin; loadAdmin = function(){ _la(); loadGm(); };
+  // شارة «عبر Gemini» وملاحظة الخصوصية في المحادثة
+  var _mk = asMsg;
+  asMsg = function(m){ var el = _mk(m); if (m.via === 'gemini'){ var v = document.createElement('span'); v.className = 'as-via'; v.textContent = '✨ فُهم السؤال عبر Gemini'; el.appendChild(v); } return el; };
+  var _ask = asAsk;
 })();
 
 buildPad();
