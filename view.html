@@ -194,7 +194,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .annfx.cel .box{position:relative;background:linear-gradient(150deg,#8A1530,#4A0012);border:1px solid rgba(243,207,106,.45);box-shadow:0 0 6em rgba(243,207,106,.25)}
 .sc .annfx .av3 .av{width:6.5em;height:6.5em;font-size:1.6em;margin:0 auto .4em;border:4px solid #F3CF6A;box-shadow:0 0 2em rgba(243,207,106,.5)}
 .sc .annfx .yrs{display:flex;align-items:baseline;justify-content:center;gap:.4em;margin:.3em 0 .5em}
-.sc .annfx .yrs b{font-family:Montserrat,sans-serif;font-size:4.5em;line-height:1;color:#F3CF6A}
+.sc .annfx .yrs b{font-size:3.4em;line-height:1.1;color:#F3CF6A;font-weight:800}
 .sc .annfx .yrs span{font-size:1.6em;font-weight:700}
 .sc .annfx.cel small{display:block;font-size:1.2em;color:rgba(255,255,255,.75)}
 .sc .annfx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,0,6,.82);backdrop-filter:blur(8px);animation:fxin .6s ease}
@@ -413,7 +413,7 @@ function renderAnn(d){
 }
 function celebrate(x){
   var fx = document.createElement('div'); fx.className = 'annfx cel';
-  fx.innerHTML = '<canvas class="cnf"></canvas><div class="box"><div class="av3">' + avatar(x.who) + '</div><h2>🎉 ذكرى الانضمام لليسر</h2><p>' + esc(x.who) + '</p><div class="yrs"><b>' + x.years + '</b><span>' + (x.years === 1 ? 'سنة' : x.years === 2 ? 'سنتين' : x.years <= 10 ? 'سنوات' : 'سنة') + ' مع اليسر</span></div><small>كل عام وأنت معنا — شكراً لعطائك 💐</small></div>';
+  fx.innerHTML = '<canvas class="cnf"></canvas><div class="box"><div class="av3">' + avatar(x.who) + '</div><h2>🎉 ذكرى الانضمام لليسر</h2><p>' + esc(x.who) + '</p><div class="yrs"><b>' + esc(x.label || '') + '</b><span>مع اليسر</span></div><small>' + (x.yearly ? 'كل عام وأنت معنا — ' : '') + 'شكراً لعطائك 💐</small></div>';
   $('sc').appendChild(fx);
   var c = fx.querySelector('canvas'), g = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, cols = ['#C9707F', '#F3CF6A', '#E0A526', '#ffffff', '#3DDC84', '#8A1530'], P = [], t0 = Date.now();
   for (var i = 0; i < 220; i++) P.push({ x: Math.random() * W, y: -Math.random() * H * .6, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 4, s: 7 + Math.random() * 9, r: Math.random() * 6, vr: (Math.random() - .5) * .2, c: cols[i % cols.length] });

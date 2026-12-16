@@ -2201,7 +2201,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.16.3';
+var APP_VER = '2026.12.16.4';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -3073,7 +3073,7 @@ function anvPaint(){
     var mine = a.name === me, el = document.createElement('div'); el.className = 'anv' + (mine ? ' me' : '');
     var who = a.congrats ? '👏 هنّأه ' + a.congrats + (a.names && a.names.length ? ': ' + a.names.map(function(n){ return n.split(' ').slice(0, 2).join(' '); }).join('، ') : '') : '';
     el.innerHTML = '<div class="row"><span class="ic">' + (mine ? '🏆' : '🎉') + '</span><div class="tx"><b></b><small></small></div>' + (mine ? '' : '<button type="button" class="cg' + (a.mine ? ' on' : '') + '">' + (a.mine ? '✓ هنّأته' : '👏 هنّئ') + '</button>') + '</div>' + (who ? '<div class="who"></div>' : '');
-    el.querySelector('b').textContent = mine ? 'كل عام وأنت معنا! اليوم تُكمل ' + yrsAr(a.years) + ' مع اليسر' : (a.late ? 'هذا الأسبوع أكمل ' : 'اليوم يُكمل ') + a.name.split(' ').slice(0, 2).join(' ') + ' ' + yrsAr(a.years) + ' مع اليسر';
+    el.querySelector('b').textContent = mine ? (a.yearly ? 'كل عام وأنت معنا! ' : '') + 'اليوم تُكمل ' + a.label + ' مع اليسر' : (a.late ? 'هذا الأسبوع أكمل ' : 'اليوم يُكمل ') + a.name.split(' ').slice(0, 2).join(' ') + ' ' + a.label + ' مع اليسر';
     el.querySelector('small').textContent = mine ? 'شكراً لعطائك وكل ما قدّمته للفريق 💐' : 'منذ ' + a.join.split('-').reverse().join('/') + ' — شاركه فرحته بتهنئة';
     if (who) el.querySelector('.who').textContent = who;
     var b = el.querySelector('.cg');
