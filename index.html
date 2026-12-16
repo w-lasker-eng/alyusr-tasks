@@ -932,6 +932,14 @@ html[data-theme=dark] .fb-g{background:#123524;color:#7BE0A4}html[data-theme=dar
 .ofc .sv{margin-top:8px;border:0;background:var(--brand);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:12.5px}
 
 .nav .in.n8 button{font-size:10px;padding:9px 0}.nav .in.n8 button svg{width:18px;height:18px}
+/* الصلاحيات */
+.pmhelp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.pmh{background:var(--bg);border-radius:12px;padding:8px 10px;font-size:11.5px;line-height:1.6}
+.pmh b{display:block;font-size:12.5px}.pmh span{color:var(--muted)}
+.pml{display:flex;flex-direction:column;gap:8px}
+.pmr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.pmr .m{flex:1;min-width:0}.pmr .m b{display:block;font-size:13.5px}.pmr .m small{font-size:11.5px;color:var(--muted)}
+.pmr select.field{width:auto;min-width:118px;padding:8px 10px;border-radius:12px;font-size:13px}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1185,6 +1193,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       </div></div>
     </div>
     <div id="tab-admin" class="hide">
+      <div class="sect"><div class="card"><div class="cardhead"><h3>الصلاحيات <span class="lat">Permissions</span></h3></div><div id="pmBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>تواريخ الانضمام لليسر <span class="lat">Join dates</span></h3></div><div id="jdBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>يسر · Gemini <span class="lat">AI</span></h3></div><div id="gmBox"><div class="skel"><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>شاشة المكتب <span class="lat">Office screen</span></h3></div><div id="scmBox"><div class="skel"><i></i><i></i></div></div></div></div>
@@ -2285,7 +2294,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.16.5';
+var APP_VER = '2026.12.17.1';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -3523,6 +3532,38 @@ function ofPaint(){
   var _ra = renderAll; renderAll = function(d, first){ _ra(d, first); try { $('navFin').classList.toggle('hide', !d.isFin); var nin = document.querySelector('.nav .in'), nn = document.querySelectorAll('.nav button:not(.hide)').length; nin.style.setProperty('--n', nn); nin.classList.toggle('n7', nn >= 7); nin.classList.toggle('n8', nn >= 8); ofPaint(); } catch (e) {} };
   var _st = switchTab; switchTab = function(t){ if (t === 'fin' && !(S.dash && S.dash.isFin)) t = 'new'; $('tab-fin').classList.toggle('hide', t !== 'fin'); _st(t === 'fin' ? '__none' : t); if (t === 'fin'){ $('tab-fin').classList.remove('hide');
     Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === 'fin'); }); fnLoad(); } };
+})();
+
+/* ================= الصلاحيات المرنة ================= */
+var PM_IC = { 'مدير': '👑', 'مدقق': '🔎', 'محاسبة': '💼', 'مهندس': '📐' };
+function pmPaint(r){
+  var b = $('pmBox'); if (!b) return;
+  var help = Object.keys(r.help).map(function(k){ return '<div class="pmh"><b>' + PM_IC[k] + ' ' + k + '</b><span>' + esc(r.help[k]) + '</span></div>'; }).join('');
+  b.innerHTML = '<div class="pmhelp">' + help + '</div><div class="pml">' + r.team.map(function(m){
+    return '<div class="pmr"><div class="m"><b>' + esc(m.name) + (m.name === r.me ? ' <small>(أنت)</small>' : '') + '</b><small>' + esc(m.title || '—') + '</small></div>' +
+      (r.canEdit ? '<select class="field" data-n="' + esc(m.name) + '"' + (m.name === r.me ? ' disabled title="لا يمكنك تغيير صلاحيتك"' : '') + '>' +
+        ['مدير', 'مدقق', 'محاسبة', 'مهندس'].map(function(p){ return '<option value="' + p + '"' + (p === m.perm ? ' selected' : '') + '>' + PM_IC[p] + ' ' + p + '</option>'; }).join('') + '</select>'
+      : '<span class="fb fb-p">' + PM_IC[m.perm] + ' ' + esc(m.perm) + '</span>') + '</div>';
+  }).join('') + '</div>' + (r.canEdit ? '<div class="fnbtns"><button class="btn pri" type="button" id="pmSave" disabled>حفظ الصلاحيات</button></div><p class="ux-note">التغيير يسري فوراً، ويصل الموظف إشعار بصلاحيته الجديدة. تُحفظ أيضاً في عمود «الصلاحية» بورقة الفريق.</p>'
+    : '<p class="ux-note">تعديل الصلاحيات للمدير فقط.</p>');
+  if (!r.canEdit) return;
+  var sv = $('pmSave'), orig = {};
+  r.team.forEach(function(m){ orig[m.name] = m.perm; });
+  Array.prototype.forEach.call(b.querySelectorAll('select'), function(s){ s.onchange = function(){
+    sv.disabled = !Array.prototype.some.call(b.querySelectorAll('select'), function(x){ return x.value !== orig[x.dataset.n]; }); }; });
+  sv.onclick = function(){
+    var map = {}; Array.prototype.forEach.call(b.querySelectorAll('select'), function(x){ map[x.dataset.n] = x.value; });
+    var ch = Object.keys(map).filter(function(n){ return map[n] !== orig[n]; });
+    if (!confirmUX('تغيير صلاحية ' + ch.length + ' موظف؟', ch.map(function(n){ return n + ': ' + orig[n] + ' ← ' + map[n]; }).join('\n'))) return;
+    sv.disabled = true; sv.textContent = 'جاري الحفظ…';
+    call('setPermissions', [S.token, map], function(x){ pmPaint(x); toast('تم تحديث الصلاحيات ✓'); }, function(m){ sv.disabled = false; sv.textContent = 'حفظ الصلاحيات'; toast(m, true); });
+  };
+}
+function confirmUX(t, body){ return window.confirm(t + (body ? '\n\n' + body : '')); }
+function loadPm(){ var b = $('pmBox'); if (!b) return; call('getPermissions', [S.token], pmPaint, function(m){ b.innerHTML = '<div class="ux-note">' + esc(m) + '</div>'; }); }
+(function(){
+  var _st = switchTab; switchTab = function(t){ _st(t); if (t === 'admin') loadPm(); };
+  if (typeof startTab === 'function'){ var _sb = startTab; startTab = function(d){ var qt = ''; try { qt = new URLSearchParams(location.search).get('tab') || ''; } catch (e) {} return qt === 'fin' && d.isFin ? 'fin' : _sb(d); }; }
 })();
 
 buildPad();
