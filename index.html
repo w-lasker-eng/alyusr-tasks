@@ -788,6 +788,45 @@ html[data-theme=dark] .st-in{background:#123524;color:#7BE0A4}html[data-theme=da
 .scm .now b{color:var(--ink)}
 .scm .wk{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:13px;color:var(--muted)}
 .scm .wk a{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
+/* ===== المساعد الذكي ===== */
+.asbtn{border:0;background:linear-gradient(135deg,var(--brand),#A3324D);color:#fff;border-radius:12px;height:36px;padding:0 11px;display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px -6px var(--brand)}
+.asbtn svg{width:16px;height:16px;fill:#fff}
+.as-ov{position:fixed;inset:0;z-index:80;background:rgba(10,0,4,.45);display:flex;align-items:flex-end;justify-content:center;animation:asIn .25s ease}
+@keyframes asIn{from{opacity:0}to{opacity:1}}
+.as-pn{width:100%;max-width:640px;height:min(88vh,760px);background:var(--bg);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:asUp .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:900px){.as-ov{align-items:center}.as-pn{border-radius:22px}}
+@keyframes asUp{from{transform:translateY(40px)}to{transform:none}}
+.as-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--brand),#8A1530);color:#fff}
+.as-hd .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.as-hd .ic svg{width:20px;height:20px;fill:#fff}
+.as-hd b{display:block;font-size:15px}.as-hd small{display:block;font-size:11.5px;opacity:.8}
+.as-hd .sp{flex:1}
+.as-hd button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:10px;min-width:34px;height:34px;font:inherit;font-size:13px;cursor:pointer;padding:0 9px}
+.as-bd{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.as-m{max-width:88%;border-radius:16px;padding:10px 13px;font-size:14px;line-height:1.7;color:var(--ink);word-wrap:break-word}
+.as-m.u{align-self:flex-start;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.as-m.a{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:var(--shadow)}
+.as-m.a.deny{background:color-mix(in srgb,#F59E0B 9%,var(--card));border-color:color-mix(in srgb,#F59E0B 35%,transparent)}
+.as-li{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.as-li li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.as-li li:last-child{border-bottom:0}
+.as-li li b{color:var(--ink);font-weight:600;flex:none;max-width:48%}
+.as-li li span{color:var(--muted);text-align:left}
+.as-go{margin-top:8px;border:1px solid var(--brand);background:none;color:var(--brand);border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.as-ty{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.as-ty i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:asDot 1s infinite}
+.as-ty i:nth-child(2){animation-delay:.15s}.as-ty i:nth-child(3){animation-delay:.3s}
+@keyframes asDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.as-ch{display:flex;gap:7px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.as-ch::-webkit-scrollbar{display:none}
+.as-ch button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.as-ch button:active{background:color-mix(in srgb,var(--brand) 10%,var(--card))}
+.as-in{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.as-in input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px}
+.as-in button{border:0;background:var(--brand);color:#fff;border-radius:14px;width:48px;display:grid;place-items:center;cursor:pointer}
+.as-in button svg{width:20px;height:20px;fill:#fff;transform:scaleX(-1)}
+.as-note{font-size:11px;color:var(--muted);text-align:center;padding:0 14px 4px}
+@media(max-width:440px){.asbtn span{display:none}.asbtn{padding:0 9px}}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2129,7 +2168,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.15.2';
+var APP_VER = '2026.12.16';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -2518,7 +2557,7 @@ function sheet(title, sub, html){
 }
 function openShortcuts(){
   sheet('اختصارات لوحة المفاتيح', 'للعمل الأسرع من الكمبيوتر',
-    [['N', 'مهمة جديدة'], ['Ctrl + Enter', 'تسجيل المهمة'], ['1 … 7', 'التنقل بين التبويبات بالترتيب'], ['Esc', 'إغلاق النافذة أو القائمة'], ['?', 'عرض هذه القائمة']]
+    [['N', 'مهمة جديدة'], ['K', 'المساعد الذكي'], ['Ctrl + Enter', 'تسجيل المهمة'], ['1 … 7', 'التنقل بين التبويبات بالترتيب'], ['Esc', 'إغلاق النافذة أو القائمة'], ['?', 'عرض هذه القائمة']]
       .map(function(k){ return '<div class="ux-row"><span>' + k[1] + '</span><span>' + k[0].split(' ').map(function(x){ return x === '+' || x === '…' ? x : '<span class="ux-kbd">' + x + '</span>'; }).join(' ') + '</span></div>'; }).join(''));
 }
 
@@ -2614,7 +2653,7 @@ function startTour(force){
   var done = function(){ uxLS(key, 1); uxLS('ver:' + uxMe(), APP_VER); if (ov.parentNode) ov.remove(); };
   paint(); document.body.appendChild(ov); return true;
 }
-var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', 'شاشة المكتب: وضع الاستقبال للزوار، وصفحة «أعمالنا»، وساعات تشغيل تلقائية', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
+var NEWS = ['فتح فوري للتطبيق بآخر بياناتك، والتحديث يتم في الخلفية', 'زر «تراجع» بعد الإنجاز أو الإلغاء بدل نوافذ التأكيد', 'حفظ المسودات تلقائياً والعمل بدون إنترنت', '✨ المساعد الذكي: اسأل بالعربي عن مهامك ومواعيدك وحضورك (زر «اسأل» في الأعلى أو حرف K)', 'شاشة المكتب: وضع الاستقبال للزوار، وصفحة «أعمالنا»، وساعات تشغيل تلقائية', 'إعلانات الإدارة تظهر في أعلى التطبيق وعلى شاشة المكتب', 'شاشة المكتب تتنقل بين الرئيسية والمشاريع ومواعيد التسليم', 'الحضور والانصراف: سجّل دخولك وخروجك بضغطة، وتذكير تلقائي عند بداية الدوام', 'تذكّر آخر تصنيف، والمشاريع المفضلة ★، واقتراحات حسب وقتك', '«تفضيلاتي»: حجم الخط، الأرقام العربية، وضع ضوء الشمس، صورتك، وساعات هدوء الإشعارات', 'اختصارات لوحة المفاتيح وتصميم أوسع على الكمبيوتر', 'زر «ملاحظة أو مشكلة» لإرسال رأيك مباشرة'];
 function whatsNew(force){
   var key = 'ver:' + uxMe(); if (!force && uxLS(key) === APP_VER) return;
   uxLS(key, APP_VER);
@@ -2863,6 +2902,88 @@ function scmPaint(st){
 }
 function loadScm(){ var b = $('scmBox'); if (!b) return; call('getScreenState', [S.token], scmPaint, function(){ b.innerHTML = '<div class="ux-note">تعذّر تحميل حالة الشاشة.</div>'; }); }
 (function(){ var _la = loadAdmin; loadAdmin = function(){ _la(); loadScm(); }; })();
+
+/* ================= المساعد الذكي ================= */
+var AS_IC = '<svg viewBox="0 0 24 24"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z" opacity=".75"/></svg>';
+var AS = { hist: null, busy: false };
+function asKey(){ return 'asst:' + uxMe(); }
+function asLoad(){ try { return JSON.parse(sessionStorage.getItem(asKey()) || '[]'); } catch (e) { return []; } }
+function asSave(){ try { sessionStorage.setItem(asKey(), JSON.stringify(AS.hist.slice(-30))); } catch (e) {} }
+var AS_TABS = { open: 'مهامي', admin: 'الإدارة', wall: 'الحائط' };
+function asMsg(m){
+  var el = document.createElement('div');
+  if (m.who === 'u'){ el.className = 'as-m u'; el.textContent = m.text; return el; }
+  el.className = 'as-m a' + (/^🔒/.test(m.text) ? ' deny' : '');
+  var p = document.createElement('div'); p.textContent = m.text; el.appendChild(p);
+  if (m.items && m.items.length){
+    var ul = document.createElement('ul'); ul.className = 'as-li';
+    m.items.forEach(function(it){ var li = document.createElement('li'); var b = document.createElement('b'); b.textContent = it.t; var s = document.createElement('span'); s.textContent = it.s; li.appendChild(b); li.appendChild(s); ul.appendChild(li); });
+    el.appendChild(ul);
+  }
+  if (m.tab && AS_TABS[m.tab] && (m.tab !== 'admin' || (S.dash && S.dash.isManager))){
+    var g = document.createElement('button'); g.type = 'button'; g.className = 'as-go'; g.textContent = 'افتح «' + AS_TABS[m.tab] + '» ‹';
+    g.onclick = function(){ asClose(); switchTab(m.tab); }; el.appendChild(g);
+  }
+  return el;
+}
+function asChips(list){
+  var box = document.getElementById('asCh'); if (!box) return;
+  box.innerHTML = '';
+  (list || []).forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = function(){ asAsk(c); }; box.appendChild(b); });
+}
+function asScroll(){ var b = document.getElementById('asBd'); if (b) b.scrollTop = b.scrollHeight; }
+function asAsk(text){
+  text = String(text || '').trim(); if (!text || AS.busy) return;
+  if (!navigator.onLine) return toast('المساعد يحتاج اتصالاً بالإنترنت', true);
+  var bd = document.getElementById('asBd'), inp = document.getElementById('asIn');
+  AS.hist.push({ who: 'u', text: text }); bd.appendChild(asMsg({ who: 'u', text: text })); inp.value = '';
+  var ty = document.createElement('div'); ty.className = 'as-ty'; ty.innerHTML = '<i></i><i></i><i></i>'; bd.appendChild(ty); asScroll();
+  AS.busy = true;
+  call('askAssistant', [S.token, text], function(r){
+    AS.busy = false; ty.remove();
+    var m = { who: 'a', text: r.text, items: r.items || [], tab: r.tab || '' };
+    AS.hist.push(m); asSave(); bd.appendChild(asMsg(m)); asChips(r.chips); asScroll(); haptic(6);
+  }, function(e){ AS.busy = false; ty.remove(); var m = { who: 'a', text: 'تعذّر الحصول على إجابة: ' + e }; bd.appendChild(asMsg(m)); asScroll(); });
+}
+function asClose(){ var o = document.getElementById('asOv'); if (o) o.remove(); document.body.style.overflow = ''; }
+function openAssistant(){
+  if (document.getElementById('asOv')) return;
+  $('menu').classList.add('hide');
+  AS.hist = asLoad();
+  var full = !!(S.dash && S.dash.isManager);
+  var ov = document.createElement('div'); ov.className = 'as-ov'; ov.id = 'asOv';
+  ov.innerHTML = '<div class="as-pn" role="dialog" aria-label="المساعد الذكي"><div class="as-hd"><div class="ic">' + AS_IC + '</div><div><b>المساعد الذكي</b><small>' + (full ? 'صلاحية كاملة · كل بيانات المكتب' : 'يجيب من بياناتك وما يراه الفريق') + '</small></div><span class="sp"></span>' +
+    '<button type="button" id="asClr" title="محادثة جديدة" aria-label="محادثة جديدة">جديدة</button><button type="button" id="asX" aria-label="إغلاق">×</button></div>' +
+    '<div class="as-bd" id="asBd"></div><div class="as-ch" id="asCh"></div><div class="as-note">يجيب من بيانات البوابة مباشرة وبنفس صلاحياتك — لا تخرج البيانات من حساب المكتب</div>' +
+    '<form class="as-in" id="asF"><input id="asIn" autocomplete="off" enterkeyhint="send" placeholder="اسأل مثلاً: ما مواعيد التسليم القريبة؟" maxlength="300"><button type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form></div>';
+  document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+  ov.onclick = function(e){ if (e.target === ov) asClose(); };
+  ov.querySelector('#asX').onclick = asClose;
+  ov.querySelector('#asClr').onclick = function(){ AS.hist = []; asSave(); ov.querySelector('#asBd').innerHTML = ''; asWelcome(); };
+  ov.querySelector('#asF').onsubmit = function(e){ e.preventDefault(); asAsk(ov.querySelector('#asIn').value); };
+  var bd = ov.querySelector('#asBd');
+  if (AS.hist.length){ AS.hist.forEach(function(m){ bd.appendChild(asMsg(m)); }); asChips(full ? ['ملخص اليوم', 'من في المكتب الآن', 'ضغط الفريق'] : ['مهامي المفتوحة', 'مواعيد التسليم القريبة']); asScroll(); }
+  else asWelcome();
+  if (!matchMedia('(pointer:coarse)').matches) setTimeout(function(){ ov.querySelector('#asIn').focus(); }, 200);
+}
+function asWelcome(){
+  var full = !!(S.dash && S.dash.isManager), name = (S.dash && S.dash.name) || '';
+  var m = { who: 'a', text: 'أهلاً ' + name.split(' ').slice(0, 2).join(' ') + ' 👋 أنا مساعد البوابة. اسألني بالعربي عن ' + (full ? 'أي شيء في المكتب: مهام الفريق، والحضور، والضغط، والمشاريع، والمواعيد.' : 'مهامك، ومواعيد تسليمك، وحضورك، والمشاريع، والإجازات.') };
+  document.getElementById('asBd').appendChild(asMsg(m));
+  asChips(full ? ['ملخص اليوم', 'من في المكتب الآن', 'ضغط الفريق', 'المهام المتأخرة', 'أكثر المشاريع نشاطاً هذا الشهر', 'ماذا تستطيع؟']
+               : ['مهامي المفتوحة', 'مواعيد التسليم القريبة', 'ماذا أنجزت هذا الأسبوع', 'حضوري هذا الشهر', 'من في إجازة اليوم', 'ماذا تستطيع؟']);
+}
+(function(){
+  var pill = $('syncPill');
+  if (pill){ var b = document.createElement('button'); b.type = 'button'; b.className = 'asbtn'; b.id = 'asTop'; b.setAttribute('aria-label', 'المساعد الذكي'); b.innerHTML = AS_IC + '<span>اسأل</span>'; b.onclick = openAssistant; pill.parentNode.insertBefore(b, pill); }
+  var menu = $('menu'), first = menu && menu.querySelector('#prefsBtn');
+  if (menu){ var m = document.createElement('button'); m.type = 'button'; m.id = 'asMenu'; m.textContent = '✨ المساعد الذكي'; m.onclick = openAssistant; menu.insertBefore(m, first || menu.firstChild); }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.getElementById('asOv')){ e.stopImmediatePropagation(); asClose(); return; }
+    var typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '');
+    if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.code === 'KeyK' && !$('app').classList.contains('hide')){ e.preventDefault(); openAssistant(); }
+  }, true);
+})();
 
 buildPad();
 S.token = lsGet();
