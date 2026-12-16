@@ -68,7 +68,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.prog{flex-direction:column;text-align:center}.cl h1{font-size:23px}.steps div{font-size:9px}}
 
 /* ================= شاشة المكتب ================= */
-.sc{height:100vh;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#8A1530 0,transparent 60%),linear-gradient(160deg,#2B000B,#4A0012 45%,#2B000B);color:#fff;font-size:clamp(12px,1.05vw,22px);display:grid;grid-template-rows:auto auto auto 1fr auto;gap:1.1em;padding:1.6em 2em}
+.sc{height:100vh;overflow:hidden;background:radial-gradient(1200px 700px at 85% -10%,#8A1530 0,transparent 60%),linear-gradient(160deg,#2B000B,#4A0012 45%,#2B000B);color:#fff;font-size:clamp(12px,1.05vw,22px);display:grid;grid-template-rows:auto auto 1fr auto;gap:1.1em;padding:1.6em 2em}
 .sc .bar{display:flex;align-items:center;justify-content:space-between;gap:1em}
 .sc .brand{display:flex;align-items:center;gap:1.1em}
 .sc .brand .logo{height:3.2em;color:#fff}
@@ -107,7 +107,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .sb{font-size:.72em;border-radius:999px;padding:.15em .7em;font-weight:600;white-space:nowrap}
 .sc .sb.ok{background:rgba(61,220,132,.16);color:#7EE2A8}.sc .sb.go{background:rgba(255,190,90,.16);color:#FFD08A}
 .sc .empty{flex:1;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.5);font-size:1.05em;line-height:1.8}
-.sc .side{display:grid;grid-template-rows:auto 1fr;gap:1.1em;min-height:0}
+.sc .side{display:grid;grid-template-rows:auto auto 1fr;gap:1.1em;min-height:0}
 .sc .team{display:flex;justify-content:space-between;gap:.5em}
 .sc .tm{text-align:center;flex:1}
 .sc .tm .av{width:3.4em;height:3.4em;margin:0 auto .4em;font-size:1.05em;position:relative;border:2px solid transparent}
@@ -125,7 +125,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .fi.att.out{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08)}
 .sc .fi.att p{color:rgba(255,255,255,.75)}
 .sc .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;min-height:0}
-.sc .week{display:flex;align-items:flex-end;gap:.5em;height:auto;flex:1;min-height:6.5em}
+.sc .week{display:flex;align-items:flex-end;gap:.5em;height:6.5em}
 .sc .wk{flex:1;text-align:center;font-size:.7em;color:rgba(255,255,255,.6);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .sc .wk i{display:block;border-radius:.4em .4em .15em .15em;background:rgba(201,112,127,.55);margin-bottom:.4em;min-height:.25em;transition:height 1s}
 .sc .wk.t i{background:linear-gradient(var(--rose),#fff)}.sc .wk.t{color:#fff;font-weight:700}
@@ -178,12 +178,15 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Ple
 .sc .dli .av{width:2.6em;height:2.6em;font-size:.9em;flex:none}
 .sc .empty2{height:100%;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.6);font-size:1.2em}
 /* الإعلانات */
-.sc .ann{display:flex;align-items:center;gap:1em;border-radius:1.2em;padding:.8em 1.3em;background:linear-gradient(90deg,rgba(201,112,127,.35),rgba(201,112,127,.12));border:1px solid rgba(201,112,127,.45);overflow:hidden}
+.sc .annslot{flex:1;min-width:0;margin:0 2.5em;display:flex;justify-content:center}
+.sc .annslot .ann{width:100%;max-width:62em}
+.sc .ann{display:flex;align-items:center;gap:1em;border-radius:1.1em;padding:.55em 1.2em;background:linear-gradient(90deg,rgba(201,112,127,.35),rgba(201,112,127,.12));border:1px solid rgba(201,112,127,.45);overflow:hidden}
 .sc .ann.important{background:linear-gradient(90deg,rgba(255,179,71,.32),rgba(255,179,71,.08));border-color:rgba(255,179,71,.55)}
 .sc .ann.celebrate{background:linear-gradient(90deg,rgba(61,220,132,.28),rgba(61,220,132,.06));border-color:rgba(61,220,132,.45)}
 .sc .ann .ic{font-size:1.8em;flex:none;animation:wig 2.4s ease-in-out infinite}
 @keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
-.sc .ann .tx{flex:1;min-width:0;font-size:1.3em;font-weight:600;line-height:1.5}
+.sc .ann .tx{flex:1;min-width:0;font-size:1.2em;font-weight:600;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .ann .tx small{display:inline!important;margin-inline-start:.8em}
 .sc .ann .tx small{display:block;font-size:.6em;font-weight:400;color:rgba(255,255,255,.65)}
 .sc .ann .more{flex:none;font-size:.8em;color:rgba(255,255,255,.7)}
 .sc .annfx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,0,6,.82);backdrop-filter:blur(8px);animation:fxin .6s ease}
@@ -362,7 +365,7 @@ function renderPages(d){
   $('pg2').innerHTML = dl.length ? '<div class="dlw"><div class="pane"><h3>' + (dl.some(function(a){ return a.overdue; }) ? 'متأخرة وعاجلة' : 'الأقرب موعداً') + ' <span class="lat">Deadlines</span></h3><div class="dl">' + dl.slice(0, half).map(item).join('') + '</div></div>' +
     '<div class="pane"><h3>التالي <span class="lat">' + dl.length + ' مهمة مسندة</span></h3><div class="dl">' + dl.slice(half).map(item).join('') + '</div></div></div>'
     : '<div class="empty2">لا توجد مواعيد تسليم خلال الأسبوعين القادمين ✓</div>';
-  PAGES = [0]; if (pj.length) PAGES.push(1); // صفحة مواعيد التسليم أُلغيت بطلب الإدارة
+  PAGES = [0]; // الرئيسية فقط بطلب الإدارة (أُلغيت صفحتا المشاريع والمواعيد)
   if (PAGES.indexOf(PAGE) === -1) showPage(0);
   paintDots();
   var sec = d.rotate === undefined ? 30 : d.rotate;
@@ -524,13 +527,13 @@ function renderScreen(d){
 function buildScreen(){
   $('root').innerHTML = '<div class="sc tri" id="sc">' +
     '<div class="bar"><div class="brand">' + LOGO + '<span class="sep"></span><div><b>' + esc(DATA.office || 'مكتب اليسر') + '</b><span class="lat">Office live board</span></div></div>' +
+    '<div class="annslot"><div class="ann hide" id="ann"></div></div>' +
     '<div class="clock"><b id="clk"></b><div id="dt"></div></div></div>' +
-    '<div class="ann hide" id="ann"></div>' +
     '<div class="kp" id="kp"></div>' +
     '<div class="pages" id="pages"><div class="pg grid on" id="pg0"><div class="pane"><h3><span>نشاط الفريق اليوم <span class="live"><i></i>مباشر</span></span><span id="feedSum" class="lat"></span></h3><div class="feed" id="feed"></div></div>' +
     '<div class="side"><div class="pane"><h3>الحضور اليوم <span class="lat" id="teamSum"></span></h3><div class="team" id="team"></div></div>' +
     '<div class="row2"><div class="pane"><h3>آخر 7 أيام <span class="lat">Week</span></h3><div class="week" id="week"></div></div><div class="pane"><h3>نجم الشهر <span class="lat">Star</span></h3><div class="star" id="star"></div></div></div>' +
-    '</div></div>' +
+    '<div class="pane"><h3 id="asgTitle"></h3><div class="ls" id="asg"></div></div></div></div>' +
     '<div class="pg" id="pg1"></div><div class="pg" id="pg2"></div></div>' +
     '<div class="ticker"><div class="dots" id="dots"></div><span class="lat">نبني بيُسر · Building with ease</span></div>' +
     '<div class="ov" id="ovSleep"><div class="wrap" id="slpW">' + LOGO + '<b id="slpT"></b><small>خارج ساعات الدوام</small></div></div>' +
