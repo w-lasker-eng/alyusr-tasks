@@ -949,6 +949,37 @@ html[data-theme=dark] .fb-g{background:#123524;color:#7BE0A4}html[data-theme=dar
 .cardhead:has(#asumSeg){flex-wrap:wrap;gap:8px}
 #asumSeg button{white-space:nowrap}
 @media (max-width:480px){#asumSeg{width:100%}#asumSeg button{flex:1}}
+/* ===== مالية الفرع: ترتيب الملف بهوية اليسر ===== */
+.fxbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 10px}
+.fxbar h4{margin:0;font-size:17px;font-weight:800}.fxbar h5,.fxcard h5{margin:0;font-size:15px;font-weight:800}
+.fxtools{display:flex;gap:8px;flex-wrap:wrap}
+.fxtools .add,.fnbar .add{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:13px}
+.fxtools .ghost{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-weight:600;font-size:12.5px}
+.fnbar .add:disabled{opacity:.45}.fnbar select.field{flex:0 1 auto;width:auto;min-width:120px}
+.fxmon{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}.fxmon .field{width:auto;padding:8px 12px;border-radius:12px}
+.fxm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.fnkpi .k em{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-top:2px}
+#fnBody .fnkpi .k{cursor:default}#fnBody .fnkpi .k b{margin:2px 0}
+.fnkpi.fx1{grid-template-columns:minmax(0,280px)}.fnkpi.fx3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+@media(min-width:700px){.fnkpi.fx4{grid-template-columns:repeat(4,1fr)}}
+.fxul{list-style:none;margin:0;padding:0}
+.fxul li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.fxul li:last-child{border:0}.fxul li>span:last-child:not(:first-child){text-align:left}.fxul small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.fxul li>button,.acts button[data-fx],.acts button[data-fgo],.fxul button[data-fx]{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;min-height:34px;flex:none}
+.acts button[data-fx].pri{background:var(--brand);border-color:var(--brand);color:#fff}.acts button[data-fx].ok{border-color:#1E8E57;color:#1E8E57}.acts button[data-fx].no,.fxul button.no{border-color:#B42318;color:#B42318}
+#fnBody .acts,.sheet .acts{display:flex;gap:6px;flex-wrap:wrap}
+.fxcard{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--card)}.fxcard .fxbar{margin-top:0}
+.fxcard h6{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.fxtwo{display:grid;gap:4px 28px}@media(min-width:760px){.fxtwo{grid-template-columns:1fr 1fr}}
+.fxflag{color:var(--amber);font-size:12.5px;font-weight:600;margin:4px 0}.fntbl.fxt small.fxflag{color:var(--amber)}
+.fxprep{border-top:1px solid var(--line);margin-top:14px;padding-top:2px}.fxmiss{margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;color:var(--amber);line-height:1.8}
+.fntbl.fxt th.n{text-align:left}.fntbl.fxt td{vertical-align:top}.fntbl.fxt td.n{direction:rtl}.fntbl.fxt small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:normal}.fntbl.fxt .field{padding:8px 10px;border-radius:10px;font-size:13px}
+@media(max-width:699px){.fntbl.fxt thead{display:none}.fntbl.fxt tr{display:block;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:8px}.fntbl.fxt td,.fntbl.fxt td.n{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 0;text-align:start;white-space:normal}.fntbl.fxt td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none}.fntbl.fxt td>div{text-align:left;min-width:0}.fntbl.fxt td .acts{justify-content:flex-end}.fntbl.fxt td>div:empty{display:none}}
+.fxerr{color:#B42318;font-size:13px;font-weight:600;margin:10px 0 0;min-height:0}.fxerr:empty{display:none}html[data-theme=dark] .fxerr{color:#F7A3AA}
+.fxcalc{flex-wrap:wrap;gap:4px 14px}.fxrc{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+.fnf label small{font-weight:400}
+#fnBody>.ux-note{margin:0 0 10px}
+body.onfin .fab{display:none}
 
 /* قائمة الحساب: تُفتح أسفل الزر دائماً وتمرَّر إن طالت (كانت تتمركز فتختفي أعلاها خارج الشاشة) */
 .menu{position:fixed;z-index:70;margin-top:0;min-width:220px;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -1204,7 +1235,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
     <div id="tab-fin" class="hide">
       <div class="sect"><div class="card">
         <div class="fnhead"><h3>المالية <span class="lat">Finance</span></h3><span class="fnrole" id="fnRole"></span><a class="fnlink" id="fnFile" href="#" target="_blank" rel="noopener">📂 ملف المالية</a></div>
-        <div class="fntabs" id="fnTabs"><button type="button" data-v="sum">الملخص</button><button type="button" data-v="inv">الفواتير</button><button type="button" data-v="pay">المدفوعات</button><button type="button" data-v="iae">تدقيق الإيسته</button><button type="button" data-v="off">العروض</button><button type="button" data-v="rep">التقارير</button></div>
+        <div class="fntabs" id="fnTabs"><button type="button" data-v="sum">نظرة عامة</button><button type="button" data-v="prj">المشاريع</button><button type="button" data-v="exp">المصروفات</button><button type="button" data-v="inv">فواتير العملاء</button><button type="button" data-v="cash">العهدة النقدية</button><button type="button" data-v="mon">إقفال الشهر</button><button type="button" data-v="iae">تدقيق الإيسته</button><button type="button" data-v="off">العروض</button><button type="button" data-v="set">الإعدادات</button></div>
         <div id="fnBody"><div class="skel"><i></i><i></i><i></i></div></div>
       </div></div>
     </div>
@@ -2317,7 +2348,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.29.2';
+var APP_VER = '2026.12.29.3';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -3222,7 +3253,6 @@ function loadJd(){ var b = $('jdBox'); if (!b) return; call('getJoinDates', [S.t
   var _la = loadAdmin; loadAdmin = function(){ _la(); loadJd(); };
 })();
 
-
 /* ================= قسم المالية ================= */
 var FN = { d: null, view: 'sum', f: {}, busy: false };
 var FN_ROLE = { accountant: 'المحاسبة', manager: 'الإدارة', auditor: 'المدقق' };
@@ -3238,8 +3268,7 @@ function fnBadge(s){
 function fnOpts(list, cur){ return list.map(function(x){ return '<option' + (x === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
 function fnDl(id, list){ return '<datalist id="' + id + '">' + (list || []).map(function(x){ return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; }
 function fnUniq(arr){ var o = {}, out = []; arr.forEach(function(x){ x = String(x || '').trim(); if (x && !o[x]){ o[x] = 1; out.push(x); } }); return out; }
-function fnClients(){ var d = FN.d || {}; return fnUniq([].concat((d.invoices || []).map(function(i){ return i.client; }), (d.offers || []).map(function(o){ return o.client; }), (d.payments || []).filter(function(p){ return p.kind === 'مقبوض'; }).map(function(p){ return p.party; }))); }
-function fnProjects(){ return fnUniq([].concat((S.dash && S.dash.projects) || [], ((FN.d || {}).invoices || []).map(function(i){ return i.project; }))); }
+function fnClients(){ var d = FN.d; return fnUniq(d.fx.invoices.map(function(i){ return i.client; }).concat(d.offers.map(function(o){ return o.client; }))); }
 
 function fnLoad(silent){
   var box = $('fnBody'); if (!box) return;
@@ -3250,45 +3279,18 @@ function fnSet(d){ FN.d = d; fnPaint(); }
 function fnPaint(){
   var d = FN.d; if (!d) return;
   $('fnRole').textContent = FN_ROLE[d.role] || '';
-  $('fnFile').href = d.fileUrl;
-  var cnt = { sum: 0, inv: d.sum.overdue, pay: d.canApprove ? d.sum.pendingAppr : 0, iae: d.canAudit ? d.sum.iaePending + (d.canFinal ? d.sum.iaeToApprove : 0) : 0, off: d.sum.offersSoon, rep: 0 };
+  $('fnFile').classList.toggle('hide', !d.fileUrl); if (d.fileUrl) $('fnFile').href = d.fileUrl;
+  var X = d.fx, cnt = { inv: fxInvs().filter(function(x){ return x.s.status === 'overdue'; }).length, exp: X.expenses.filter(function(e){ return fxCan('expense.approve', e) || (e.createdBy === d.me && e.status === 'returned' && fxCan('expense.submit', e)); }).length, iae: d.canAudit ? d.sum.iaePending + (d.canFinal ? d.sum.iaeToApprove : 0) : d.sum.iaeFix, off: d.sum.offersSoon };
   Array.prototype.forEach.call(document.querySelectorAll('#fnTabs button'), function(b){
     b.classList.toggle('on', b.dataset.v === FN.view);
     var n = cnt[b.dataset.v]; b.innerHTML = b.dataset.l + (n ? '<i>' + n + '</i>' : ''); if (b.dataset.v === FN.view){ var tb = $('fnTabs'); tb.scrollLeft = b.offsetLeft - tb.clientWidth + b.offsetWidth + 20 < 0 ? b.offsetLeft - 20 : tb.scrollLeft; try { b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (e) {} }
   });
-  ({ sum: fnSum, inv: fnInv, pay: fnPay, iae: fnIae, off: fnOff, rep: fnRep })[FN.view]();
+  ({ sum: fnSum, prj: fnPrj, exp: fnExp, inv: fnInv, cash: fnCash, mon: fnMon, iae: fnIae, off: fnOff, set: fnSet2 })[FN.view]();
 }
 function fnGo(v){ FN.view = v; FN.f = {}; fnPaint(); }
 
-/* ---------- الملخص ---------- */
-function fnSum(){
-  var d = FN.d, s = d.sum, h = '';
-  h += '<div class="fnkpi">' +
-    '<button class="k" type="button" onclick="fnGo(\'inv\')"><b>' + fnMoney(s.outstanding) + '</b><span>مستحقات لم تُحصَّل</span></button>' +
-    '<button class="k' + (s.overdue ? ' warn' : '') + '" type="button" onclick="FN.view=\'inv\';FN.f={st:\'متأخرة\'};fnPaint()"><b>' + s.overdue + '</b><span>فواتير متأخرة</span>' + (s.overdue ? '<small>' + fnMoney(s.overdueAmt) + '</small>' : '') + '</button>' +
-    '<button class="k" type="button" onclick="FN.view=\'pay\';FN.f={k:\'مقبوض\'};fnPaint()"><b>' + fnMoney(s.inMonth) + '</b><span>مقبوضات هذا الشهر</span></button>' +
-    '<button class="k" type="button" onclick="FN.view=\'pay\';FN.f={k:\'مصروف\'};fnPaint()"><b>' + fnMoney(s.outMonth) + '</b><span>مصروفات هذا الشهر</span></button>' +
-    '<button class="k' + (s.offersSoon ? ' warn' : '') + '" type="button" onclick="fnGo(\'off\')"><b>' + s.offersOpen + '</b><span>عروض قيد الإعداد</span>' + (s.offersSoon ? '<small>' + s.offersSoon + ' تسليمها خلال 3 أيام</small>' : '') + '</button>' +
-    '<button class="k' + (s.iaePending ? ' warn' : '') + '" type="button" onclick="fnGo(\'iae\')"><b>' + s.iaePending + '</b><span>بنود إيسته بانتظار التدقيق</span></button>' +
-  '</div>';
-  var todo = [];
-  if (d.canApprove) d.payments.filter(function(p){ return p.appr === 'بانتظار الاعتماد'; }).forEach(function(p){ todo.push(fnPayRow(p)); });
-  if (d.canFinal) d.iaeste.filter(function(x){ return x.status === 'مطابق'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
-  if (d.canAudit && !d.canFinal) d.iaeste.filter(function(x){ return x.status === 'بانتظار التدقيق'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
-  if (d.role === 'accountant') d.iaeste.filter(function(x){ return x.status === 'عليه ملاحظة' || x.status === 'مرفوض'; }).slice(0, 5).forEach(function(x){ todo.push(fnIaeRow(x)); });
-  d.invoices.filter(function(i){ return i.status === 'متأخرة'; }).slice(0, 5).forEach(function(i){ todo.push(fnInvRow(i)); });
-  d.offers.filter(function(o){ return (o.stage === 'قيد الإعداد' || o.stage === 'مراجعة') && o.daysLeft != null && o.daysLeft <= 3; }).forEach(function(o){ todo.push(fnOffRow(o)); });
-  h += '<div class="fnsec">يحتاج انتباهك</div>' + (todo.length ? '<div class="fnl">' + todo.join('') + '</div>' : '<div class="fnempty">لا شيء معلّق الآن ✓</div>');
-  h += '<div class="fnsec">إضافة سريعة</div><div class="fnbar">' +
-    '<button class="ghost" type="button" onclick="fnInvForm()">🧾 فاتورة</button><button class="ghost" type="button" onclick="fnPayForm({kind:\'مقبوض\'})">⬇️ تحصيل</button>' +
-    '<button class="ghost" type="button" onclick="fnPayForm({kind:\'مصروف\'})">⬆️ مصروف</button><button class="ghost" type="button" onclick="fnIaeForm()">🎓 بند إيسته</button>' +
-    '<button class="ghost" type="button" onclick="fnOffForm()">📐 عرض</button></div>';
-  if (d.canFinal) h += '<p class="ux-note">حدّ الاعتماد: مصروفات المحاسبة فوق <b>' + fnMoney(d.limit) + '</b> تحتاج اعتمادك. <a href="#" onclick="fnLimit();return false">تغيير</a></p>';
-  else if (d.role === 'accountant') h += '<p class="ux-note">المصروف فوق ' + fnMoney(d.limit) + ' يُرسَل للمدير للاعتماد تلقائياً.</p>';
-  $('fnBody').innerHTML = h;
-}
 function fnLimit(){
-  var ov = sheet('حدّ اعتماد المصروفات', 'أي مصروف تسجّله المحاسبة فوق هذا المبلغ ينتظر اعتماد المدير أو المدقق.',
+  var ov = sheet('حدّ اعتماد المصروفات', 'ما تسجّله المحاسبة ضمن هذا المبلغ وبلا أي تنبيه يُعتمد تلقائياً، وما عداه ينتظر المدير أو المدقق. ضع 0 ليمر كل مصروف بالاعتماد.',
     '<div class="fnf"><label class="w">المبلغ (ر.س)<input class="field" id="fnLim" type="number" min="0" value="' + FN.d.limit + '"></label></div><div class="fnbtns"><button class="btn pri" id="fnLimS" type="button">حفظ</button></div>');
   ov.querySelector('#fnLimS').onclick = function(){ fnSave('setFinLimit', [S.token, ov.querySelector('#fnLim').value], ov, 'تم تحديث الحد'); };
 }
@@ -3306,99 +3308,685 @@ function fnFilterBar(chips, key, ph, addHtml){
 function fnBindQ(render){ var q = $('fnQ'); if (q) q.oninput = function(){ FN.f.q = q.value; render(); }; render(); }
 function fnMatch(o, fields){ var q = (FN.f.q || '').trim(); if (!q) return true; return fields.some(function(k){ return String(o[k] || '').indexOf(q) !== -1; }); }
 
-/* ---------- الفواتير ---------- */
-function fnInvRow(i){
-  return '<button class="fnr" type="button" onclick="fnInvForm(\'' + i.id + '\')"><div class="m"><b>' + esc(i.client) + (i.project ? ' · ' + esc(i.project) : '') + '</b><small>' + esc(i.no) + ' · ' + fnDate(i.date) +
-    (i.due ? ' · الاستحقاق ' + fnDate(i.due) : '') + (i.paid > 0 && i.remaining > 0 ? ' · المتبقي ' + fnMoney(i.remaining) : '') + '</small></div><div class="v"><b>' + fnMoney(i.total) + '</b>' + fnBadge(i.status) + '</div></button>';
-}
-function fnInv(){
-  var chips = [['', 'الكل'], ['صادرة', 'صادرة'], ['متأخرة', 'متأخرة'], ['مدفوعة جزئياً', 'جزئياً'], ['مدفوعة', 'مدفوعة'], ['مسودة', 'مسودة'], ['ملغاة', 'ملغاة']];
-  $('fnBody').innerHTML = fnFilterBar(chips, 'st', 'ابحث بالعميل أو المشروع أو الرقم', '<button class="add" type="button" onclick="fnInvForm()">+ فاتورة</button>');
-  fnBindQ(function(){
-    var ls = FN.d.invoices.filter(function(i){ return (!FN.f.st || i.status === FN.f.st) && fnMatch(i, ['client', 'project', 'no', 'desc']); });
-    var tot = ls.reduce(function(a, i){ return a + (i.status === 'ملغاة' ? 0 : i.remaining); }, 0);
-    $('fnList').innerHTML = ls.length ? '<p class="ux-note" style="margin:0 0 2px">' + ls.length + ' فاتورة · المتبقي ' + fnMoney(tot) + '</p>' + ls.map(fnInvRow).join('') : '<div class="fnempty">لا توجد فواتير' + (FN.f.st || FN.f.q ? ' مطابقة' : ' بعد — أضف أول فاتورة') + '</div>';
+/* قواعد المالية: دوال حساب خالصة مشتركة بين الخادم والواجهة. المبالغ بالهللة (عدد صحيح). */
+var FinanceRules = (function () {
+  'use strict';
+  const VAT_PERCENT = 15;
+
+  class RuleError extends Error {
+    constructor(code) { super(code); this.code = code; }
+  }
+  const fail = (code) => { throw new RuleError(code); };
+
+  // ---------- money and dates ----------
+  /** '1,234.50' or Arabic digits -> 123450. Returns null when it is not a valid amount. */
+  function toHalalas(input) {
+    const s = String(input == null ? '' : input).trim()
+      .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/٫/g, '.').replace(/[,٬\s]/g, '');
+    if (!/^\d{1,10}(\.\d{1,2})?$/.test(s)) return null;
+    const [whole, frac = ''] = s.split('.');
+    return Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+  }
+  const toDecimal = (h) => (h < 0 ? '-' : '') + Math.floor(Math.abs(h) / 100) + '.' + String(Math.abs(h) % 100).padStart(2, '0');
+
+  /** mode: 'included' (15% inside the total), 'none', or 'manual' (vat given). */
+  function splitVat(total, mode, manualVat) {
+    const vat = mode === 'included' ? Math.round((total * VAT_PERCENT) / (100 + VAT_PERCENT))
+      : mode === 'manual' ? manualVat : 0;
+    return { net: total - vat, vat, total };
+  }
+
+  function isDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+    const d = new Date(s + 'T00:00:00Z');
+    return !isNaN(d) && d.toISOString().slice(0, 10) === s;
+  }
+  const monthOf = (date) => date.slice(0, 7);
+  function nextMonth(m) {
+    const [y, mo] = m.split('-').map(Number);
+    return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`;
+  }
+
+  // ---------- months ----------
+  const isClosed = (state, month) => state.batches.some((b) => b.month === month);
+  /** A late document keeps its real date but is reported in the first open month. */
+  function periodFor(state, date) {
+    let m = monthOf(date);
+    while (isClosed(state, m)) m = nextMonth(m);
+    return m;
+  }
+
+  // ---------- permissions ----------
+  const editable = ['draft', 'returned'];
+  /** المدير والمدقق يعتمدان. لا أحد يعتمد مصروفه. المحاسبة لا تعتمد إلا إذا لم يوجد معتمد آخر غير صاحب القيد. */
+  function mayApprove(state, user, e) {
+    if (user.role === 'manager') return true;
+    const creator = state.users.find((u) => u.id === e.createdBy);
+    return user.role === 'finance' && !!creator && creator.role === 'manager' && !state.users.some((u) => u.role === 'manager' && u.id !== e.createdBy);
+  }
+  const isFin = (user) => user.role === 'finance' || user.role === 'manager';
+  function can(state, user, action, e) {
+    if (!isFin(user)) return false;
+    const owner = e && e.createdBy === user.id;
+    const locked = e && isClosed(state, e.period);
+    switch (action) {
+      case 'expense.create': return true;
+      case 'expense.view': return true;
+      case 'expense.edit':
+        return !locked && !e.reversalOf && ((owner && editable.includes(e.status)) ||
+          (user.role === 'finance' && [...editable, 'submitted'].includes(e.status)));
+      case 'expense.delete': return !locked && owner && editable.includes(e.status);
+      case 'expense.submit': return !locked && owner && editable.includes(e.status);
+      case 'expense.approve':
+        return !locked && !owner && e.status === 'submitted' && mayApprove(state, user, e);
+      case 'expense.return':
+        return !locked && !owner && ['submitted', 'approved'].includes(e.status) && mayApprove(state, user, e);
+      case 'expense.reverse':
+        return !!locked && !e.reversalOf && !state.expenses.some((x) => x.reversalOf === e.id);
+      case 'finance.view': return true;
+      case 'finance.write': return true;
+      default: return false;
+    }
+  }
+  // ---------- expenses ----------
+  /** Hard errors: the record cannot be saved. Returns a list of codes. */
+  function expenseErrors(e, today) {
+    const out = [];
+    if (!isDate(e.date)) out.push('date_invalid');
+    else if (e.date > today) out.push('date_future');
+    if (!String(e.supplier || '').trim()) out.push('supplier_required');
+    if (!e.category) out.push('category_required');
+    if (!Number.isSafeInteger(e.total) || e.total <= 0) out.push('total_invalid');
+    if (!Number.isSafeInteger(e.vat) || e.vat < 0 || e.vat > e.total) out.push('vat_invalid');
+    else if (e.net + e.vat !== e.total) out.push('sum_mismatch');
+    if (e.supplierVat && !/^3\d{13}3$/.test(e.supplierVat)) out.push('vat_number_invalid');
+    return out;
+  }
+  const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  /** Soft warnings: saved, but a person should look. Plain rules, not AI. */
+  function expenseWarnings(e, all) {
+    if (e.reversalOf) return [];
+    const out = [];
+    if (!e.receiptId) out.push('no_receipt');
+    if (e.vat > 0 && !e.supplierVat) out.push('no_vat_number');
+    if (e.vat > 0 && Math.abs(e.vat - Math.round((e.net * VAT_PERCENT) / 100)) > 1) out.push('vat_not_15');
+    const reversed = new Set(all.filter((x) => x.reversalOf).map((x) => x.reversalOf));
+    const dup = !reversed.has(e.id) && all.some((x) => {
+      if (x.id === e.id || x.reversalOf || reversed.has(x.id)) return false;
+      const sameSupplier = norm(x.supplier) === norm(e.supplier) || (e.supplierVat && x.supplierVat === e.supplierVat);
+      if (!sameSupplier) return false;
+      if (norm(e.docNo) && norm(x.docNo)) return norm(e.docNo) === norm(x.docNo);
+      return x.date === e.date && x.total === e.total;
+    });
+    if (dup) out.push('possible_duplicate');
+    return out;
+  }
+
+  const log = (user, at, action, note) => ({ by: user.id, at, action, ...(note ? { note } : {}) });
+
+  function saveExpense(state, user, input, ctx) {
+    const old = state.expenses.find((x) => x.id === input.id);
+    if (old && !can(state, user, 'expense.edit', old)) fail('not_allowed');
+    const errors = expenseErrors(input, ctx.today);
+    if (errors.length) fail(errors[0]);
+    const fields = ['date', 'supplier', 'supplierVat', 'docNo', 'description', 'category', 'project', 'method', 'net', 'vat', 'total', 'receiptId', 'receiptName'];
+    const data = Object.fromEntries(fields.map((k) => [k, input[k] === undefined ? '' : input[k]]));
+    data.period = periodFor(state, input.date);
+    if (old) {
+      const show = (k, v) => (['net', 'vat', 'total'].includes(k) ? toDecimal(v) : v || '-');
+      const changed = fields.filter((k) => k !== 'receiptId' && old[k] !== data[k]).map((k) => `${k}: ${show(k, old[k])} > ${show(k, data[k])}`).join('; ');
+      Object.assign(old, data);
+      if (changed) old.history.push(log(user, ctx.now, 'edited', changed));
+      return old;
+    }
+    const ai = input.origin === 'ai';
+    if (ai && input.reviewed !== true) fail('review_required');
+    // Keep what the person changed, so suggestion quality can be measured later.
+    const fixed = ai ? Object.keys(input.suggested || {}).filter((k) => input.suggested[k] !== data[k]) : [];
+    const e = {
+      id: input.id, ...data, origin: ai ? 'ai' : 'manual', status: 'draft', createdBy: user.id,
+      history: [ai ? log(user, ctx.now, 'created_ai', fixed.length ? fixed.join(', ') : '') : log(user, ctx.now, 'created')],
+    };
+    state.expenses.push(e);
+    return e;
+  }
+
+  /** Last known VAT number and category for a supplier. A plain lookup, not AI. */
+  function recallSupplier(state, name) {
+    const past = state.expenses.filter((e) => !e.reversalOf && norm(name) && norm(e.supplier) === norm(name));
+    const last = past[past.length - 1];
+    return last ? { supplierVat: ([...past].reverse().find((e) => e.supplierVat) || {}).supplierVat || '', category: last.category } : null;
+  }
+
+  /**
+   * Checks what an AI service returned before a person sees it. Anything malformed is dropped and
+   * reported as unread. This can only catch bad formats, not wrong values: a person must compare.
+   */
+  function cleanSuggestion(state, raw, today) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const text = (v, max) => (typeof v === 'string' && v.trim() && v.trim().length <= max ? v.trim() : null);
+    const amount = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : null);
+    const got = {
+      date: isDate(src.date) && src.date <= today ? src.date : null,
+      supplier: text(src.supplier, 120),
+      supplierVat: /^3\d{13}3$/.test(src.supplierVat || '') ? src.supplierVat : null,
+      docNo: text(src.docNo, 60),
+      category: state.settings.categories.some((c) => c.id === src.category) ? src.category : null,
+      total: amount(src.total) || null,
+      vat: amount(src.vat),
+    };
+    if (got.total !== null && got.vat !== null && got.vat > got.total) got.vat = null;
+    const values = Object.fromEntries(Object.entries(got).filter(([, v]) => v !== null));
+    return { values, unread: Object.keys(got).filter((k) => got[k] === null) };
+  }
+
+  function moveExpense(state, user, id, action, ctx, note) {
+    const e = state.expenses.find((x) => x.id === id) || fail('not_found');
+    if (!can(state, user, 'expense.' + action, e)) fail('not_allowed');
+    if (action === 'return' && !String(note || '').trim()) fail('reason_required');
+    e.status = { submit: 'submitted', approve: 'approved', return: 'returned' }[action];
+    e.history.push(log(user, ctx.now, e.status, note));
+    return e;
+  }
+
+  /** Closed records never change. A mistake is cancelled by an equal negative record in the open month. */
+  function reverseExpense(state, user, id, newId, ctx, note) {
+    const e = state.expenses.find((x) => x.id === id) || fail('not_found');
+    if (!can(state, user, 'expense.reverse', e)) fail('not_allowed');
+    if (!String(note || '').trim()) fail('reason_required');
+    const r = {
+      ...e, id: newId, date: ctx.today, period: periodFor(state, ctx.today), net: -e.net, vat: -e.vat, total: -e.total,
+      reversalOf: e.id, receiptId: '', receiptName: '', status: 'submitted', createdBy: user.id, history: [log(user, ctx.now, 'reversal', note)],
+    };
+    state.expenses.push(r);
+    return r;
+  }
+
+  // ---------- client invoices (issued elsewhere, only recorded here) ----------
+  function saveInvoice(state, user, inv, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    if (!isDate(inv.date)) fail('date_invalid');
+    if (inv.date > ctx.today) fail('date_future');
+    if (!norm(inv.number)) fail('number_required');
+    if (state.invoices.some((x) => norm(x.number) === norm(inv.number))) fail('number_exists');
+    if (!Number.isSafeInteger(inv.total) || inv.total <= 0) fail('total_invalid');
+    if (!Number.isSafeInteger(inv.vat) || inv.vat < 0 || inv.vat > inv.total) fail('vat_invalid');
+    if (inv.net + inv.vat !== inv.total) fail('sum_mismatch');
+    const rec = { ...inv, retention: 0, retentionReleased: '', dueDate: '' };
+    if (inv.kind === 'credit') {
+      const orig = state.invoices.find((x) => x.id === inv.creditOf && x.kind === 'invoice') || fail('original_required');
+      const credited = state.invoices.filter((x) => x.creditOf === orig.id).reduce((s, x) => s + x.total, 0);
+      if (credited + inv.total > orig.total) fail('credit_too_large');
+      rec.client = orig.client; rec.project = orig.project;
+    } else {
+      if (!norm(inv.client)) fail('client_required');
+      if (!isDate(inv.dueDate) || inv.dueDate < inv.date) fail('due_invalid');
+      if (!Number.isSafeInteger(inv.retention) || inv.retention < 0 || inv.retention > inv.total) fail('retention_invalid');
+      rec.creditOf = ''; rec.dueDate = inv.dueDate; rec.retention = inv.retention;
+    }
+    rec.period = periodFor(state, inv.date);
+    rec.history = [log(user, ctx.now, 'created')];
+    state.invoices.push(rec);
+    return rec;
+  }
+
+  function invoiceStatus(state, inv, today) {
+    const paid = state.payments.filter((p) => p.invoiceId === inv.id).reduce((s, p) => s + p.amount, 0);
+    const credited = state.invoices.filter((x) => x.creditOf === inv.id).reduce((s, x) => s + x.total, 0);
+    const open = inv.total - paid - credited;
+    const held = inv.retentionReleased ? 0 : Math.max(0, Math.min(inv.retention, open));
+    const dueNow = open - held;
+    const status = open <= 0 ? 'settled' : dueNow <= 0 ? 'retention_only' : inv.dueDate < today ? 'overdue' : paid > 0 ? 'part_paid' : 'unpaid';
+    return { paid, credited, open, held, dueNow, status };
+  }
+
+  function addPayment(state, user, p, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    const inv = state.invoices.find((x) => x.id === p.invoiceId && x.kind === 'invoice') || fail('not_found');
+    if (!isDate(p.date)) fail('date_invalid');
+    if (p.date > ctx.today) fail('date_future');
+    if (!Number.isSafeInteger(p.amount) || p.amount <= 0) fail('total_invalid');
+    if (p.amount > invoiceStatus(state, inv, ctx.today).open) fail('payment_too_large');
+    const rec = { ...p, period: periodFor(state, p.date), createdBy: user.id, at: ctx.now };
+    state.payments.push(rec);
+    return rec;
+  }
+
+  function releaseRetention(state, user, id, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    const inv = state.invoices.find((x) => x.id === id) || fail('not_found');
+    if (!inv.retention || inv.retentionReleased) fail('not_allowed');
+    inv.retentionReleased = ctx.today;
+    inv.history.push(log(user, ctx.now, 'retention_released'));
+  }
+
+  // ---------- projects ----------
+  /**
+   * Work and costs are compared before VAT; money owed by the client includes VAT.
+   * 'left' is NOT profit: salaries, engineers' time and shared costs are not in it.
+   */
+  function projectSummary(state, code, today) {
+    const p = state.settings.projects.find((x) => x.code === code) || {};
+    const invs = state.invoices.filter((i) => i.project === code);
+    const exps = state.expenses.filter((e) => e.project === code);
+    const invoiced = invs.reduce((s, i) => s + (i.kind === 'credit' ? -i.net : i.net), 0);
+    const st = invs.filter((i) => i.kind === 'invoice').map((i) => invoiceStatus(state, i, today));
+    const sum = (k) => st.reduce((s, x) => s + x[k], 0);
+    const costs = exps.reduce((s, e) => s + e.net, 0);
+    const contract = Number.isSafeInteger(p.contract) ? p.contract : null;
+    const overdue = st.filter((x) => x.status === 'overdue').reduce((s, x) => s + x.dueNow, 0);
+    const warnings = [];
+    if (contract === null) warnings.push('no_contract');
+    else {
+      if (invoiced > contract) warnings.push('over_invoiced');
+      if (costs > contract) warnings.push('costs_over_contract');
+    }
+    if (costs > 0 && invoiced <= 0) warnings.push('costs_not_invoiced');
+    else if (costs > invoiced) warnings.push('costs_over_invoiced');
+    if (overdue > 0) warnings.push('client_overdue');
+    return {
+      contract, invoiced, toInvoice: contract === null ? null : Math.max(0, contract - invoiced),
+      collected: sum('paid'), unpaid: sum('dueNow'), overdue, held: sum('held'),
+      costs, unapproved: exps.filter((e) => e.status !== 'approved').reduce((s, e) => s + e.net, 0), left: invoiced - costs, warnings,
+    };
+  }
+
+  // ---------- petty cash ----------
+  function addCash(state, user, c, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    if (!isDate(c.date)) fail('date_invalid');
+    if (c.date > ctx.today) fail('date_future');
+    if (!['received', 'returned_to_main'].includes(c.type)) fail('type_invalid');
+    if (!Number.isSafeInteger(c.amount) || c.amount <= 0) fail('total_invalid');
+    const rec = { ...c, period: periodFor(state, c.date), createdBy: user.id, at: ctx.now };
+    state.cash.push(rec);
+    return rec;
+  }
+  /** Cash has left the box once it was spent, so unapproved petty-cash expenses count too. */
+  function cashLedger(state) {
+    const rows = [
+      ...state.cash.map((c) => ({ date: c.date, id: c.id, kind: c.type, text: c.note, amount: c.type === 'received' ? c.amount : -c.amount })),
+      ...state.expenses.filter((e) => e.method === 'petty_cash').map((e) => ({ date: e.date, id: e.id, kind: e.reversalOf ? 'reversal' : 'expense', text: e.supplier, amount: -e.total })),
+    ].sort((a, b) => a.date.localeCompare(b.date) || b.amount - a.amount);
+    let balance = 0;
+    rows.forEach((r) => { balance += r.amount; r.balance = balance; });
+    return { rows, balance };
+  }
+
+  // ---------- month end ----------
+  const recordsIn = (state, month) => ({
+    expenses: state.expenses.filter((x) => x.period === month),
+    invoices: state.invoices.filter((x) => x.period === month),
+    payments: state.payments.filter((x) => x.period === month),
+    cash: state.cash.filter((x) => x.period === month),
   });
+  function allMonths(state) {
+    const s = new Set(state.batches.map((b) => b.month));
+    ['expenses', 'invoices', 'payments', 'cash'].forEach((k) => state[k].forEach((x) => s.add(x.period)));
+    return [...s].sort();
+  }
+  function monthTotals(state, month) {
+    const r = recordsIn(state, month);
+    const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+    const signed = (k) => r.invoices.reduce((s, x) => s + (x.kind === 'credit' ? -x[k] : x[k]), 0);
+    return {
+      expenseCount: r.expenses.length, expenseNet: sum(r.expenses, 'net'), expenseVat: sum(r.expenses, 'vat'), expenseTotal: sum(r.expenses, 'total'),
+      invoiceCount: r.invoices.length, invoiceNet: signed('net'), invoiceVat: signed('vat'), invoiceTotal: signed('total'),
+      paymentTotal: sum(r.payments, 'amount'),
+    };
+  }
+  function closeBlockers(state, month, today) {
+    if (isClosed(state, month)) return ['already_closed'];
+    const out = [];
+    if (monthOf(today) <= month) out.push('month_not_over');
+    if (allMonths(state).some((m) => m < month && !isClosed(state, m))) out.push('earlier_month_open');
+    if (recordsIn(state, month).expenses.some((e) => e.status !== 'approved')) out.push('unapproved_expenses');
+    return out;
+  }
+  function closeMonth(state, user, month, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    const b = closeBlockers(state, month, ctx.today);
+    if (b.length) fail(b[0]);
+    const batch = { month, closedBy: user.id, closedAt: ctx.now, totals: monthTotals(state, month), confirmedAt: '', reference: '' };
+    state.batches.push(batch);
+    return batch;
+  }
+  function confirmBatch(state, user, month, reference, ctx) {
+    if (!can(state, user, 'finance.write')) fail('not_allowed');
+    const b = state.batches.find((x) => x.month === month) || fail('not_found');
+    if (b.confirmedAt) fail('not_allowed');
+    if (!norm(reference)) fail('reference_required');
+    b.confirmedAt = ctx.now; b.reference = reference.trim();
+  }
+
+  // ---------- preparation for Qoyod ----------
+  const supplierRef = (state, name) => (state.settings.supplierRefs || {})[norm(name)] || '';
+  /** What is still missing before a month can be copied into Qoyod's purchase invoice template. */
+  function qoyodGaps(state, month) {
+    const all = recordsIn(state, month).expenses, list = all.filter((e) => !e.reversalOf);
+    const uniq = (a) => [...new Set(a)];
+    return {
+      location: list.length > 0 && !norm(state.settings.qoyodLocation),
+      suppliers: uniq(list.filter((e) => !supplierRef(state, e.supplier)).map((e) => e.supplier)),
+      categories: uniq(list.filter((e) => !norm((state.settings.categories.find((c) => c.id === e.category) || {}).product)).map((e) => e.category)),
+      projects: uniq(list.filter((e) => e.project && !norm((state.settings.projects.find((p) => p.code === e.project) || {}).qoyodName)).map((e) => e.project)),
+      byHand: all.length - list.length,
+    };
+  }
+
+  // ---------- export ----------
+  /** Text that starts like a formula is neutralised so Excel cannot run it. Money is passed as {money}. */
+  function csvCell(v) {
+    if (v && typeof v === 'object' && 'money' in v) return toDecimal(v.money);
+    let s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  const toCsv = (rows) => '\uFEFF' + rows.map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  const money = (h) => ({ money: h });
+
+  function exportCsv(state, month, type) {
+    const r = recordsIn(state, month);
+    const who = (id) => (state.users.find((u) => u.id === id) || {}).name || id;
+    const code = (name) => (state.settings.categories.find((c) => c.id === name) || {});
+    const branch = state.settings.branch;
+    if (type === 'expenses') {
+      return toCsv([['Record ID', 'Branch', 'Report month', 'Document date', 'Supplier', 'Supplier VAT number', 'Document number', 'Description', 'Category', 'Project code', 'Payment method', 'Net SAR', 'VAT SAR', 'Total SAR', 'Receipt attached', 'Status', 'Entered by', 'Cancels record'],
+        ...r.expenses.map((e) => [e.id, branch, e.period, e.date, e.supplier, e.supplierVat, e.docNo, e.description, code(e.category).en || e.category, e.project, e.method, money(e.net), money(e.vat), money(e.total), e.receiptId ? 'yes' : 'no', e.status, who(e.createdBy), e.reversalOf])]);
+    }
+    if (type === 'invoices') {
+      return toCsv([['Record ID', 'Branch', 'Report month', 'Type', 'Official number', 'Issued from', 'Date', 'Due date', 'Client', 'Project code', 'Stage', 'Net SAR', 'VAT SAR', 'Total SAR', 'Retention SAR', 'Credits record', 'Qoyod note'],
+        ...r.invoices.map((i) => { const s = i.kind === 'credit' ? -1 : 1; return [i.id, branch, i.period, i.kind, i.number, i.source, i.date, i.dueDate, i.client, i.project, i.stage, money(s * i.net), money(s * i.vat), money(s * i.total), money(i.retention), i.creditOf, i.source === 'src_qoyod' ? 'Already in Qoyod: do not import again' : 'Ask main branch before importing']; })]);
+    }
+    if (type === 'qoyod') {
+      // A worksheet to copy into Qoyod's own template. It is not itself an importable file.
+      const set = state.settings;
+      return toCsv([['Reference', 'Supplier reference number', 'Supplier name (check only)', 'Location', 'Issue date', 'Project', 'Product code', 'Description', 'Amount before VAT SAR', 'VAT SAR', 'Total SAR', 'Supplier document number', 'Payment method (check only)'],
+        ...r.expenses.filter((e) => !e.reversalOf).map((e) => [e.id, supplierRef(state, e.supplier), e.supplier, set.qoyodLocation, e.date, (set.projects.find((p) => p.code === e.project) || {}).qoyodName, code(e.category).product, e.description || code(e.category).en, money(e.net), money(e.vat), money(e.total), e.docNo, e.method])]);
+    }
+    if (type === 'payments') {
+      return toCsv([['Record ID', 'Branch', 'Report month', 'Date', 'Official invoice number', 'Amount SAR', 'Method', 'Reference'],
+        ...r.payments.map((p) => [p.id, branch, p.period, p.date, (state.invoices.find((i) => i.id === p.invoiceId) || {}).number, money(p.amount), p.method, p.reference])]);
+    }
+    if (type === 'cash') {
+      return toCsv([['Record ID', 'Branch', 'Report month', 'Date', 'Type', 'Amount SAR', 'Note'],
+        ...r.cash.map((c) => [c.id, branch, c.period, c.date, c.type, money(c.type === 'received' ? c.amount : -c.amount), c.note])]);
+    }
+    return fail('type_invalid');
+  }
+
+  /** تصحيح إدخال خاطئ في شهر لم يُقفل. الفاتورة لا تُحذف وعليها دفعات أو إشعارات. */
+  function removable(state, kind, r) {
+    if (!r || isClosed(state, r.period)) return false;
+    if (kind === 'invoices') return !state.payments.some((p) => p.invoiceId === r.id) && !state.invoices.some((x) => x.creditOf === r.id);
+    return kind === 'payments' || kind === 'cash';
+  }
+  return { VAT_PERCENT, RuleError, toHalalas, toDecimal, splitVat, isDate, monthOf, nextMonth, isClosed, periodFor, can, expenseErrors, expenseWarnings, saveExpense, moveExpense, reverseExpense, saveInvoice, invoiceStatus, addPayment, releaseRetention, recallSupplier, cleanSuggestion, projectSummary, qoyodGaps, normName: norm, addCash, cashLedger, recordsIn, allMonths, monthTotals, removable, closeBlockers, closeMonth, confirmBatch, csvCell, exportCsv };
+})();
+/* ---------- مالية الفرع ---------- */
+var FXT = {
+  cat: function(id){ var c = FN.d.fx.settings.categories.filter(function(x){ return x.id === id; })[0]; return c ? c.ar : id; },
+  method: { petty_cash: 'العهدة النقدية', bank_transfer: 'تحويل بنكي', card: 'بطاقة الشركة', employee_paid: 'دفعها موظف وتُعاد له', cheque: 'شيك' },
+  st: { draft: ['مسودة', 'n'], submitted: ['بانتظار الاعتماد', 'a'], approved: ['معتمد', 'g'], returned: ['معاد', 'r'], locked: ['شهر مقفل', 'b'] },
+  inv: { settled: ['مسددة', 'g'], retention_only: ['المتبقي محتجز فقط', 'b'], overdue: ['متأخرة', 'r'], part_paid: ['مسددة جزئياً', 'a'], unpaid: ['لم تستحق بعد', 'n'] },
+  src: { src_qoyod: 'قيود (الفرع الرئيسي)', src_other: 'نظام آخر' },
+  warn: { no_receipt: 'بدون إيصال', no_vat_number: 'لا يوجد رقم ضريبي للمورد', vat_not_15: 'الضريبة ليست 15%', possible_duplicate: 'قد يكون مكرراً' },
+  pw: { no_contract: 'لا توجد قيمة للعقد', over_invoiced: 'المفوتر أعلى من قيمة العقد', costs_over_contract: 'المصروفات أعلى من قيمة العقد', costs_not_invoiced: 'توجد مصروفات ولم تصدر أي فاتورة', costs_over_invoiced: 'المصروفات أعلى من المفوتر', client_overdue: 'دفعة العميل متأخرة' },
+  block: { month_not_over: 'لم ينتهِ الشهر بعد', earlier_month_open: 'أقفل الشهر السابق أولاً', unapproved_expenses: 'توجد مصروفات غير معتمدة' },
+  cash: { received: 'مستلم من الفرع الرئيسي', returned_to_main: 'معاد إلى الفرع الرئيسي', expense: 'مصروف', reversal: 'مصروف ملغى' },
+  hist: { created: 'أُنشئ', edited: 'عُدّل', submitted: 'أُرسل للاعتماد', approved: 'اعتُمد', auto_approved: 'اعتُمد تلقائياً (ضمن الحد وبلا تنبيهات)', returned: 'أُعيد', reversal: 'أُنشئ قيد إلغاء', retention_released: 'استُحق المحتجز' },
+  field: { date: 'التاريخ', supplier: 'المورد', supplierVat: 'الرقم الضريبي', docNo: 'رقم الإيصال', description: 'الغرض', category: 'التصنيف', project: 'المشروع', method: 'الدفع', net: 'قبل الضريبة', vat: 'الضريبة', total: 'الإجمالي', receiptName: 'الإيصال' }
+};
+var FR = FinanceRules;
+function fxMe(){ return { id: FN.d.me, role: FN.d.role === 'accountant' ? 'finance' : 'manager' }; }
+function fxCan(a, e){ return FR.can(FN.d.fx, fxMe(), a, e); }
+function fxM(h){ return '<bdi dir="ltr" class="fxm">' + FR.toDecimal(h).replace(/\B(?=(\d{3})+\.)/g, ',') + '</bdi>'; }
+function fxL(v){ return '<bdi dir="ltr">' + esc(v) + '</bdi>'; }
+function fxTag(p){ return '<span class="fb fb-' + p[1] + '">' + esc(p[0]) + '</span>'; }
+function fxPj(c){ return c || 'عام (بدون مشروع)'; }
+function fxBtn(act, id, label, cls){ return '<button type="button" class="' + (cls || '') + '" data-fx="' + act + '" data-id="' + esc(id) + '">' + label + '</button>'; }
+function fxTable(heads, rows, empty){
+  if (!rows.length) return '<div class="fnempty">' + empty + '</div>';
+  return '<div class="fnwrap"><table class="fntbl fxt"><thead><tr>' + heads.map(function(h){ return '<th' + (h[1] ? ' class="n"' : '') + '>' + h[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function(r){ return '<tr>' + r.map(function(c, i){ return '<td data-l="' + heads[i][0] + '"' + (heads[i][1] ? ' class="n"' : '') + '><div>' + c + '</div></td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
 }
-function fnInvForm(id){
-  var i = id ? FN.d.invoices.filter(function(x){ return x.id === id; })[0] : null;
-  i = i || { date: fnToday(), vatPct: 15, manual: 'صادرة' };
-  var ov = sheet(id ? 'فاتورة ' + i.no : 'فاتورة جديدة', id ? 'أنشأتها ' + esc(i.by || '') + (i.edited ? ' · آخر تعديل ' + esc(i.edited) : '') : 'الرقم يُولَّد تلقائياً. الفاتورة الإلكترونية الرسمية تصدر من برنامج المحاسبة — هنا للمتابعة.',
-    '<div class="fnf">' +
-    '<label class="w">العميل<input class="field" id="fi_client" list="fnDlC" value="' + esc(i.client || '') + '" autocomplete="off">' + fnDl('fnDlC', fnClients()) + '</label>' +
-    '<label>المشروع<input class="field" id="fi_project" list="fnDlP" value="' + esc(i.project || '') + '" autocomplete="off">' + fnDl('fnDlP', fnProjects()) + '</label>' +
-    '<label>رقم الفاتورة<input class="field" id="fi_no" value="' + esc(i.no || '') + '" placeholder="تلقائي"></label>' +
-    '<label class="w">الوصف<input class="field" id="fi_desc" value="' + esc(i.desc || '') + '" placeholder="مثال: الدفعة الثانية — التصميم المعماري"></label>' +
-    '<label>المبلغ قبل الضريبة<input class="field" id="fi_net" type="number" step="0.01" min="0" inputmode="decimal" value="' + (i.net || '') + '"></label>' +
-    '<label>الضريبة %<input class="field" id="fi_vat" type="number" step="0.01" min="0" value="' + (i.vatPct != null ? i.vatPct : 15) + '"></label>' +
-    '<div class="fntot"><span>الإجمالي شامل الضريبة</span><b id="fi_tot">—</b></div>' +
-    '<label>تاريخ الإصدار<input class="field" id="fi_date" type="date" value="' + esc(i.date || '') + '"></label>' +
-    '<label>تاريخ الاستحقاق<input class="field" id="fi_due" type="date" value="' + esc(i.due || '') + '"></label>' +
-    '<label>الحالة<select class="field" id="fi_manual">' + fnOpts(['صادرة', 'مسودة', 'ملغاة'], i.manual || 'صادرة') + '</select></label>' +
-    '<label>رابط ملف الفاتورة<input class="field" id="fi_link" type="url" dir="ltr" value="' + esc(i.link || '') + '" placeholder="https://drive.google.com/…"></label>' +
-    '<label class="w">ملاحظات<textarea class="field" id="fi_notes">' + esc(i.notes || '') + '</textarea></label>' +
-    (id ? '<p class="fnhint">المدفوع ' + fnMoney(i.paid) + ' · المتبقي ' + fnMoney(i.remaining) + ' — حالة «مدفوعة/متأخرة» تُحسب تلقائياً من التحصيلات وتاريخ الاستحقاق.</p>' : '') +
-    '</div><div class="fnbtns"><button class="btn pri" type="button" id="fi_save">حفظ</button>' + (id && i.remaining > 0 && i.status !== 'ملغاة' ? '<button class="btn sec" type="button" id="fi_pay">⬇️ تسجيل تحصيل</button>' : '') + '</div>');
-  var q = function(k){ return ov.querySelector('#fi_' + k); };
-  var tot = function(){ var n = +q('net').value || 0, p = +q('vat').value || 0; q('tot').textContent = fnMoney(Math.round(n * (100 + p)) / 100); };
-  q('net').oninput = tot; q('vat').oninput = tot; tot();
-  q('save').onclick = function(){
-    fnSave('saveInvoice', [S.token, { id: id || '', client: q('client').value, project: q('project').value, no: q('no').value, desc: q('desc').value, net: q('net').value, vatPct: q('vat').value,
-      date: q('date').value, due: q('due').value, manual: q('manual').value, link: q('link').value, notes: q('notes').value }], ov, id ? 'تم تحديث الفاتورة ✓' : 'أُضيفت الفاتورة ✓');
-  };
-  if (q('pay')) q('pay').onclick = function(){ ov.close(); fnPayForm({ kind: 'مقبوض', party: i.client, project: i.project, inv: i.no, amount: i.remaining }); };
+function fxHead(t, right){ return '<div class="fxbar"><h4>' + t + '</h4>' + (right ? '<div class="fxtools">' + right + '</div>' : '') + '</div>'; }
+function fxFig(l, v, s, w){ return '<div class="k' + (w ? ' warn' : '') + '"><span>' + l + '</span><b>' + v + '</b>' + (s ? '<em>' + s + '</em>' : '') + '</div>'; }
+function fxExpTag(e){ return fxTag(FXT.st[FR.isClosed(FN.d.fx, e.period) ? 'locked' : e.status]); }
+function fxWarn(e){ return FR.expenseWarnings(e, FN.d.fx.expenses).map(function(w){ return FXT.warn[w]; }); }
+function fxInvs(){ var d = FN.d; return d.fx.invoices.filter(function(i){ return i.kind === 'invoice'; }).map(function(i){ return { i: i, s: FR.invoiceStatus(d.fx, i, d.today) }; }); }
+/* كل حفظ له رقم طلب ثابت: لو تكرر الإرسال بسبب الشبكة لا يُسجَّل القيد مرتين */
+function fxDo(action, data, ov, msg, btn){ var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); fnSave('finDo', [S.token, action, data, rid], ov, msg, btn); }
+function fxAsk(q, label, fn){ var ov = sheet(q, '', '<div class="fnbtns"><button class="btn pri" type="button">' + label + '</button><button class="btn sec" type="button">إلغاء</button></div>'); ov.querySelector('.btn.sec').onclick = ov.close; ov.querySelector('.btn.pri').onclick = function(){ fn(ov); }; }
+function fxIn(k, label, v, attrs, wide){ return '<label' + (wide ? ' class="w"' : '') + ' data-f="' + k + '">' + label + '<input class="field" name="' + k + '" value="' + esc(v == null ? '' : v) + '" ' + (attrs || '') + '></label>'; }
+function fxSel(k, label, opts, v, wide){ return '<label' + (wide ? ' class="w"' : '') + ' data-f="' + k + '">' + label + '<select class="field" name="' + k + '">' + opts.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (o[0] === (v || '') ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; }
+var FX_DEC = 'inputmode="decimal" dir="ltr" autocomplete="off"';
+/* نافذة نموذج موحّدة */
+function fxForm(title, sub, body, onSave, o){
+  o = o || {};
+  var ov = sheet(esc(title), sub || '', '<form class="fxform" novalidate><div class="fnf">' + body + '</div><p class="fxerr" role="alert"></p><div class="fnbtns"><button class="btn pri" type="submit">' + (o.label || 'حفظ') + '</button>' + (o.second ? '<button class="btn sec" type="button" data-second>' + o.second + '</button>' : '') + '</div></form>');
+  var f = ov.querySelector('form'), vals = function(){ var v = {}; Array.prototype.forEach.call(f.elements, function(e){ if (e.name && e.type !== 'file') v[e.name] = e.value; }); return v; };
+  var go = function(second){ f.querySelector('.fxerr').textContent = ''; var m = onSave(vals(), ov, second); if (m) f.querySelector('.fxerr').textContent = m; };
+  f.onsubmit = function(e){ e.preventDefault(); go(false); };
+  if (o.second) f.querySelector('[data-second]').onclick = function(){ go(true); };
+  f.addEventListener('input', function(){ f.querySelector('.fxerr').textContent = ''; });
+  if (o.live){ var run = function(){ o.live(vals(), f); }; f.addEventListener('input', run); f.addEventListener('change', run); run(); }
+  return ov;
+}
+function fxVatFields(v, label){
+  return fxIn('total', label, v.total ? FR.toDecimal(v.total) : '', FX_DEC) + fxSel('vatMode', 'الضريبة', [['included', '15% مشمولة'], ['none', 'لا توجد ضريبة'], ['manual', 'إدخال مبلغ الضريبة']], v.mode) +
+    fxIn('vatAmount', 'مبلغ الضريبة (ر.س)', v.vat ? FR.toDecimal(v.vat) : '', FX_DEC) + '<div class="fntot fxcalc" aria-live="polite"></div>';
+}
+function fxAmt(v){ var t = FR.toHalalas(v.total), x = v.vatMode === 'manual' ? FR.toHalalas(v.vatAmount) : 0; return t && x !== null ? FR.splitVat(t, v.vatMode, x) : null; }
+function fxLiveVat(v, f){
+  f.querySelector('[data-f=vatAmount]').style.display = v.vatMode === 'manual' ? '' : 'none';
+  var a = fxAmt(v), z = '—'; f.querySelector('.fxcalc').innerHTML = '<span>قبل الضريبة ' + (a ? fxM(a.net) : z) + '</span><span>الضريبة ' + (a ? fxM(a.vat) : z) + '</span><span>الإجمالي <b>' + (a ? fxM(a.total) : z) + '</b></span>' +
+    (a && a.vat > 0 && Math.abs(a.vat - Math.round(a.net * 15 / 100)) > 1 ? '<span class="fxflag">⚠ الضريبة ليست 15%</span>' : '');
+}
+function fxProjOpts(){ return [['', 'عام (بدون مشروع)']].concat(FN.d.fx.settings.projects.map(function(p){ return [p.code, p.code]; })); }
+
+/* ---------- نظرة عامة ---------- */
+function fnSum(){
+  var d = FN.d, X = d.fx, T = d.today, m = FN.f.m || FR.monthOf(T), tot = FR.monthTotals(X, m), open = X.expenses.filter(function(e){ return !FR.isClosed(X, e.period); });
+  var months = fnUniq(FR.allMonths(X).concat([FR.monthOf(T), m])).sort().reverse(), invs = fxInvs(), sum = function(a, f){ return a.reduce(function(s, x){ return s + f(x); }, 0); };
+  var due = sum(invs, function(x){ return Math.max(0, x.s.dueNow); }), late = invs.filter(function(x){ return x.s.status === 'overdue'; }), over = sum(late, function(x){ return x.s.dueNow; });
+  var bal = FR.cashLedger(X).balance, wait = open.filter(function(e){ return e.status === 'submitted'; }), w = function(c){ return open.filter(function(e){ return FR.expenseWarnings(e, X.expenses).indexOf(c) !== -1; }).length; };
+  var al = [['مصروفات بانتظار الاعتماد', wait.length, 'exp', 'submitted'], ['مصروفات معادة للتصحيح', open.filter(function(e){ return e.status === 'returned'; }).length, 'exp', 'returned'], ['مصروفات قد تكون مكررة', w('possible_duplicate'), 'exp', 'w:possible_duplicate'], ['مصروفات بدون إيصال', w('no_receipt'), 'exp', 'w:no_receipt'],
+    ['فواتير عملاء متأخرة', late.length, 'inv', ''], ['مشاريع عليها تنبيه', X.settings.projects.filter(function(p){ return FR.projectSummary(X, p.code, T).warnings.length; }).length, 'prj', ''], ['رصيد العهدة سالب: تحقق من دفعة غير مسجلة', bal < 0 ? 1 : 0, 'cash', ''], ['أشهر مقفلة لم يؤكدها الفرع الرئيسي', X.batches.filter(function(b){ return !b.confirmedAt; }).length, 'mon', ''],
+    ['بنود إيسته بانتظار التدقيق', d.sum.iaePending, 'iae', 'بانتظار التدقيق'], ['بنود إيسته بانتظار الاعتماد النهائي', d.canFinal ? d.sum.iaeToApprove : 0, 'iae', 'مطابق'], ['بنود إيسته تحتاج تصحيحاً', d.role === 'accountant' ? d.sum.iaeFix : 0, 'iae', ''], ['عروض تسليمها خلال 3 أيام', d.sum.offersSoon, 'off', '']].filter(function(a){ return a[1]; });
+  var by = {}; FR.recordsIn(X, m).expenses.forEach(function(e){ by[e.project] = (by[e.project] || 0) + e.total; });
+  $('fnBody').innerHTML = fxHead('نظرة عامة', '<label class="fxmon">الشهر <select class="field" data-fset="m">' + months.map(function(x){ return '<option' + (x === m ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>') +
+    '<div class="fnkpi fx4">' + fxFig('المصروفات · ' + fxL(m), fxM(tot.expenseTotal), 'شاملة الضريبة، بجميع الحالات') + fxFig('بانتظار الاعتماد', fxM(sum(wait, function(e){ return e.total; })), 'العدد ' + wait.length) +
+    fxFig('المتبقي من العهدة', fxM(bal), 'ر.س', bal < 0) + fxFig('المتبقي على العملاء', fxM(due), 'بدون المحتجز · متأخر ' + fxM(over), over > 0) + '</div>' +
+    '<div class="fnsec">يحتاج إلى متابعة</div>' + (al.length ? '<ul class="fxul">' + al.map(function(a){ return '<li><span>' + a[0] + (a[2] === 'cash' ? '' : ': <b>' + a[1] + '</b>') + '</span><button type="button" data-fgo="' + a[2] + '" data-st="' + esc(a[3]) + '">فتح</button></li>'; }).join('') + '</ul>' : '<div class="fnempty">لا يوجد ما يحتاج إلى متابعة ✓</div>') +
+    '<div class="fnsec">المصروفات حسب المشروع · ' + fxL(m) + '</div>' + fxTable([['المشروع'], ['الإجمالي', 1]], Object.keys(by).sort(function(a, b){ return by[b] - by[a]; }).map(function(p){ return [esc(fxPj(p)), fxM(by[p])]; }), 'لا توجد مصروفات في هذا الشهر');
 }
 
-/* ---------- المدفوعات ---------- */
-function fnPayRow(p){
-  var d = FN.d, pend = p.appr === 'بانتظار الاعتماد';
-  return '<div class="fnr"><div class="m" onclick="fnPayForm(\'' + p.id + '\')" style="cursor:pointer"><b>' + (p.kind === 'مقبوض' ? '⬇️ ' : '⬆️ ') + esc(p.party) + '</b><small>' + esc(p.cat || '') + ' · ' + fnDate(p.date) + ' · ' + esc(p.method || '') +
-    (p.inv ? ' · ' + esc(p.inv) : '') + (p.project ? ' · ' + esc(p.project) : '') + (pend ? ' · سجّلتها ' + esc(p.by) : '') + '</small>' +
-    (pend && d.canApprove ? '<div class="acts"><button class="ok" type="button" onclick="event.stopPropagation();fnAppr(\'' + p.id + '\',1,this)">✓ اعتماد</button><button class="no" type="button" onclick="event.stopPropagation();fnAppr(\'' + p.id + '\',0,this)">رفض</button></div>' : '') +
-    '</div><div class="v"><b style="color:' + (p.kind === 'مقبوض' ? 'var(--ok)' : 'var(--ink)') + '">' + (p.kind === 'مقبوض' ? '+' : '−') + fnMoney(p.amount) + '</b>' + (p.kind === 'مصروف' || p.appr !== 'معتمد' ? fnBadge(p.appr) : '') + '</div></div>';
+/* ---------- المشاريع ---------- */
+function fnPrj(){
+  var X = FN.d.fx, T = FN.d.today, li = function(l, v, s){ return '<li><span>' + l + '</span><span><b>' + v + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</span></li>'; };
+  $('fnBody').innerHTML = fxHead('المشاريع', fxBtn('newproj', '', '+ إضافة مشروع', 'add')) + '<p class="ux-note">هذا ليس ربحاً: لا يشمل الرواتب ووقت المهندسين والتكاليف المشتركة مثل الإيجار.</p>' +
+    (X.settings.projects.map(function(p){
+      var s = FR.projectSummary(X, p.code, T);
+      return '<section class="fxcard"><div class="fxbar"><h5>' + esc(p.code) + '</h5><div class="acts">' + fxBtn('proj', p.code, 'المصروفات والفواتير') + fxBtn('editproj', p.code, 'تعديل') + '</div></div>' + (s.warnings.length ? '<p class="fxflag">⚠ ' + s.warnings.map(function(w){ return FXT.pw[w]; }).join(' · ') + '</p>' : '') +
+        '<div class="fxtwo"><div><h6>الأعمال والتكاليف قبل الضريبة</h6><ul class="fxul">' + li('قيمة العقد', s.contract === null ? 'غير محددة' : fxM(s.contract)) + li('المفوتر', fxM(s.invoiced)) + li('المتبقي للفوترة', s.toInvoice === null ? '—' : fxM(s.toInvoice)) + li('المصروفات المباشرة', fxM(s.costs), s.unapproved ? fxM(s.unapproved) + ' غير معتمد بعد' : '') + li('المفوتر ناقص المصروفات المباشرة', fxM(s.left)) + '</ul></div>' +
+        '<div><h6>مستحقات العميل شاملة الضريبة</h6><ul class="fxul">' + li('المحصّل', fxM(s.collected)) + li('غير المسدد', fxM(s.unpaid), s.overdue ? 'متأخر ' + fxM(s.overdue) : '') + li('المحتجز', fxM(s.held)) + '</ul></div></div></section>';
+    }).join('') || '<div class="fnempty">لا توجد مشاريع بعد. أضف مشروعاً لتظهر أرقامه وليُختار في المصروفات والفواتير.</div>');
 }
-function fnAppr(id, ok, btn){ fnSave('approvePayment', [S.token, id, !!ok], null, ok ? 'اعتُمد المصروف ✓' : 'رُفض المصروف', btn); }
-function fnPay(){
-  var chips = [['', 'الكل'], ['مقبوض', 'المقبوضات'], ['مصروف', 'المصروفات'], ['بانتظار الاعتماد', 'بانتظار الاعتماد']];
-  $('fnBody').innerHTML = fnFilterBar(chips, 'k', 'ابحث بالطرف أو المشروع أو المرجع', '<button class="add" type="button" onclick="fnPayForm({kind:\'مقبوض\'})">+ تحصيل</button><button class="add" type="button" onclick="fnPayForm({kind:\'مصروف\'})">+ مصروف</button>');
+function fxProjForm(code){
+  var p = code ? FN.d.fx.settings.projects.filter(function(x){ return x.code === code; })[0] : null;
+  var known = {}; FN.d.fx.settings.projects.forEach(function(x){ known[x.code] = 1; });
+  fxForm(p ? 'تعديل المشروع' : 'إضافة مشروع', p ? esc(p.code) : 'اختر من مشاريع البوابة أو اكتب اسماً جديداً.',
+    (p ? '' : fxIn('code', 'اسم المشروع', '', 'maxlength="120" list="fxDlP" autocomplete="off"', 1) + fnDl('fxDlP', ((S.dash && S.dash.projects) || []).filter(function(x){ return !known[x]; }))) +
+    fxIn('contract', 'قيمة العقد قبل الضريبة (ر.س)', p && p.contract !== null ? FR.toDecimal(p.contract) : '', FX_DEC + ' placeholder="اختياري"') + fxIn('qoyodName', 'اسم المشروع في قيود', p ? p.qoyodName : '', 'maxlength="80" placeholder="اختياري"'),
+    function(v, ov){ if (!p && !v.code.trim()) return 'اكتب اسم المشروع.'; if (v.contract.trim() && FR.toHalalas(v.contract) === null) return 'قيمة العقد غير صحيحة.'; v.code = p ? p.code : v.code; v.isNew = !p; fxDo('project', v, ov); });
+}
+function fxProjView(code){
+  var X = FN.d.fx, line = function(r){ return '<li><span>' + esc(r[1]) + '<small>' + fnDate(r[0]) + ' · ' + esc(r[2]) + '</small></span><b>' + fxM(r[3]) + '</b></li>'; }, list = function(a){ return a.length ? '<ul class="fxul">' + a.sort(function(x, y){ return y[0].localeCompare(x[0]); }).map(line).join('') + '</ul>' : '<p class="ux-note">لا توجد سجلات بعد.</p>'; };
+  sheet(esc(code), 'المبالغ قبل الضريبة', '<div class="fnsec">فواتير العملاء</div>' + list(X.invoices.filter(function(i){ return i.project === code; }).map(function(i){ return [i.date, i.number, i.kind === 'credit' ? 'إشعار دائن' : i.stage || 'فاتورة', i.kind === 'credit' ? -i.net : i.net]; })) +
+    '<div class="fnsec">المصروفات المباشرة</div>' + list(X.expenses.filter(function(e){ return e.project === code; }).map(function(e){ return [e.date, e.supplier, FXT.cat(e.category), e.net]; })));
+}
+
+/* ---------- المصروفات ---------- */
+function fnExp(){
+  var X = FN.d.fx, months = fnUniq(X.expenses.map(function(e){ return e.period; })).sort().reverse(), st = FN.f.st || '';
+  var opt = function(v, l, c){ return '<option value="' + v + '"' + (v === c ? ' selected' : '') + '>' + l + '</option>'; };
+  $('fnBody').innerHTML = fxHead('المصروفات', fxBtn('newexp', '', '+ إضافة مصروف', 'add')) + '<div class="fnbar"><input class="field" type="search" id="fnQ" placeholder="ابحث بالمورد أو الرقم أو الغرض" value="' + esc(FN.f.q || '') + '">' +
+    '<select class="field" data-fset="mm" aria-label="الشهر">' + opt('', 'كل الأشهر', FN.f.mm || '') + months.map(function(m){ return opt(m, m, FN.f.mm); }).join('') + '</select>' +
+    '<select class="field" data-fset="st" aria-label="الحالة">' + opt('', 'كل الحالات', st) + ['draft', 'submitted', 'approved', 'returned'].map(function(k){ return opt(k, FXT.st[k][0], st); }).join('') + ['no_receipt', 'possible_duplicate', 'no_vat_number', 'vat_not_15'].map(function(k){ return opt('w:' + k, '⚠ ' + FXT.warn[k], st); }).join('') + '</select></div><div id="fnList"></div>';
   fnBindQ(function(){
-    var k = FN.f.k || '';
-    var ls = FN.d.payments.filter(function(p){ return (!k || p.kind === k || p.appr === k) && fnMatch(p, ['party', 'project', 'ref', 'inv', 'cat', 'notes']); });
-    var tin = 0, tout = 0; ls.forEach(function(p){ if (p.appr === 'مرفوض' || p.appr === 'بانتظار الاعتماد') return; if (p.kind === 'مقبوض') tin += p.amount; else tout += p.amount; });
-    $('fnList').innerHTML = ls.length ? '<p class="ux-note" style="margin:0 0 2px">مقبوض ' + fnMoney(tin) + ' · مصروف ' + fnMoney(tout) + '</p>' + ls.map(fnPayRow).join('') : '<div class="fnempty">لا توجد حركات' + (k || FN.f.q ? ' مطابقة' : ' بعد') + '</div>';
+    var q = FR.normName(FN.f.q), s = FN.f.st || '', ls = X.expenses.filter(function(e){
+      if (FN.f.mm && e.period !== FN.f.mm) return false;
+      if (s && FR.isClosed(X, e.period)) return false;
+      if (s.indexOf('w:') === 0 ? FR.expenseWarnings(e, X.expenses).indexOf(s.slice(2)) === -1 : s && e.status !== s) return false;
+      return !q || FR.normName([e.supplier, e.docNo, e.description, e.id, e.project].join(' ')).indexOf(q) !== -1; }).sort(function(a, b){ return b.date.localeCompare(a.date) || b.id.localeCompare(a.id); });
+    $('fnList').innerHTML = (ls.length ? '<p class="ux-note">' + 'العدد ' + ls.length + ' · الإجمالي ' + fxM(ls.reduce(function(a, e){ return a + e.total; }, 0)) + ' ر.س</p>' : '') + fxTable([['التاريخ'], ['المورد'], ['الدفع'], ['الضريبة', 1], ['الإجمالي', 1], ['الحالة'], ['الإجراءات']], ls.map(function(e){
+      var w = fxWarn(e), a = [['submit', 'إرسال للاعتماد', 'pri'], ['approve', 'اعتماد', 'ok'], ['return', 'إعادة', ''], ['edit', 'تعديل', ''], ['delete', 'حذف', 'no'], ['reverse', 'إلغاء القيد', '']].filter(function(k){ return fxCan('expense.' + k[0], e); }).map(function(k){ return fxBtn('x-' + k[0], e.id, k[1], k[2]); }).join('') + (e.reversalOf ? '' : fxBtn('x-copy', e.id, 'نسخ')) + fxBtn('x-view', e.id, 'التفاصيل');
+      return [fnDate(e.date) + (FR.monthOf(e.date) !== e.period ? '<small>مدرج في ' + fxL(e.period) + '</small>' : ''), '<b>' + esc(e.supplier) + '</b><small>' + esc(FXT.cat(e.category)) + ' · ' + esc(fxPj(e.project)) + '</small>' + (e.reversalOf ? '<small>يلغي قيداً سابقاً</small>' : '') + (w.length ? '<small class="fxflag">⚠ ' + w.join('، ') + '</small>' : ''),
+        FXT.method[e.method], fxM(e.vat), '<b>' + fxM(e.total) + '</b>', fxExpTag(e), '<div class="acts">' + a + '</div>'];
+    }), FN.f.q || s || FN.f.mm ? 'لا توجد مصروفات مطابقة' : 'لا توجد مصروفات بعد');
   });
 }
-function fnPayForm(x){
-  var d = FN.d, p = typeof x === 'string' ? d.payments.filter(function(y){ return y.id === x; })[0] : null, id = p ? p.id : '';
-  p = p || Object.assign({ date: fnToday(), method: 'تحويل بنكي' }, x || {});
-  var inc = p.kind === 'مقبوض';
-  var openInv = d.invoices.filter(function(i){ return (i.remaining > 0 && i.status !== 'ملغاة' && i.status !== 'مسودة') || i.no === p.inv; });
-  var locked = id && p.appr === 'معتمد' && p.kind === 'مصروف' && d.role === 'accountant' && p.amount > d.limit;
-  var ov = sheet(id ? (inc ? 'تحصيل' : 'مصروف') + ' — ' + esc(p.party) : inc ? 'تسجيل تحصيل من عميل' : 'تسجيل مصروف',
-    id ? 'سجّلها ' + esc(p.by || '') + (p.apprBy ? ' · الاعتماد: ' + esc(p.apprBy) : '') + (p.edited ? ' · آخر تعديل ' + esc(p.edited) : '') : (inc ? 'اربطه بالفاتورة لتتحدث حالتها تلقائياً.' : (d.role === 'accountant' ? 'المصروف فوق ' + fnMoney(d.limit) + ' يُرسَل للمدير للاعتماد.' : '')),
-    '<div class="fnf">' +
-    '<label>النوع<select class="field" id="fp_kind">' + fnOpts(['مقبوض', 'مصروف'], p.kind || 'مصروف') + '</select></label>' +
-    '<label>التاريخ<input class="field" id="fp_date" type="date" value="' + esc(p.date || '') + '"></label>' +
-    '<label class="w"><span id="fp_pl">' + (inc ? 'العميل' : 'الجهة المستفيدة') + '</span><input class="field" id="fp_party" list="fnDlC2" value="' + esc(p.party || '') + '" autocomplete="off">' + fnDl('fnDlC2', fnClients()) + '</label>' +
-    '<label class="w" id="fp_invw"' + (inc ? '' : ' style="display:none"') + '>الفاتورة المرتبطة<select class="field" id="fp_inv"><option value="">— بدون —</option>' +
-      openInv.map(function(i){ return '<option value="' + esc(i.no) + '"' + (i.no === p.inv ? ' selected' : '') + '>' + esc(i.no + ' · ' + i.client + ' · متبقٍ ' + fnMoney(i.remaining)) + '</option>'; }).join('') + '</select></label>' +
-    '<label>المبلغ (ر.س)<input class="field" id="fp_amount" type="number" step="0.01" min="0" inputmode="decimal" value="' + (p.amount || '') + '"></label>' +
-    '<label>التصنيف<select class="field" id="fp_cat">' + fnOpts(d.lists.cats, p.cat || (inc ? 'تحصيل من عميل' : 'أخرى')) + '</select></label>' +
-    '<label>طريقة الدفع<select class="field" id="fp_method">' + fnOpts(d.lists.methods, p.method) + '</select></label>' +
-    '<label>المرجع / رقم الحوالة<input class="field" id="fp_ref" value="' + esc(p.ref || '') + '"></label>' +
-    '<label>المشروع<input class="field" id="fp_project" list="fnDlP2" value="' + esc(p.project || '') + '" autocomplete="off">' + fnDl('fnDlP2', fnProjects()) + '</label>' +
-    '<label>رابط الإيصال<input class="field" id="fp_link" type="url" dir="ltr" value="' + esc(p.link || '') + '" placeholder="https://…"></label>' +
-    '<label class="w">ملاحظات<textarea class="field" id="fp_notes">' + esc(p.notes || '') + '</textarea></label>' +
-    (locked ? '<p class="fnhint">⛔ هذا المصروف معتمد — تعديله يحتاج المدير.</p>' : '') +
-    '</div><div class="fnbtns"><button class="btn pri" type="button"' + (locked ? ' disabled' : '') + '>حفظ</button></div>');
-  var q = function(k){ return ov.querySelector('#fp_' + k); };
-  q('kind').onchange = function(){ var i = q('kind').value === 'مقبوض'; q('invw').style.display = i ? '' : 'none'; q('pl').textContent = i ? 'العميل' : 'الجهة المستفيدة'; if (i) q('cat').value = 'تحصيل من عميل'; else if (q('cat').value === 'تحصيل من عميل') q('cat').value = 'أخرى'; };
-  q('inv').onchange = function(){ var i = openInv.filter(function(x){ return x.no === q('inv').value; })[0]; if (i){ if (!q('party').value) q('party').value = i.client; if (!q('project').value) q('project').value = i.project || ''; if (!q('amount').value) q('amount').value = i.remaining; } };
-  ov.querySelector('.btn.pri').onclick = function(){
-    fnSave('savePayment', [S.token, { id: id, kind: q('kind').value, date: q('date').value, party: q('party').value, inv: q('inv').value, amount: q('amount').value, cat: q('cat').value,
-      method: q('method').value, ref: q('ref').value, project: q('project').value, link: q('link').value, notes: q('notes').value }], ov);
-  };
+/* تصغير صورة الإيصال قبل الرفع */
+function fxFile(f, cb){
+  if (['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].indexOf(f.type) === -1) return cb('استخدم صورة JPG أو PNG أو WebP أو ملف PDF.');
+  if (f.size > 10 * 1024 * 1024) return cb('حجم الملف أكبر من 10 ميجابايت.');
+  var raw = function(){ var r = new FileReader(); r.onload = function(){ cb(null, { name: f.name.slice(0, 120), mime: f.type, data: String(r.result).split(',')[1] }); }; r.onerror = function(){ cb('تعذّرت قراءة الملف.'); }; r.readAsDataURL(f); };
+  if (f.type === 'application/pdf' || f.size < 600000) return raw();
+  var u = URL.createObjectURL(f), im = new Image();
+  im.onload = function(){ var k = Math.min(1, 2000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); cb(null, { name: f.name.replace(/\.[^.]+$/, '').slice(0, 110) + '.jpg', mime: 'image/jpeg', data: c.toDataURL('image/jpeg', .85).split(',')[1] }); };
+  im.onerror = raw; im.src = u;
 }
+function fxExpForm(e, pre){
+  var X = FN.d.fx, v = e || Object.assign({ date: FN.d.today, method: 'petty_cash', project: '', category: '' }, pre || {});
+  var mode = v.total === undefined ? 'included' : v.vat === 0 ? 'none' : v.vat === FR.splitVat(v.total, 'included').vat ? 'included' : 'manual', canSend = !e || fxCan('expense.submit', e);
+  var note = FN.d.role === 'accountant' ? 'ضمن ' + fnMoney(FN.d.limit) + ' وبلا تنبيهات يُعتمد تلقائياً، وما عداه يصل للمدير والمدقق.' : 'يعتمده مدير آخر أو المدقق: لا أحد يعتمد مصروفه بنفسه.';
+  var ov = fxForm(e ? 'تعديل المصروف' : 'إضافة مصروف', note,
+    fxIn('date', 'تاريخ الإيصال', v.date, 'type="date" max="' + FN.d.today + '"') + fxIn('supplier', 'المورد', v.supplier, 'maxlength="120" list="fxDlS" autocomplete="off"') + fnDl('fxDlS', fnUniq(X.expenses.map(function(x){ return x.supplier; }))) +
+    fxVatFields({ total: v.total, vat: v.vat, mode: mode }, 'المبلغ المدفوع (ر.س)') + fxSel('category', 'التصنيف', [['', 'اختر']].concat(X.settings.categories.map(function(c){ return [c.id, c.ar]; })), v.category) + fxSel('project', 'المشروع', fxProjOpts(), v.project) +
+    fxSel('method', 'طريقة الدفع', ['petty_cash', 'bank_transfer', 'card', 'employee_paid'].map(function(m){ return [m, FXT.method[m]]; }), v.method) + fxIn('docNo', 'رقم الإيصال أو الفاتورة', v.docNo, 'maxlength="60" dir="ltr"') +
+    fxIn('supplierVat', 'الرقم الضريبي للمورد', v.supplierVat, 'maxlength="15" inputmode="numeric" dir="ltr" placeholder="15 رقماً يبدأ وينتهي بـ 3"') + fxIn('description', 'الغرض', v.description, 'maxlength="200"') +
+    '<label class="w">صورة الإيصال أو ملف PDF<input class="field" type="file" id="fxFileIn" accept="image/jpeg,image/png,image/webp,application/pdf">' + (e && e.receiptId ? '<small>مرفق: ' + esc(e.receiptName) + '</small>' : '') + '</label><p class="fnhint" id="fxRecall"></p>',
+    function(d, ov, second){
+      var a = fxAmt(d); if (!a) return FR.toHalalas(d.total) ? 'مبلغ الضريبة غير صحيح.' : 'أدخل مبلغاً أكبر من صفر وبخانتين عشريتين كحد أقصى.';
+      var er = FR.expenseErrors(Object.assign({}, d, a), FN.d.today)[0]; if (er) return ({ date_invalid: 'أدخل تاريخاً صحيحاً.', date_future: 'لا يمكن أن يكون التاريخ في المستقبل.', supplier_required: 'أدخل اسم المورد.', category_required: 'اختر التصنيف.', vat_invalid: 'مبلغ الضريبة غير صحيح.', vat_number_invalid: 'الرقم الضريبي 15 رقماً ويبدأ وينتهي بالرقم 3.' })[er] || 'تحقق من البيانات.';
+      d.id = e ? e.id : ''; d.send = canSend && !second; var fi = ov.querySelector('#fxFileIn').files[0], go = function(file){ if (file) d.file = file; fxDo('expense', d, ov, d.send ? 'حُفظ وأُرسل ✓' : 'حُفظ ✓'); };
+      if (!fi) return go(); fxFile(fi, function(err, file){ if (err) ov.querySelector('.fxerr').textContent = err; else go(file); });
+    }, { live: fxLiveVat, label: canSend ? 'حفظ وإرسال' : 'حفظ', second: canSend ? 'حفظ كمسودة' : '' });
+  var f = ov.querySelector('form');
+  f.elements.supplier.addEventListener('change', function(){ var r = FR.recallSupplier(X, f.elements.supplier.value), u = 0; if (!r) return; if (!f.elements.supplierVat.value && r.supplierVat){ f.elements.supplierVat.value = r.supplierVat; u = 1; } if (!f.elements.category.value){ f.elements.category.value = r.category; u = 1; } if (u) ov.querySelector('#fxRecall').textContent = 'عُبّئ الرقم الضريبي والتصنيف من آخر قيد لهذا المورد.'; });
+}
+function fxNote(h){ return h.action === 'edited' ? String(h.note || '').replace(/(^|; )([a-zA-Z]+): /g, function(m, a, k){ return a + (FXT.field[k] || k) + ': '; }).replace(/ > /g, ' ← ') : h.note || ''; }
+function fxHist(h){ return '<div class="fnsec">السجل</div><ul class="fxul">' + (h || []).map(function(x){ return '<li><span>' + (FXT.hist[x.action] || esc(x.action)) + ' · ' + esc(x.by) + (fxNote(x) ? '<small>' + esc(fxNote(x)) + '</small>' : '') + '</span><small>' + new Date(x.at).toLocaleString('en-GB', { timeZone: 'Asia/Riyadh', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</small></li>'; }).join('') + '</ul>'; }
+function fxExpView(e){
+  var r = function(l, v){ return '<li><span>' + l + '</span><span>' + v + '</span></li>'; }, w = fxWarn(e);
+  var ov = sheet(esc(e.supplier), fxL(e.id), fxExpTag(e) + '<ul class="fxul">' + r('التاريخ', fnDate(e.date)) + r('التصنيف', esc(FXT.cat(e.category))) + r('المشروع', esc(fxPj(e.project))) + r('طريقة الدفع', FXT.method[e.method]) + r('رقم الإيصال', fxL(e.docNo || '—')) + r('الرقم الضريبي للمورد', fxL(e.supplierVat || '—')) + r('الغرض', esc(e.description || '—')) + r('قبل الضريبة', fxM(e.net)) + r('الضريبة', fxM(e.vat)) + r('الإجمالي', '<b>' + fxM(e.total) + '</b>') + r('أدخله', esc(e.createdBy)) + '</ul>' +
+    (w.length ? '<p class="fxflag">⚠ ' + w.join('، ') + '</p>' : '') + (e.receiptId ? '<div class="fnbtns"><button class="btn sec" type="button" id="fxRc">عرض الإيصال</button></div>' : '') + fxHist(e.history));
+  var b = ov.querySelector('#fxRc'); if (b) b.onclick = function(){ b.disabled = true; b.textContent = 'جاري التحميل…';
+    call('getFinReceipt', [S.token, e.id], function(x){
+      var bin = atob(x.data), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); var url = URL.createObjectURL(new Blob([u8], { type: x.mime }));
+      if (x.mime.indexOf('image/') === 0){ var im = new Image(); im.className = 'fxrc'; im.alt = 'الإيصال'; im.src = url; b.replaceWith(im); } else { var a = document.createElement('a'); a.href = url; a.download = x.name; a.className = 'btn sec'; a.textContent = 'تنزيل ' + x.name; b.replaceWith(a); a.click(); }
+    }, function(m){ b.disabled = false; b.textContent = 'عرض الإيصال'; toast(m, true); }); };
+}
+
+/* ---------- فواتير العملاء ---------- */
+function fnInv(){
+  var X = FN.d.fx, T = FN.d.today;
+  $('fnBody').innerHTML = fxHead('فواتير العملاء', fxBtn('newcredit', '', 'تسجيل إشعار دائن', 'ghost') + fxBtn('newinv', '', '+ تسجيل فاتورة', 'add')) + '<p class="ux-note">هذا سجل فقط. أصدر الفاتورة الضريبية الرسمية من نظام الفوترة المعتمد أولاً، ثم سجّل رقمها هنا.</p>' +
+    fxTable([['الرقم الرسمي'], ['العميل'], ['الاستحقاق'], ['الإجمالي', 1], ['المدفوع', 1], ['غير المسدد', 1], ['الحالة'], ['الإجراءات']], X.invoices.slice().sort(function(a, b){ return b.date.localeCompare(a.date); }).map(function(i){
+      var view = fxBtn('i-view', i.id, 'التفاصيل');
+      if (i.kind === 'credit'){ var o = X.invoices.filter(function(x){ return x.id === i.creditOf; })[0]; return ['<b>' + fxL(i.number) + '</b><small>على ' + fxL(o ? o.number : '') + '</small>', esc(i.client) + '<small>' + esc(fxPj(i.project)) + '</small>', '—', fxM(-i.total), '—', '—', fxTag(['إشعار دائن', 'n']), '<div class="acts">' + view + '</div>']; }
+      var s = FR.invoiceStatus(X, i, T);
+      return ['<b>' + fxL(i.number) + '</b><small>' + FXT.src[i.source] + '</small>', esc(i.client) + '<small>' + esc(fxPj(i.project)) + (i.stage ? ' · ' + esc(i.stage) : '') + '</small>', fnDate(i.dueDate), fxM(i.total), fxM(s.paid), '<b>' + fxM(Math.max(0, s.dueNow)) + '</b>' + (s.held ? '<small>محتجز ' + fxM(s.held) + '</small>' : ''), fxTag(FXT.inv[s.status]),
+        '<div class="acts">' + (s.open > 0 ? fxBtn('i-pay', i.id, 'تسجيل دفعة', 'pri') : '') + (s.held > 0 ? fxBtn('i-release', i.id, 'استحقاق المحتجز') : '') + view + '</div>'];
+    }), 'لا توجد فواتير مسجلة');
+}
+function fxInvForm(kind, pre){
+  pre = pre || {}; var X = FN.d.fx, T = FN.d.today, cr = kind === 'credit', opts = fxProjOpts(), pj = opts.some(function(o){ return o[0] === pre.project; }) ? pre.project : '';
+  fxForm(cr ? 'تسجيل إشعار دائن' : 'تسجيل فاتورة', 'سجّل الرقم بعد إصدار المستند من النظام الرسمي.',
+    fxIn('number', 'الرقم الرسمي', '', 'maxlength="60" dir="ltr"') + fxSel('source', 'صدرت من', [['src_qoyod', FXT.src.src_qoyod], ['src_other', FXT.src.src_other]]) +
+    (cr ? fxSel('creditOf', 'الفاتورة الأصلية', [['', 'اختر']].concat(fxInvs().map(function(x){ return [x.i.id, x.i.number + ' · ' + x.i.client]; })), '', 1) : fxIn('client', 'العميل', pre.client, 'maxlength="120" list="fxDlC" autocomplete="off"') + fnDl('fxDlC', fnClients()) + fxSel('project', 'المشروع', opts, pj) + fxIn('stage', 'مرحلة المشروع', pre.stage, 'maxlength="100"', 1)) +
+    fxIn('date', 'تاريخ الإصدار', T, 'type="date" max="' + T + '"') + (cr ? '' : fxIn('dueDate', 'تاريخ الاستحقاق', T, 'type="date"')) + fxVatFields({ mode: 'included' }, 'الإجمالي شامل الضريبة (ر.س)') + (cr ? '' : fxIn('retention', 'المبلغ المحتجز لدى العميل (ر.س)', '0', FX_DEC)),
+    function(d, ov){ if (!d.number.trim()) return 'أدخل رقم الفاتورة الرسمي.'; if (!fxAmt(d)) return 'أدخل المبلغ والضريبة بشكل صحيح.'; d.kind = kind; fxDo('invoice', d, ov); }, { live: fxLiveVat });
+}
+function fxInvView(i){
+  var X = FN.d.fx, r = function(l, v){ return '<li><span>' + l + '</span><span>' + v + '</span></li>'; }, ps = X.payments.filter(function(p){ return p.invoiceId === i.id; });
+  sheet(fxL(i.number), esc(i.client), '<ul class="fxul">' + r('تاريخ الإصدار', fnDate(i.date)) + r('المشروع', esc(fxPj(i.project))) + (i.stage ? r('المرحلة', esc(i.stage)) : '') + r('قبل الضريبة', fxM(i.net)) + r('الضريبة', fxM(i.vat)) + r('الإجمالي', '<b>' + fxM(i.total) + '</b>') + (i.retention ? r('المحتجز', fxM(i.retention) + (i.retentionReleased ? ' · استُحق ' + fnDate(i.retentionReleased) : '')) : '') + '</ul>' +
+    (i.kind === 'credit' ? '' : '<div class="fnsec">الدفعات</div>' + (ps.length ? '<ul class="fxul">' + ps.map(function(p){ return '<li><span>' + fnDate(p.date) + ' · ' + FXT.method[p.method] + (p.reference ? '<small>' + fxL(p.reference) + '</small>' : '') + '</span><span><b>' + fxM(p.amount) + '</b>' + (FR.removable(X, 'payments', p) ? ' ' + fxBtn('rm-payments', p.id, 'حذف', 'no') : '') + '</span></li>'; }).join('') + '</ul>' : '<p class="ux-note">لا توجد دفعات بعد.</p>')) +
+    (FR.removable(X, 'invoices', i) ? '<div class="acts">' + fxBtn('rm-invoices', i.id, 'حذف هذا السجل (إدخال خاطئ)', 'no') + '</div>' : '') + fxHist(i.history));
+}
+function fxPayForm(i){
+  var s = FR.invoiceStatus(FN.d.fx, i, FN.d.today);
+  fxForm('تسجيل دفعة · ' + i.number, 'المتبقي شاملاً المحتجز: ' + fxM(s.open), fxIn('date', 'التاريخ', FN.d.today, 'type="date" max="' + FN.d.today + '"') + fxIn('amount', 'المبلغ (ر.س)', s.dueNow > 0 ? FR.toDecimal(s.dueNow) : '', FX_DEC) + fxSel('method', 'طريقة الدفع', [['bank_transfer', 'تحويل بنكي'], ['cheque', 'شيك'], ['card', 'بطاقة']]) + fxIn('reference', 'المرجع', '', 'maxlength="80" dir="ltr"'),
+    function(d, ov){ var a = FR.toHalalas(d.amount); if (!a) return 'أدخل مبلغاً صحيحاً.'; if (a > s.open) return 'المبلغ أكبر من المتبقي على الفاتورة.'; d.invoiceId = i.id; fxDo('payment', d, ov); });
+}
+
+/* ---------- العهدة النقدية ---------- */
+function fnCash(){
+  var X = FN.d.fx, l = FR.cashLedger(X);
+  $('fnBody').innerHTML = fxHead('العهدة النقدية', fxBtn('newcash', '', '+ نقد مستلم أو معاد', 'add')) + '<div class="fnkpi fx1">' + fxFig('المتبقي من العهدة', fxM(l.balance), 'ر.س', l.balance < 0) + '</div><p class="ux-note">يُحتسب كل مصروف نقدي فور إدخاله لأن المبلغ خرج فعلاً من العهدة. قارن هذا الرصيد بالنقد الموجود فعلياً.</p>' +
+    fxTable([['التاريخ'], ['النوع'], ['ملاحظة'], ['المبلغ', 1], ['الرصيد', 1], ['']], l.rows.slice().reverse().map(function(r){ var c = X.cash.filter(function(x){ return x.id === r.id; })[0]; return [fnDate(r.date), FXT.cash[r.kind], esc(r.text || '—'), fxM(r.amount), fxM(r.balance), c && FR.removable(X, 'cash', c) ? '<div class="acts">' + fxBtn('rm-cash', c.id, 'حذف', 'no') + '</div>' : '']; }), 'لا توجد حركات نقدية بعد');
+}
+function fxCashForm(){
+  fxForm('تسجيل نقد مستلم أو معاد', '', fxIn('date', 'التاريخ', FN.d.today, 'type="date" max="' + FN.d.today + '"') + fxSel('type', 'النوع', [['received', FXT.cash.received], ['returned_to_main', FXT.cash.returned_to_main]]) + fxIn('amount', 'المبلغ (ر.س)', '', FX_DEC) + fxIn('note', 'ملاحظة', '', 'maxlength="150"'),
+    function(d, ov){ if (!FR.toHalalas(d.amount)) return 'أدخل مبلغاً صحيحاً.'; fxDo('cash', d, ov); });
+}
+
+/* ---------- إقفال الشهر ---------- */
+function fnMon(){
+  var X = FN.d.fx, T = FN.d.today;
+  $('fnBody').innerHTML = fxHead('إقفال الشهر') + '<p class="ux-note">أقفل الشهر عند اعتماد جميع المصروفات. بعدها يُقفل نهائياً ويمكنك تنزيل ملفات الفرع الرئيسي.</p>' + (FR.allMonths(X).reverse().map(function(m){
+    var b = X.batches.filter(function(x){ return x.month === m; })[0], t = FR.monthTotals(X, m), bl = b ? [] : FR.closeBlockers(X, m, T), nr = FR.recordsIn(X, m).expenses.filter(function(e){ return !e.receiptId && !e.reversalOf; }).length;
+    return '<section class="fxcard"><div class="fxbar"><h5>' + fxL(m) + '</h5>' + fxTag(b ? (b.confirmedAt ? ['أكده الفرع الرئيسي: ' + b.reference, 'g'] : ['مقفل', 'b']) : ['مفتوح', 'n']) + '</div><div class="fnkpi fx3">' + fxFig('المصروفات (' + t.expenseCount + ')', fxM(t.expenseTotal), 'الضريبة ' + fxM(t.expenseVat)) + fxFig('المفوتر (' + t.invoiceCount + ')', fxM(t.invoiceTotal), 'الضريبة ' + fxM(t.invoiceVat)) + fxFig('المحصّل من العملاء', fxM(t.paymentTotal), 'ر.س') + '</div>' +
+      (nr ? '<p class="fxflag">⚠ مصروفات بدون إيصال: ' + nr + '</p>' : '') + (bl.length ? '<p class="ux-note">' + bl.map(function(x){ return FXT.block[x]; }).join(' · ') + '</p>' : '') +
+      '<div class="fnbar">' + (b ? (b.confirmedAt ? '' : fxBtn('confirm', m, 'تأكيد الفرع الرئيسي', 'add')) : '<button type="button" class="add" data-fx="close" data-id="' + m + '"' + (bl.length ? ' disabled' : '') + '>إقفال الشهر</button>') + '</div>' +
+      '<h6>' + (b ? 'تنزيل للفرع الرئيسي' : 'ملفات للمراجعة') + ' (CSV)</h6><div class="acts">' + [['expenses', 'المصروفات'], ['invoices', 'الفواتير'], ['payments', 'الدفعات'], ['cash', 'العهدة']].map(function(k){ return fxBtn('csv-' + k[0], m, k[1]); }).join('') + '</div>' + fxQoyod(m) + '</section>';
+  }).join('') || '<div class="fnempty">لا توجد أشهر فيها سجلات بعد</div>');
+}
+function fxQoyod(m){
+  var X = FN.d.fx; if (!FR.recordsIn(X, m).expenses.length) return '';
+  var g = FR.qoyodGaps(X, m), ms = []; if (g.location) ms.push('اسم الموقع'); if (g.suppliers.length) ms.push('الأرقام المرجعية للموردين: ' + g.suppliers.join('، ')); if (g.categories.length) ms.push('رموز المنتجات لـ: ' + g.categories.map(FXT.cat).join('، ')); if (g.projects.length) ms.push('أسماء المشاريع في قيود لـ: ' + g.projects.join('، '));
+  return '<div class="fxprep"><h6>التجهيز لنظام قيود</h6><p class="ux-note">ورقة عمل لنسخها إلى نموذج استيراد فواتير المشتريات الرسمي في قيود، ولا يمكن استيرادها مباشرة. يُفضّل أن يستوردها الفرع الرئيسي كمسودة ويراجعها أولاً.</p>' + (ms.length ? '<p class="fxflag">⚠ ما زال ناقصاً (يُترك فارغاً في الورقة):</p><ul class="fxmiss">' + ms.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p>' + fxTag(['جميع الرموز مكتملة', 'g']) + '</p>') +
+    (g.byHand ? '<p class="fxflag">⚠ ' + g.byHand + ' قيود ملغاة غير مدرجة في الورقة: يعالجها الفرع الرئيسي يدوياً</p>' : '') + '<div class="acts">' + fxBtn('csv-qoyod', m, 'ورقة عمل قيود') + (ms.length ? '<button type="button" data-fgo="set" data-st="">إدخال الرموز</button>' : '') + '</div></div>';
+}
+function fxCsv(m, k){
+  var X = FN.d.fx, a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([FR.exportCsv(X, m, k)], { type: 'text/csv;charset=utf-8' })); a.download = m + '-' + (k === 'qoyod' ? 'qoyod-worksheet' : k) + (FR.isClosed(X, m) ? '' : '-PREVIEW') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('تم تنزيل الملف ✓');
+}
+
+/* ---------- الإعدادات ---------- */
+function fnSet2(){
+  var d = FN.d, S0 = d.fx.settings, sup = {}, inp = function(k, v, l){ return '<input class="field" data-k="' + esc(k) + '" value="' + esc(v) + '" aria-label="' + esc(l) + '" maxlength="80" dir="ltr">'; };
+  d.fx.expenses.forEach(function(e){ sup[FR.normName(e.supplier)] = e.supplier; });
+  $('fnBody').innerHTML = fxHead('الإعدادات') + '<section class="fxcard"><div class="fnf"><label>اسم الفرع<input class="field" data-k="branch" maxlength="80" value="' + esc(S0.branch) + '"></label><label>موقعنا في قيود<input class="field" data-k="location" maxlength="80" value="' + esc(S0.qoyodLocation) + '"></label></div>' +
+    '<p class="ux-note">حد الاعتماد التلقائي لمصروفات المحاسبة: <b>' + fnMoney(d.limit) + '</b>' + (d.canAudit ? ' · <a href="#" data-fx="limit">تغيير</a>' : ' (يحدده المدير)') + '</p></section>' +
+    '<section class="fxcard"><h5>رموز قيود</h5><p class="ux-note">احصل عليها من الفرع الرئيسي، ولا تخمّن: يجب أن تطابق قيود تماماً. اسم كل مشروع في قيود وقيمة عقده تُدخَل من صفحة «المشاريع».</p>' + fxTable([['التصنيف'], ['رمز المنتج في قيود']], S0.categories.map(function(c){ return [esc(c.ar), inp('p:' + c.id, c.product, c.ar)]; }), '') +
+    '<div class="fnsec">الموردون</div>' + fxTable([['المورد'], ['الرقم المرجعي في قيود']], Object.keys(sup).sort().map(function(k){ return [esc(sup[k]), inp('s:' + k, S0.supplierRefs[k] || '', sup[k])]; }), 'تظهر أسماء الموردين هنا بعد تسجيل المصروفات') + '</section><div class="fnbtns"><button class="btn pri" type="button" id="fxSetSave">حفظ الإعدادات</button></div>';
+  $('fxSetSave').onclick = function(){ var v = { products: {}, suppliers: {} }; Array.prototype.forEach.call($('fnBody').querySelectorAll('[data-k]'), function(i){ var k = i.dataset.k; if (k.indexOf('p:') === 0) v.products[k.slice(2)] = i.value; else if (k.indexOf('s:') === 0) v.suppliers[k.slice(2)] = i.value; else v[k] = i.value; }); fxDo('settings', v, null, 'حُفظت الإعدادات ✓', this); };
+}
+
+/* ---------- الأزرار ---------- */
+function fxAct(k, id, btn){
+  var X = FN.d.fx, e = X.expenses.filter(function(x){ return x.id === id; })[0], i = X.invoices.filter(function(x){ return x.id === id; })[0], ov0 = btn.closest('.sheet');
+  var note = function(t, q, h, act){ fxForm(t, h || '', fxIn('note', q, '', 'maxlength="300"', 1), function(v, ov){ if (!v.note.trim()) return 'اكتب السبب.'; fxDo(act, { id: id, note: v.note }, ov); }, { label: t }); };
+  if (k.indexOf('csv-') === 0) return fxCsv(id, k.slice(4));
+  if (k.indexOf('rm-') === 0) return fxAsk('حذف هذا السجل نهائياً؟', 'حذف', function(ov){ if (ov0) ov0.close(); fxDo('remove', { kind: k.slice(3), id: id }, ov, 'حُذف السجل'); });
+  ({ newproj: function(){ fxProjForm(); }, editproj: function(){ fxProjForm(id); }, proj: function(){ fxProjView(id); }, newexp: function(){ fxExpForm(); },
+    'x-edit': function(){ fxExpForm(e); }, 'x-view': function(){ fxExpView(e); }, 'x-copy': function(){ var p = {}; ['supplier', 'supplierVat', 'category', 'project', 'method', 'description', 'net', 'vat', 'total'].forEach(function(f){ p[f] = e[f]; }); fxExpForm(null, p); },
+    'x-submit': function(){ fxDo('submit', { id: id }, null, 'تم ✓', btn); },
+    'x-approve': function(){ var w = fxWarn(e); if (w.length) return fxAsk('على هذا المصروف تنبيه (' + w.join('، ') + '). هل تريد اعتماده رغم ذلك؟', 'اعتماد رغم التنبيه', function(ov){ fxDo('approve', { id: id }, ov, 'اعتُمد ✓'); }); fxDo('approve', { id: id }, null, 'اعتُمد ✓', btn); },
+    'x-return': function(){ note('إعادة', 'ما الذي يحتاج إلى تصحيح؟', '', 'return'); }, 'x-reverse': function(){ note('إلغاء القيد', 'ما سبب إلغاء هذا القيد؟', 'يبقى الشهر المقفل كما هو. يُضاف قيد سالب مساوٍ في الشهر المفتوح ويُرسل للاعتماد، ثم أضف المصروف الصحيح.', 'reverse'); },
+    'x-delete': function(){ fxAsk('حذف هذه المسودة؟', 'حذف', function(ov){ fxDo('delete', { id: id }, ov, 'حُذفت'); }); },
+    newinv: function(){ fxInvForm('invoice'); }, newcredit: function(){ fxInvForm('credit'); }, 'i-view': function(){ fxInvView(i); }, 'i-pay': function(){ fxPayForm(i); }, 'i-release': function(){ fxAsk('هل أصبح المبلغ المحتجز مستحقاً على العميل الآن؟', 'استحقاق المحتجز', function(ov){ fxDo('release', { id: id }, ov); }); },
+    newcash: fxCashForm, close: function(){ fxAsk('إقفال شهر ' + id + '؟ لن يمكن تعديل سجلاته بعد ذلك.', 'إقفال الشهر', function(ov){ fxDo('close', { month: id }, ov, 'أُقفل الشهر ✓'); }); }, limit: fnLimit,
+    confirm: function(){ fxForm('تأكيد الفرع الرئيسي · ' + id, '', fxIn('reference', 'مرجع قيود أو اسم من أكد الاستلام', '', 'maxlength="80"', 1), function(v, ov){ if (!v.reference.trim()) return 'أدخل المرجع.'; v.month = id; fxDo('confirm', v, ov); }); } })[k]();
+}
+document.addEventListener('click', function(ev){
+  var t = ev.target.closest && ev.target.closest('[data-fx],[data-fgo]'); if (!t || t.disabled || !FN.d) return; ev.preventDefault();
+  if (t.dataset.fgo){ FN.view = t.dataset.fgo; FN.f = t.dataset.st ? { st: t.dataset.st } : {}; fnPaint(); return; }
+  fxAct(t.dataset.fx, t.dataset.id, t);
+});
+document.addEventListener('change', function(ev){ var k = ev.target.dataset && ev.target.dataset.fset; if (k){ FN.f[k] = ev.target.value; fnPaint(); } });
 
 /* ---------- تدقيق الإيسته ---------- */
 function fnIaeRow(x){
@@ -3493,32 +4081,7 @@ function fnOffForm(id){
     var v = {}; ['client', 'type', 'subject', 'date', 'due', 'eng', 'stage', 'tech', 'techLink', 'techNotes', 'finSt', 'value', 'finLink', 'notes'].forEach(function(k){ v[k] = q(k).value; }); v.id = id || '';
     fnSave('saveOffer', [S.token, v], ov, id ? 'تم تحديث العرض ✓' : 'أُضيف العرض' + (v.eng ? ' وأُبلغ ' + v.eng : '') + ' ✓');
   };
-  if (q('inv')) q('inv').onclick = function(){ ov.close(); fnInvForm(); setTimeout(function(){ var c = document.getElementById('fi_client'), p = document.getElementById('fi_project'), ds = document.getElementById('fi_desc');
-    if (c) c.value = o.client; if (p) p.value = o.subject; if (ds) ds.value = 'الدفعة الأولى — ' + o.subject + ' (' + o.no + ')'; }, 50); };
-}
-
-/* ---------- التقارير ---------- */
-function fnRep(){
-  var m = FN.f.m || fnToday().slice(0, 7);
-  $('fnBody').innerHTML = '<div class="fnbar"><input class="field" type="month" id="fnM" value="' + m + '" style="max-width:190px"><button class="ghost" type="button" id="fnCsv">⬇️ تنزيل CSV</button></div><div id="fnRepB"><div class="skel"><i></i><i></i></div></div>';
-  $('fnM').onchange = function(){ FN.f.m = $('fnM').value; fnRep(); };
-  call('getFinReport', [S.token, m], function(r){
-    FN.rep = r;
-    var mx = Math.max.apply(null, r.cats.map(function(c){ return c.amount; }).concat([1])), ag = r.aging, amx = Math.max(ag['0-30'], ag['31-60'], ag['61-90'], ag['90+'], 1);
-    $('fnRepB').innerHTML =
-      '<div class="fnrep"><div><b style="color:var(--ok)">' + fnMoney(r.tin) + '</b><span>المقبوضات</span></div><div><b>' + fnMoney(r.tout) + '</b><span>المصروفات</span></div><div><b style="color:' + (r.net < 0 ? 'var(--red)' : 'var(--brand)') + '">' + fnMoney(r.net) + '</b><span>الصافي</span></div>' +
-      '<div><b>' + fnMoney(r.issued) + '</b><span>فواتير صادرة</span></div><div><b>' + fnMoney(r.iaeste.amount) + '</b><span>الإيسته (' + r.iaeste.count + ' بند)</span></div><div><b>' + r.offers.won + ' / ' + (r.offers.won + r.offers.lost) + '</b><span>عروض فائزة</span></div></div>' +
-      '<div class="fnsec">المصروفات حسب التصنيف</div><div class="fnbars">' + (r.cats.length ? r.cats.map(function(c){ return '<div class="r"><span>' + esc(c.cat) + '</span><i style="width:' + (c.amount / mx * 55) + '%"></i><b>' + fnMoney(c.amount) + '</b></div>'; }).join('') : '<div class="fnempty">لا مصروفات في هذا الشهر</div>') + '</div>' +
-      '<div class="fnsec">أعمار الديون (المتبقي حسب أيام التأخير)</div><div class="fnbars">' + ['0-30', '31-60', '61-90', '90+'].map(function(k){ return '<div class="r"><span>' + k + ' يوم</span><i style="width:' + (ag[k] / amx * 55) + '%"></i><b>' + fnMoney(ag[k]) + '</b></div>'; }).join('') + '</div>' +
-      '<div class="fnsec">ملخص المشاريع</div>' + (r.projects.length ? '<div class="fnwrap"><table class="fntbl"><tr><th>المشروع</th><th>مفوتر</th><th>محصّل</th><th>مصروف</th></tr>' + r.projects.map(function(p){ return '<tr><td>' + esc(p.name) + '</td><td class="n">' + fnMoney(p.invoiced) + '</td><td class="n">' + fnMoney(p.collected) + '</td><td class="n">' + fnMoney(p.spent) + '</td></tr>'; }).join('') + '</table></div>' : '<div class="fnempty">لا بيانات بعد</div>');
-  }, function(e){ $('fnRepB').innerHTML = '<div class="fnempty">' + esc(e) + '</div>'; });
-  $('fnCsv').onclick = function(){
-    var r = FN.rep; if (!r) return;
-    var L = [['تقرير مالية اليسر', r.month], [], ['المقبوضات', r.tin], ['المصروفات', r.tout], ['الصافي', r.net], ['فواتير صادرة', r.issued], [], ['التصنيف', 'المبلغ']].concat(r.cats.map(function(c){ return [c.cat, c.amount]; }))
-      .concat([[], ['أعمار الديون', 'المبلغ']], ['0-30', '31-60', '61-90', '90+'].map(function(k){ return [k + ' يوم', r.aging[k]]; }), [[], ['المشروع', 'مفوتر', 'محصّل', 'مصروف']], r.projects.map(function(p){ return [p.name, p.invoiced, p.collected, p.spent]; }));
-    var csv = '\ufeff' + L.map(function(row){ return row.map(function(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'مالية-اليسر-' + r.month + '.csv'; document.body.appendChild(a); a.click(); a.remove();
-  };
+  if (q('inv')) q('inv').onclick = function(){ ov.close(); fxInvForm('invoice', { client: o.client, project: o.subject, stage: ('الدفعة الأولى — ' + o.subject + ' (' + o.no + ')').slice(0, 100) }); };
 }
 
 /* ---------- بطاقة المهندس: العروض الفنية المسندة إليه ---------- */
@@ -3553,7 +4116,7 @@ function ofPaint(){
 (function(){
   Array.prototype.forEach.call(document.querySelectorAll('#fnTabs button'), function(b){ b.dataset.l = b.textContent; b.onclick = function(){ fnGo(b.dataset.v); }; });
   var _ra = renderAll; renderAll = function(d, first){ _ra(d, first); try { $('navFin').classList.toggle('hide', !d.isFin); var nin = document.querySelector('.nav .in'), nn = document.querySelectorAll('.nav button:not(.hide)').length; nin.style.setProperty('--n', nn); nin.classList.toggle('n7', nn >= 7); nin.classList.toggle('n8', nn >= 8); ofPaint(); } catch (e) {} };
-  var _st = switchTab; switchTab = function(t){ if (t === 'fin' && !(S.dash && S.dash.isFin)) t = 'new'; $('tab-fin').classList.toggle('hide', t !== 'fin'); _st(t === 'fin' ? '__none' : t); if (t === 'fin'){ $('tab-fin').classList.remove('hide');
+  var _st = switchTab; switchTab = function(t){ if (t === 'fin' && !(S.dash && S.dash.isFin)) t = 'new'; $('tab-fin').classList.toggle('hide', t !== 'fin'); document.body.classList.toggle('onfin', t === 'fin'); _st(t === 'fin' ? '__none' : t); if (t === 'fin'){ $('tab-fin').classList.remove('hide');
     Array.prototype.forEach.call(document.querySelectorAll('.nav button'), function(b){ b.classList.toggle('on', b.dataset.tab === 'fin'); }); fnLoad(); } };
 })();
 
