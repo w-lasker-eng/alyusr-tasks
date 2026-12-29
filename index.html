@@ -940,6 +940,13 @@ html[data-theme=dark] .fb-g{background:#123524;color:#7BE0A4}html[data-theme=dar
 .pmr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
 .pmr .m{flex:1;min-width:0}.pmr .m b{display:block;font-size:13.5px}.pmr .m small{font-size:11.5px;color:var(--muted)}
 .pmr select.field{width:auto;min-width:118px;padding:8px 10px;border-radius:12px;font-size:13px}
+
+/* قائمة الحساب: تُفتح أسفل الزر دائماً وتمرَّر إن طالت (كانت تتمركز فتختفي أعلاها خارج الشاشة) */
+.menu{position:fixed;z-index:70;margin-top:0;min-width:220px;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu button{white-space:nowrap}
+.menu .msep{height:1px;background:var(--line);margin:4px 8px}
+@media (max-width:430px){#meName{display:none}.me{padding:4px}.bar>div:last-child{gap:6px!important}}
+@media (max-width:360px){#syncPill{display:none}}
 </style>
 <meta name="theme-color" content="#6E001B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2264,7 +2271,13 @@ $('repBtn').onclick = function(){
 };
 
 $('submit').onclick = submitTask;
-$('meBtn').onclick = function(e){ e.stopPropagation(); $('menu').classList.toggle('hide'); };
+function placeMenu(){ var m = $('menu'); if (m.classList.contains('hide')) return; var r = $('meBtn').getBoundingClientRect();
+  m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.maxHeight = Math.max(200, innerHeight - r.bottom - 24) + 'px';
+  m.style.left = Math.round(Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8))) + 'px'; m.style.right = 'auto'; }
+document.body.appendChild($('menu'));
+$('meBtn').onclick = function(e){ e.stopPropagation(); $('menu').classList.toggle('hide'); $('menu').scrollTop = 0; placeMenu(); };
+addEventListener('resize', placeMenu);
+addEventListener('scroll', function(){ var m = $('menu'); if (!m.classList.contains('hide') && !m.matches(':hover')) m.classList.add('hide'); }, { passive: true });
 document.addEventListener('click', function(){ $('menu').classList.add('hide'); });
 
 $('pushYes').onclick = enablePush;
@@ -2294,7 +2307,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.17.1';
+var APP_VER = '2026.12.29.1';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
