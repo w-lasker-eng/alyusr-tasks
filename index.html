@@ -940,6 +940,15 @@ html[data-theme=dark] .fb-g{background:#123524;color:#7BE0A4}html[data-theme=dar
 .pmr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
 .pmr .m{flex:1;min-width:0}.pmr .m b{display:block;font-size:13.5px}.pmr .m small{font-size:11.5px;color:var(--muted)}
 .pmr select.field{width:auto;min-width:118px;padding:8px 10px;border-radius:12px;font-size:13px}
+/* ملخص الحضور */
+#asumSeg{display:flex;gap:4px;background:var(--bg);border-radius:999px;padding:3px}
+#asumSeg button{border:0;background:none;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+#asumSeg button.on{background:var(--card);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fntbl.asum td{vertical-align:middle}.fntbl.asum td small{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.fntbl.asum th{font-size:11.5px;color:var(--muted);font-weight:600}
+.cardhead:has(#asumSeg){flex-wrap:wrap;gap:8px}
+#asumSeg button{white-space:nowrap}
+@media (max-width:480px){#asumSeg{width:100%}#asumSeg button{flex:1}}
 
 /* قائمة الحساب: تُفتح أسفل الزر دائماً وتمرَّر إن طالت (كانت تتمركز فتختفي أعلاها خارج الشاشة) */
 .menu{position:fixed;z-index:70;margin-top:0;min-width:220px;max-height:calc(100vh - 90px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -1206,6 +1215,7 @@ if ('serviceWorker' in navigator) window.addEventListener('load', function(){ na
       <div class="sect"><div class="card"><div class="cardhead"><h3>شاشة المكتب <span class="lat">Office screen</span></h3></div><div id="scmBox"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead"><h3>إعلان للمكتب <span class="lat">Announcement</span></h3></div><p style="margin:-4px 0 10px;color:var(--muted);font-size:12.5px">يظهر على شاشة المكتب وفي أعلى التطبيق عند كل الفريق</p><div id="annAdm"></div></div></div>
       <div class="sect"><div class="card"><div class="cardhead atthead"><h3>حضور اليوم <span class="lat">Attendance</span></h3><button type="button" id="attOffice">📍 تحديد موقع المكتب</button></div><div id="attAdm"><div class="skel"><i></i><i></i></div></div></div></div>
+      <div class="sect"><div class="card"><div class="cardhead"><h3>ملخص الحضور <span class="lat">Summary</span></h3><div id="asumSeg"><button type="button" data-p="week" class="on">الأسبوع</button><button type="button" data-p="month">الشهر</button><button type="button" data-p="prev">الشهر الماضي</button></div></div><div id="asumBody"><div class="skel"><i></i><i></i></div></div></div></div>
       <div class="sect"><div class="card ai">
         <div class="glow"></div>
         <div class="cardhead"><h3>الملخص الذكي لليوم <span class="lat">AI brief</span></h3><span class="spark" id="aiDate">✦ يتحدّث تلقائياً</span></div>
@@ -2307,7 +2317,7 @@ var LOGO_TEXT = 'M258.8 161.8L259.0 161.6L259.0 156.5C259.0 150.8 259.0 151.0 25
 Array.prototype.forEach.call(document.querySelectorAll('.logo .lt'), function(p){ p.setAttribute('d', LOGO_TEXT); });
 
 /* ================= تحسينات تجربة الاستخدام (ux) ================= */
-var APP_VER = '2026.12.29.1';
+var APP_VER = '2026.12.29.2';
 var UX = { P: null, pending: 0, lastOk: 0, undo: null, scroll: {}, cur: '' };
 function uxLS(k, v){ try { if (v === undefined) return JSON.parse(localStorage.getItem('ux:' + k) || 'null'); if (v === null) localStorage.removeItem('ux:' + k); else localStorage.setItem('ux:' + k, JSON.stringify(v)); } catch (e) { return null; } }
 function uxMe(){ return (S.dash && S.dash.name) || (S.who && S.who.name) || ''; }
@@ -3577,6 +3587,33 @@ function loadPm(){ var b = $('pmBox'); if (!b) return; call('getPermissions', [S
 (function(){
   var _st = switchTab; switchTab = function(t){ _st(t); if (t === 'admin') loadPm(); };
   if (typeof startTab === 'function'){ var _sb = startTab; startTab = function(d){ var qt = ''; try { qt = new URLSearchParams(location.search).get('tab') || ''; } catch (e) {} return qt === 'fin' && d.isFin ? 'fin' : _sb(d); }; }
+})();
+
+/* ================= ملخص الحضور الأسبوعي والشهري ================= */
+var ASUM = { p: 'week', cache: {} };
+function asumPaint(r){
+  var b = $('asumBody'); if (!b) return;
+  Array.prototype.forEach.call(document.querySelectorAll('#asumSeg button'), function(x){ x.classList.toggle('on', x.dataset.p === ASUM.p); });
+  if (!r.rows.length){ b.innerHTML = '<div class="fnempty">لا يوجد موظفون في الملخص</div>'; return; }
+  if (!r.workdays){ b.innerHTML = '<div class="fnempty">لا توجد أيام دوام مسجّلة في ' + esc(r.label) + (r.since ? ' — بدأ تسجيل الحضور في ' + fnDate(r.since) : '') + '</div>'; return; }
+  var t = r.totals;
+  b.innerHTML = '<p class="ux-note" style="margin:0 0 8px">' + esc(r.label) + (r.since ? ' (منذ بدء التسجيل ' + fnDate(r.since) + ')' : '') + ' · ' + r.workdays + ' يوم دوام · حضور ' + t.present + ' · تأخير ' + t.late + ' · غياب ' + t.absent + ' · ' + t.hours + ' ساعة</p>' +
+    '<div class="fnwrap"><table class="fntbl asum"><tr><th>الموظف</th><th>الحضور</th><th>تأخير</th><th>غياب</th><th>ساعات</th></tr>' +
+    r.rows.map(function(x){
+      var c = x.pct == null ? 'n' : x.pct >= 90 ? 'g' : x.pct >= 70 ? 'a' : 'r';
+      return '<tr title="' + esc(x.name + (x.avgIn ? ' · متوسط الدخول ' + x.avgIn : '') + (x.leave ? ' · إجازة ' + x.leave + ' يوم' : '')) + '"><td><b>' + esc(x.short) + '</b>' + (x.avgIn ? '<small>يدخل ~' + esc(x.avgIn) + '</small>' : '') + '</td>' +
+        '<td><span class="fb fb-' + c + '">' + x.present + '/' + (r.workdays - x.leave) + (x.pct != null ? ' · ' + x.pct + '%' : '') + '</span>' + (x.leave ? '<small>🌴 ' + x.leave + '</small>' : '') + '</td>' +
+        '<td class="n">' + (x.late ? '<b style="color:var(--amber)">' + x.late + '</b>' : '—') + '</td><td class="n">' + (x.absent ? '<b style="color:var(--red)">' + x.absent + '</b>' : '—') + '</td><td class="n">' + (x.hours || '—') + '</td></tr>';
+    }).join('') + '</table></div>';
+}
+function loadAsum(p){
+  if (p) ASUM.p = p; var b = $('asumBody'); if (!b) return;
+  if (ASUM.cache[ASUM.p]) asumPaint(ASUM.cache[ASUM.p]); else b.innerHTML = '<div class="skel"><i></i><i></i></div>';
+  call('getAttSummary', [S.token, ASUM.p], function(r){ ASUM.cache[r.period] = r; if (r.period === ASUM.p) asumPaint(r); }, function(m){ b.innerHTML = '<div class="ux-note">' + esc(m) + '</div>'; });
+}
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#asumSeg button'), function(x){ x.onclick = function(){ loadAsum(x.dataset.p); }; });
+  var _st = switchTab; switchTab = function(t){ _st(t); if (t === 'admin') loadAsum(); };
 })();
 
 buildPad();
